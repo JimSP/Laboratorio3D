@@ -14,7 +14,7 @@ Use **macOS 15 ou posterior com chip Apple** ou **Ubuntu 24.04 x86-64**. A prime
    > Instale o Laboratório 3D com o plugin do Codex, prepare meu primeiro projeto e confira se tudo funciona. Use o nome meu-projeto.
 
 3. Acompanhe as solicitações do sistema. O instalador procura aplicativos compatíveis, instala os ausentes e executa as verificações. Senha de administrador, termos de uso e acesso à conta ficam com você.
-4. Quando aparecer **Projeto pronto**, abra `projetos/meu-projeto` em uma nova sessão do Codex. Confira a pasta antes de confiar nela. Confira se **Laboratório 3D** aparece em Plugins. Para ativar a retomada automática, abra o Terminal na pasta do laboratório, execute `./codex-lab meu-projeto`, digite `/hooks` no Codex e revise a ação **SessionStart** do laboratório antes de aprová-la.
+4. Quando aparecer **Projeto pronto**, abra `projetos/meu-projeto` em uma nova sessão do Codex. Confira a pasta antes de confiar nela. Confira se **Laboratório 3D** aparece em Plugins. Para ativar a retomada automática, abra o Terminal na pasta do laboratório, execute `./codex-lab meu-projeto`, digite `/hooks` no Codex e revise e aprove as ações do laboratório para abertura, nova mensagem e conclusão.
 5. Descreva o que espera da peça ou anexe o arquivo. Uma primeira experiência possível é abrir a demonstração do suporte ilustrado abaixo. Ela funciona sem impressora conectada.
 
 ### Se você ainda vai instalar o Codex ou prefere o terminal
@@ -45,6 +45,12 @@ Pode repetir a instalação para concluir uma etapa interrompida. Os projetos fi
 [Guia de instalação e solução de problemas](docs/guia-tecnico.md) · [Como o plugin e a retomada funcionam](docs/codex.md)
 
 </details>
+
+## Quem organiza o trabalho?
+
+O assistente mantém as tarefas da peça. Ao iniciar uma entrega em etapas, ele recupera o ponto de parada, define o que precisa demonstrar, inclui as descobertas na fila e registra a evidência de cada conclusão. Uma pergunta no meio do trabalho mantém a prioridade. Um pedido de mudança explícito atualiza o plano.
+
+O registro funciona localmente. Se você quiser acompanhar pelo GitHub, basta autorizar o uso do Projects para a peça. O assistente verifica o acesso e prepara o quadro privado na sua conta. A autenticação é individual. Quando a conexão volta, o assistente confere e sincroniza as mudanças na próxima operação. [Como a gestão funciona](docs/codex.md#gestao)
 
 ## Veja um exemplo
 

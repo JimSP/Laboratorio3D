@@ -143,8 +143,15 @@ else
 fi
 ./verificar.command
 if [[ $# == 1 ]]; then .venv/bin/python -I ferramentas/projeto.py "$1"; fi
-if [[ "$plugin" == 1 ]]; then .venv/bin/python -I ferramentas/integracao_codex.py; fi
+if [[ "$plugin" == 1 ]]; then
+    .venv/bin/python -I ferramentas/integracao_codex.py
+    if gh auth status --active --hostname github.com >/dev/null 2>&1; then
+        echo "Conta GitHub detectada. O assistente verifica a permissão no quadro ao conectar."
+    else
+        echo "Gestão local ativa. O assistente orienta a conexão com GitHub Projects quando autorizada."
+    fi
+fi
 if [[ $# == 1 ]]; then
     echo "Projeto pronto. Abra $PWD/projetos/$1 no Codex ou execute ./codex-lab $1"
-    if [[ "$plugin" == 1 ]]; then echo "No Codex, revise o SessionStart do Laboratório 3D em /hooks."; fi
+    if [[ "$plugin" == 1 ]]; then echo "No Codex, revise SessionStart, UserPromptSubmit e Stop do Laboratório 3D em /hooks."; fi
 fi

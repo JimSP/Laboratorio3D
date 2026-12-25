@@ -96,7 +96,11 @@ def consultar(projeto, nome, args):
     if nome == "consultar_material":
         return ler(projeto.parents[1]/"materiais/bambu-pla-basic-v3.json")
     if nome == "consultar_tarefas":
-        return dict(tarefas=tarefas(projeto))
+        resposta = dict(tarefas=tarefas(projeto))
+        dados = gestao(projeto)
+        if dados:
+            resposta["entrega"] = dados
+        return resposta
     base = pasta_local(projeto/"resultados", args["pasta"])
     if nome == "consultar_fatiamento":
         r = ler(base/"comparacao.json")
@@ -126,7 +130,7 @@ def responder(req):
         if version not in ("2025-06-18", "2025-11-25"):
             version = "2025-06-18"
         return dict(protocolVersion=version, capabilities={"tools": {}},
-                    serverInfo=dict(name="laboratorio3d", version="1.0.0"))
+                    serverInfo=dict(name="laboratorio3d", version="1.1.0"))
     if metodo == "ping":
         return {}
     if metodo == "tools/list":
@@ -169,14 +173,49 @@ def servidor():
         print(json.dumps(out, allow_nan=False), flush=True)
 
 
+def gestao(projeto):
+    arquivo = projeto/"resultados/gestao/estado.json"
+    if not arquivo.exists():
+        return {}
+    registro = ler(arquivo)
+    itens = registro["itens"]
+    return dict(ativa=[k for k,t in itens.items() if t["estado"]=="ativa"],
+                abertas=sum(t["estado"] in ("fila","bloqueada") for t in itens.values()),
+                depois=sum(t["estado"]=="depois" for t in itens.values()),
+                sincronizar=bool(registro.get("aviso") or (registro.get("quadro") and
+                    any(t["pendente"] for t in itens.values()))),
+                revisar=registro.get("revisar", False))
+
+
 def contexto():
     try:
         evento = json.load(sys.stdin)
-        if evento["hook_event_name"] != "SessionStart":
-            return
-        lista = tarefas(localizar(evento["cwd"]))
+        tipo = evento["hook_event_name"]
+        cwd = Path(evento["cwd"]).resolve()
+        if (cwd/"ferramentas/projeto.py").is_file() and (cwd/".agents/skills/gerir-projetos/SKILL.md").is_file():
+            projeto = cwd
+            lista = []
+        else:
+            projeto = localizar(cwd)
+            lista = tarefas(projeto) if tipo == "SessionStart" else []
+        dados = gestao(projeto)
     except ERROS:
         return
+    if tipo == "Stop":
+        if dados.get("revisar") and not evento.get("stop_hook_active"):
+            print(json.dumps(dict(decision="block", reason=(
+                "Confira o registro desta entrega com a skill gerir-projetos. Execute revisar --final "
+                "para conclusão ou revisar para uma pausa. Retome o critério pendente que pertence ao pedido."))))
+        else:
+            print("{}")
+        return
+    if tipo == "UserPromptSubmit":
+        print("Para entregas em etapas use gerir-projetos, registre antes da execução, "
+              "retome a prioridade após dúvidas e confira a cobertura ao concluir.")
+    if dados:
+        print(f"Ativas: {len(dados['ativa'])}. Abertas: {dados['abertas']}. Para depois: {dados['depois']}. "
+              "Consulte retomar no escopo ativo." +
+              (" Há sincronização pendente." if dados["sincronizar"] else ""))
     if lista:
         print("Ensaios no projeto ativo. " + ", ".join(
             f"{estado}: {sum(t['estado'] == estado for t in lista)}"

@@ -1,0 +1,41 @@
+---
+name: gerir-projetos
+description: Organizar por iniciativa própria uma entrega em várias etapas no Laboratório 3D, manter tarefas locais e GitHub Projects em sincronia, registrar descobertas, retomar e verificar a entrega.
+---
+
+# Gestão de entregas
+
+Assuma o planejamento e a manutenção dos cartões. Para perguntas pontuais responda diretamente. Para um trabalho em etapas, use o registro assim que identificar a entrega. A pessoa descreve o resultado esperado. Você determina as dependências e a sequência.
+
+## Comando no escopo ativo
+
+Na raiz do laboratório use `.venv/bin/python -I .agents/skills/gerir-projetos/scripts/gerir.py`. Na pasta da peça use `./python-lab .agents/skills/gerir-projetos/scripts/gerir.py`. Os exemplos mostram os argumentos finais. Execute o comando completo em cada ação.
+
+1. Comece por `retomar`. Confira a prioridade, o último resultado e os cartões vinculados. O registro local fica em resultados/gestao. Use `resumo` para uma leitura compacta sem rede. Reutilize o identificador registrado.
+2. Quando o usuário autorizou GitHub Projects para esse escopo, consulte `acesso` e, no primeiro vínculo, execute `conectar`. A rotina identifica a conta ativa e procura o quadro pessoal privado Laboratório 3D. Se faltar, cria um. Para o quadro indicado use `conectar --numero 1` com o número correto. Para um repositório próprio autorizado, inclua `--repositorio Nome`. Um clone de terceiros usa a conta de quem o instalou. Em um primeiro acesso auxilie a pessoa na autorização individual indicada pelo gh. Continue localmente nas entregas independentes.
+3. Registre uma tarefa por resultado verificável, primeiro as dependências. `avancar` seleciona a única atividade ativa. Cada operação salva localmente antes de sincronizar os resumos com o quadro conectado. Escreva nos campos somente informações autorizadas para esse quadro. Preserve anexos, credenciais e dados pessoais no ambiente local. A prova em arquivo envia apenas a sua assinatura.
+4. Ao receber nova mensagem, responda a dúvida, incorpore a correção ou adicione uma ideia futura com `--depois`. Uma troca explícita de prioridade pede `pausar` com ponto de retomada, seguida da nova ação. Use `bloquear` para uma dependência externa e prossiga no próximo resultado independente. Mantenha o histórico ao `replanejar` ou `reabrir`.
+5. Antes de concluir cada tarefa, confira o resultado e vincule uma prova. Prefira um arquivo local estável, relativo à pasta ativa, ou um link HTTPS cujo conteúdo você conferiu. A rotina verifica integridade de arquivos e formato de links. Use `revisar --final` antes de declarar a entrega concluída. Resolva as pendências identificadas. Para uma pausa ou atualização parcial use `revisar`.
+6. Em queda de rede, retome a tarefa local. `retomar` ou `sincronizar` reaplica as mudanças autorizadas e confere o GitHub. Código 2 indica fila pendente. Para divergência, leia o cartão e preserve a contribuição humana. Confira a conta, a atividade e o marcador exatos antes de reconciliar. `local` pausa a sincronização. `conectar` retoma o vínculo.
+
+## Exemplo de condução
+
+A caixa cede pelas alças e a pessoa também pensa em personalizar a tampa depois. A sequência interna começa assim.
+
+```bash
+registrar apoio "Comparar o fundo durante o transporte" --criterio "Comparação sob 1 kg com apoio nas alças" --proxima "Recuperar os desenhos"
+registrar imprimir "Conferir fabricação" --criterio "Trajetória, tempo e massa de cada revisão" --depende apoio --proxima "Conferir os vãos"
+registrar arte "Personalizar a tampa" --criterio "Prévia aprovada" --proxima "Retomar após o fundo" --depois
+avancar apoio "Apoios e carga conferidos" --proxima "Simular as duas geometrias"
+```
+
+Depois de realizar e conferir a comparação, por exemplo:
+
+```bash
+concluir apoio "Comparação e região crítica documentadas" --evidencia resultados/fundo/comparacao.md
+avancar imprimir "Geometrias conferidas" --proxima "Fatiar nas mesmas condições"
+```
+
+Conclua a fabricação com a evidência efetiva e confira a entrega. Se a pessoa perguntar o andamento, informe a descoberta e a ação que ela motivou. Exemplo de saída:
+
+> Localizei a deformação entre os apoios do fundo. Estou verificando se a nervura que reduziu essa deformação também preserva o tempo de impressão. A arte da tampa ficou para depois.

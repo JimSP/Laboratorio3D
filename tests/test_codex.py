@@ -146,6 +146,8 @@ def test_plugin_nativo(lab, tmp_path):
         hooks = chamar(2, "hooks/list", cwds=[str(p)])["data"][0]["hooks"]
         assert any(h["eventName"] == "sessionStart" and h.get("pluginId") == "laboratorio3d@laboratorio3d-local"
                    for h in hooks)
+        assert {"sessionStart", "userPromptSubmit", "stop"} <= {
+            h["eventName"] for h in hooks if h.get("pluginId") == "laboratorio3d@laboratorio3d-local"}
         thread = chamar(3, "thread/start", cwd=str(p), ephemeral=True,
                          approvalPolicy="never", sandbox="read-only")["thread"]["id"]
         resposta = chamar(4, "mcpServer/tool/call", threadId=thread, server="laboratorio3d",

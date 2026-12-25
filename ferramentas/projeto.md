@@ -14,4 +14,4 @@ Para decisões de engenharia consulte a referência pertinente indicada pela ski
 
 A orientação comum vem do [AGENTS.md da raiz](../../AGENTS.md). Quando o projeto for aberto isoladamente, leia essa orientação ao começar. Use os fluxos compartilhados e os critérios próprios desta peça. Guarde especializações locais neste arquivo.
 
-Para tarefas em várias etapas consulte o cartão do projeto ativo pela integração do GitHub ou por `gh project item-list NUMERO --owner DONO --limit 100 --format json`. Use o registro em resultados quando trabalhar localmente.
+Para tarefas em várias etapas use $gerir-projetos desde o primeiro pedido até a revisão final. Consulte o cartão do projeto ativo pela integração do GitHub ou por `gh project item-list NUMERO --owner DONO --limit 100 --format json`. Use o registro em resultados quando trabalhar localmente.

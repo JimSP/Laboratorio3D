@@ -14,7 +14,7 @@ O nome do projeto é opcional. Esse modo registra o catálogo local no perfil Co
 
 Em uma instalação já preparada, o assistente pode executar `.venv/bin/python -I ferramentas/integracao_codex.py` para instalar a extensão, e `.venv/bin/python -I ferramentas/projeto.py suporte` para preparar ou atualizar somente a peça indicada. O preparo reconhece sete versões oficiais do modelo anterior. Arquivos personalizados ficam intactos. Uma configuração MCP personalizada tem prioridade. Quando o instalador identificar esse caso, incorpore o servidor à configuração existente com a autorização da pessoa.
 
-Abra uma nova sessão em `projetos/suporte`. Revise o projeto antes de confiar nele. Em `/hooks`, confira a origem e o comando de SessionStart e aprove a definição para ativar a retomada automática. O Codex exige revisão individual por versão do hook. A conta, a confiança e a conexão com o GitHub ficam sob controle de cada pessoa.
+Abra uma nova sessão em `projetos/suporte`. Revise o projeto antes de confiar nele. Em `/hooks`, confira a origem e os comandos de SessionStart, UserPromptSubmit e Stop e aprove a definição para ativar a retomada automática. O Codex exige revisão individual por versão do hook. A conta, a confiança e a conexão com o GitHub ficam sob controle de cada pessoa.
 
 ## O que é compartilhado
 
@@ -36,6 +36,18 @@ O [servidor MCP](../plugins/laboratorio3d/laboratorio.py) usa entrada e saída p
 | Quais cenários faltam? | consultar_campanha | Cobertura e diferenças, decisão quando disponível |
 
 O [supervisor](../.agents/skills/planejar-ensaios/scripts/supervisionar.py) mantém uma trava por ensaio e gera a nota de conclusão automaticamente. A ação acompanhar espera a liberação dessa trava. O hook entrega contagens de tarefas na abertura ou retomada do projeto. Para avisos agendados use o modelo de acompanhamento dos fluxos quando houver pedido de horário ou frequência. O cálculo local precisa da estação em funcionamento.
+
+<a id="gestao"></a>
+
+## Gestão de entregas
+
+A [skill de gestão](../.agents/skills/gerir-projetos/SKILL.md) registra o plano dentro de resultados/gestao de cada projeto. As operações mantêm uma atividade ativa por escopo. A conclusão exige resultado e prova. A revisão final revalida arquivos locais pela assinatura, confere dependências e lista tarefas abertas ou bloqueadas. Uma atividade adiada fica separada da entrega. Uma URL é uma referência que o assistente confere ao anexar.
+
+O assistente usa `retomar` no início e `revisar --final` no fechamento. O hook SessionStart sinaliza uma entrega existente, UserPromptSubmit reforça o fluxo e Stop pede uma conferência adicional se o registro mudou desde a revisão. A execução dos hooks depende da aprovação da definição pelo usuário. Os hooks apenas consultam o estado local. A consulta MCP consultar_tarefas também mostra as contagens do planejamento.
+
+Para quem autorizou o GitHub Projects, o assistente executa `acesso` e `conectar` na pasta ativa. O primeiro acesso pode exigir login individual com a permissão [project](https://cli.github.com/manual/gh_project). O destino é um quadro pessoal privado e editável da conta ativa com os status de fila, andamento e conclusão. O vínculo com um repositório é opcional e exige que a pessoa seja administradora do repositório da própria conta. Em um quadro compartilhado, todos que têm permissão de leitura veem os resumos.
+
+O [adaptador do GitHub](../.agents/skills/gerir-projetos/scripts/quadro.py) usa a API GraphQL via gh. Cada projeto de peça tem identificador próprio. O assistente registra resumos autorizados, próximos passos e evidências. Arquivos locais permanecem no computador. Após cada mudança e na retomada, a sincronização procura os cartões pelos marcadores, preserva notas externas ao trecho gerenciado e relê o estado. Edições concorrentes no trecho gerenciado, cartões arquivados e mudanças de conta exigem reconciliação. O comando `local` pausa os envios. [Testes de acesso e sincronização](../tests/test_gestao.py) e [controle dos hooks](../tests/test_ganchos.py).
 
 ## Conferência
 
