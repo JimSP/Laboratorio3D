@@ -13,4 +13,10 @@ if [[ "$versao" != $'openfoam\t1912.200626-1+b1' ]]; then
     echo "Versão OpenFOAM divergente. Imagem preservada." >&2
     exit 1
 fi
-.venv/bin/python -I -m pytest -q tests
+mkdir -p .cache
+xml=$(mktemp "$PWD/.cache/controle.XXXXXXXX")
+trap 'rm -f -- "$xml"' EXIT
+status_testes=0
+.venv/bin/python -I -m pytest -q tests --junitxml="$xml" || status_testes=$?
+if [[ -s "$xml" ]]; then .venv/bin/python -I ferramentas/avaliar.py "$xml"; fi
+exit "$status_testes"

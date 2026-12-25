@@ -6,6 +6,8 @@ Imagine uma caixa que precisa carregar 1 kg de objetos. O fundo cede quando voc�
 
 Quando uma alça falha, por exemplo, o assistente verifica em que camada o vão começa a fechar e como a carga chega às paredes. Isso ajuda a escolher entre mudar o caminho de impressão e reforçar a peça. [Como o assistente escolhe as ferramentas e os testes](.agents/skills/planejar-ensaios/references/ferramentas.md).
 
+A instalação gera um painel local de verificação por atividade. O assistente consulta os resultados, investiga o que falhou e mostra o efeito para seu projeto. [Veja como as ferramentas foram verificadas](docs/cobertura.md#revisão-do-ambiente-por-função).
+
 ## O que você recebe
 
 Em cada entrega de peça, o assistente mostra um painel e entrega um relatório que abre no navegador. As imagens mostram a montagem, as curvas localizam o problema e a tabela compara as opções. No exemplo abaixo, encurtar a base deslocou os furos. A terceira versão recuperou o encaixe e manteve parte da economia.

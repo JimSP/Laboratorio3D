@@ -4,7 +4,7 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NOMES = ("ferramentas/contexto.sh", "plugins/laboratorio3d/.mcp.json",
+NOMES = ("ferramentas/avaliar.py", "ferramentas/contexto.sh", "plugins/laboratorio3d/.mcp.json",
          "plugins/laboratorio3d/skills/contexto-tecnico/SKILL.md",
          "plugins/laboratorio3d/skills/contexto-tecnico/agents/openai.yaml",
          "codex-lab", "ferramentas/ambiente.sh", "ferramentas/sistema.sh",
@@ -13,7 +13,7 @@ NOMES = ("ferramentas/contexto.sh", "plugins/laboratorio3d/.mcp.json",
          "plugins/laboratorio3d/laboratorio.py", "plugins/laboratorio3d/skills/conduzir-laboratorio/SKILL.md",
          "plugins/laboratorio3d/skills/conduzir-laboratorio/agents/openai.yaml",
          ".agents/skills/geometria-3d/assets/formas.svg", ".github/workflows/ubuntu.yml", ".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
-         "uv.lock", "README.md", "docs/guia-tecnico.md", "docs/suporte.png", "docs/encaixe.png", "docs/atendimento.md", "docs/cobertura.md",
+         "uv.lock", "README.md", "docs/guia-tecnico.md", "docs/suporte.png", "docs/encaixe.png", "docs/controles.png", "docs/atendimento.md", "docs/cobertura.md",
          "exemplo", "ferramentas/exemplo.py", "AGENTS.md", "setup.sh", "verificar.command",
          "ferramentas/links.swift", "ferramentas/Dockerfile", "ferramentas/bambu.sh", "ferramentas/scad.sh", "ferramentas/python-lab",
          "ferramentas/projeto.ignore", "ferramentas/projeto.md", "ferramentas/projeto.py",
