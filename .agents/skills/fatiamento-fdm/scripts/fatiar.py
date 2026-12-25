@@ -1,6 +1,6 @@
 """Fatia um ou mais STLs locais mantendo os perfis e o relatório na pasta do ensaio."""
 import argparse
-from hashlib import sha256
+from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
@@ -108,6 +108,11 @@ def fatiar(stl, pasta, perfis, mesa, *, organizar=True):
     else:
         resumo = dict(pecas=itens, mesas=len(placas))
         aviso = [p["warning_message"] for p in placas if p.get("warning_message")]
+    resumo["gcode_sha256"] = {}
+    for placa in placas:
+        arquivo = saida/f"plate_{int(placa['id'])}.gcode"
+        with arquivo.open("rb") as fd:
+            resumo["gcode_sha256"][arquivo.name] = file_digest(fd,"sha256").hexdigest()
     if not organizar:
         resumo["desvios_xy_mm"] = desvios
     resumo.update(perfis=perfis, mesa=mesa, tempo_estimado_s=sum(tempos),
