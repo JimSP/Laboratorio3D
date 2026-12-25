@@ -2,6 +2,32 @@
 
 Conduza o trabalho no projeto ativo. Reutilize dados e resultados pertinentes. Em scripts de `ensaios/` use `./python-lab ensaios/nome.py`. Os módulos `laboratorio3d` já estão disponíveis. Para importar um script de uma skill, acrescente só a pasta scripts correspondente ao caminho de importação, como no [exemplo integrado](../scripts/integrar.py). Confira a versão e use os valores da máquina identificada no projeto.
 
+## Do pedido à entrega
+
+Escolha o ponto de entrada pela decisão. Consulte [os mecanismos e ferramentas](recursos.md) e use os [exemplos de resposta](respostas.md). Cada etapa aproveita a última evidência compatível da peça.
+
+| Pedido | Percurso | Evidência que orienta a próxima ação |
+|---|---|---|
+| Criar uma peça funcional | Geometria, material, esforço de uso, fatiamento e renderização | Confira seção crítica, encaixe e trajetórias. Corrija o desenho onde a função se perde e compare com a referência. |
+| Melhorar tempo ou consumo | Compare perfis, localize a diferença por função e confira a região afetada no G-code | Se a seção resistente mudou, reavalie a carga na geometria depositada. Mostre os ganhos e a margem de cada opção. |
+| Recuperar desempenho | Identifique o cenário em que o resultado muda, consulte a biblioteca e isole o fator | Para voo, leve massa, inércia e centro de gravidade de cada fatiamento à comparação com a mesma condição de lançamento. Explique inversões por cenário. |
+| Produzir ou orçar | Use os tempos e massas da mesma revisão e a quantidade do pedido, confira o canal e calcule custo e preço | Distinga previsão, tarifa consultada e repasse medido. Para transferência e início de impressão obtenha a autorização específica de cada ação. |
+| Continuar uma investigação | Recupere cartão, entrada, versão, estado e matriz de casos | Reaproveite os casos íntegros. Resolva primeiro a divergência que pode alterar a decisão. |
+
+### Conectores e resultados
+
+No projeto ativo, use o MCP `laboratorio3d` quando disponível. Consulte `consultar_material` para a ficha de PLA Basic, `consultar_fatiamento` para o lote e `consultar_campanha` para a matriz. Para os dois últimos, informe `pasta` relativa a resultados, por exemplo `lote`. Para outros materiais ou em sessões abertas na raiz, consulte diretamente os arquivos da peça e o acervo. Confira a revisão de origem antes de combinar dados.
+
+Para conferir a publicação, consulte o commit e os arquivos pela integração GitHub autorizada. Para Projects, use a ferramenta de quadro disponível ou a CLI `gh project item-list NUMERO --owner DONO --limit 100 --format json`. Localize o cartão por projeto e entrega, confira o identificador antes de atualizá-lo e vincule a evidência pública autorizada. Em trabalho local, mantenha em resultados a [nota de retomada](respostas.md). Transporte apenas o resumo autorizado quando a conexão voltar.
+
+### Acompanhamento automático
+
+Execute `./python-lab .agents/skills/planejar-ensaios/scripts/supervisionar.py iniciar ensaios/caso.py` para uma campanha local longa já conferida. O supervisor registra estado, histórico e uma nota ao terminar em `resultados/tarefas/caso.py/`. Use a ação `acompanhar` com o mesmo caminho para aguardar o encerramento pela trava do processo. Para uma consulta imediata use `estado` ou o MCP `consultar_tarefas`. A execução finalizada indica saída zero do processo. Verifique os casos e o relatório antes de encerrar o cartão.
+
+Ao abrir ou retomar uma sessão, o hook SessionStart do plugin apresenta as contagens. Use a automação da conversa quando a pessoa pedir acompanhamento posterior. Configure a cadência e a condição de encerramento para o ensaio identificado. Exemplo para um pedido de aviso a cada hora até terminar:
+
+> A cada hora, consulte o estado de ensaios/caso.py neste projeto. Se ativa, continue o acompanhamento. Se finalizada, confira os cenários, comunique o resultado e encerre o acompanhamento. Se interrompida, informe o último caso íntegro e a causa registrada e encerre o acompanhamento. Mantenha a consulta em modo de leitura.
+
 ## Paredes e nervuras
 
 Use `deposito.ler` no G-code anotado de uma única peça e material. `laboratorio3d.estrutura.paineis_depositados(trechos, origem, forma, passo, material, angulo)` retorna nós, painéis e mapa de espessuras. A origem é o canto local na mesa em mm, forma indica células em X e Y e o ângulo indica a rotação do eixo X da peça na mesa em graus. A união por plano exclui auxiliares, mantém vazios resolvidos pela grade e projeta a área ocupada em uma espessura média por célula. Escolha passo que resolva a menor parede e confira continuidade e convergência. A projeção pode unir camadas desconectadas e perde a excentricidade das nervuras. Use em placas conectadas sem cavidades sobrepostas. Para esforços fora do plano ou paredes verticais, modele painéis na orientação real com `cascas`.

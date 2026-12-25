@@ -4,6 +4,8 @@ Use esta matriz para decidir se o laboratório já resolve um problema completo.
 
 ## O que já tem evidência
 
+A [integração nativa com o Codex](codex.md) cobre herança, fluxos, plugin, consultas de resultados e acompanhamento. Veja os [testes isolados](../tests/test_codex.py).
+
 | Necessidade | Caminho disponível | Evidência e limite |
 |---|---|---|
 | Abrir um projeto sem misturar dados | [Instalação](guia-tecnico.md), [criação de projeto](../ferramentas/projeto.py) e skills compartilhadas | [Isolamento, descoberta e importação](../tests/test_projeto.py). A instalação identifica ferramentas existentes. Licenças e acesso a contas dependem da pessoa. |

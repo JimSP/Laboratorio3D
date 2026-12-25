@@ -10,7 +10,7 @@ As notas de engenharia em .agents/skills/<nome>/references/ são conhecimento co
 
 Se a pessoa perguntar como começar, convide-a a descrever o que quer fazer. Dê um exemplo curto. Quando ela pedir a demonstração, execute `./exemplo` na raiz e apresente a imagem, o resultado e o link da página gerada. Assuma a operação do terminal. Se pediu um trabalho real, siga direto para o projeto.
 
-Ao preparar o ambiente a pedido do usuário, confira plataforma e instalação. Use `./setup.sh` se for preciso instalar, explique mudanças no computador e respeite as permissões. Para um projeto novo use `.venv/bin/python -I ferramentas/projeto.py nome-do-projeto`, com um nome simples relacionado ao pedido. Trabalhe nessa pasta e leia seu AGENTS.md. Responda a perguntas conceituais diretamente, a partir das evidências pertinentes.
+Ao preparar o ambiente a pedido do usuário, confira plataforma e instalação. Se a pessoa pedir o plugin, siga [a instalação do Codex](docs/codex.md) com `./setup.sh --plugin` e o nome do projeto. Para a instalação padrão use `./setup.sh`. Em ambos os modos, explique mudanças no computador e respeite as permissões. Para um projeto novo use `.venv/bin/python -I ferramentas/projeto.py nome-do-projeto`, com um nome simples relacionado ao pedido. Trabalhe nessa pasta e leia seu AGENTS.md. Ao retomar um projeto de uma versão anterior, execute o mesmo preparo para o nome indicado antes de ler as regras locais. Ele atualiza apenas modelos oficiais intactos. Para orientações personalizadas, aplique as escolhas específicas junto ao fluxo comum. Responda a perguntas conceituais diretamente, a partir das evidências pertinentes.
 
 ## Atendimento a quem está começando
 

@@ -4,7 +4,11 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NOMES = (".agents/skills/geometria-3d/assets/formas.svg", ".github/workflows/ubuntu.yml", ".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
+NOMES = ("ferramentas/integracao_codex.py", ".agents/plugins/marketplace.json", "docs/codex.md",
+         "plugins/laboratorio3d/.codex-plugin/plugin.json", "plugins/laboratorio3d/hooks/hooks.json",
+         "plugins/laboratorio3d/laboratorio.py", "plugins/laboratorio3d/skills/conduzir-laboratorio/SKILL.md",
+         "plugins/laboratorio3d/skills/conduzir-laboratorio/agents/openai.yaml",
+         ".agents/skills/geometria-3d/assets/formas.svg", ".github/workflows/ubuntu.yml", ".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
          "uv.lock", "README.md", "docs/guia-tecnico.md", "docs/suporte.png", "docs/atendimento.md", "docs/cobertura.md",
          "exemplo", "ferramentas/exemplo.py", "AGENTS.md", "setup.sh", "verificar.command",
          "ferramentas/links.swift", "ferramentas/Dockerfile", "ferramentas/bambu.sh", "ferramentas/scad.sh", "ferramentas/python-lab",

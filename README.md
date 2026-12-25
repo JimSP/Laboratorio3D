@@ -55,6 +55,8 @@ Na [biblioteca visual de formas](.agents/skills/geometria-3d/references/formas.m
 
 Cada projeto guarda seus próprios arquivos. O laboratório compartilha as ferramentas e as [referências de engenharia](.agents/skills/validar-engenharia/references/biblioteca.md). Uma simulação ajuda a comparar alternativas e tem limites. Em aplicações que envolvem segurança, é preciso confirmar as condições reais de uso.
 
+Para retomar ensaios e consultar resultados na conversa, peça ao Codex “prepare o laboratório com o plugin e crie meu projeto”. Veja [como ativar o acompanhamento](docs/codex.md).
+
 <details>
 <summary><strong>Prefiro usar o terminal</strong></summary>
 

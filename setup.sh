@@ -6,7 +6,9 @@ export PATH="$PWD/.cache/bin:$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local
 unset VIRTUAL_ENV PYTHONPATH PYTHONHOME UV_PROJECT_ENVIRONMENT UV_PYTHON
 falha() { echo "$*" >&2; exit 1; }
 tem() { command -v "$1" >/dev/null 2>&1; }
-[[ $# -le 1 ]] || falha "Uso: ./setup.sh [nome-do-projeto]"
+plugin=0
+if [[ "${1:-}" == --plugin ]]; then plugin=1; shift; fi
+[[ $# -le 1 ]] || falha "Uso: ./setup.sh [--plugin] [nome-do-projeto]"
 if [[ $# == 1 ]]; then
     [[ "$1" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || falha "Nome de projeto inválido."
 fi
@@ -151,3 +153,4 @@ else
 fi
 ./verificar.command
 if [[ $# == 1 ]]; then .venv/bin/python -I ferramentas/projeto.py "$1"; fi
+if [[ "$plugin" == 1 ]]; then .venv/bin/python -I ferramentas/integracao_codex.py; fi

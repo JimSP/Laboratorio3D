@@ -1,0 +1,10 @@
+{
+  "name": "laboratorio3d-local",
+  "interface": {"displayName": "Laboratório de impressão 3D"},
+  "plugins": [{
+    "name": "laboratorio3d",
+    "source": {"source": "local", "path": "./plugins/laboratorio3d"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}

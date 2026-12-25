@@ -1,0 +1,18 @@
+{
+  "name": "laboratorio3d",
+  "version": "1.0.0",
+  "description": "Conduz investigações de engenharia no Laboratorio3D, consulta materiais, compara fatiamentos e acompanha campanhas no projeto ativo.",
+  "author": {
+    "name": "JimSP"
+  },
+  "homepage": "https://github.com/JimSP/Laboratorio3D",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Laboratório 3D",
+    "shortDescription": "Investigar peças e acompanhar ensaios no projeto ativo",
+    "defaultPrompt": [
+      "Retome a investigação da peça e explique qual alteração traz o melhor resultado para o uso pedido."
+    ]
+  }
+}

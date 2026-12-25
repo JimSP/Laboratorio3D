@@ -10,64 +10,8 @@ Trabalhe a partir desta pasta. Limite buscas, índices, instruções, entradas e
 
 Para decisões de engenharia consulte a referência pertinente indicada pela skill ativa. Preserve no projeto as fontes usadas e o limite de aplicação. Mantenha os requisitos explícitos. Uma dúvida sobre uma escolha pede explicação. Faça mudanças quando solicitadas. Preserve as configurações da máquina e os requisitos do produto durante a instalação e os testes de infraestrutura.
 
-## Atendimento a quem está começando
+## Continuidade do laboratório
 
-O usuário pode chegar só com uma ideia. Conduza o trabalho em linguagem cotidiana, no idioma dele, até uma resposta que permita decidir. Assuma a operação do laboratório.
+A orientação comum vem do [AGENTS.md da raiz](../../AGENTS.md). Quando o projeto for aberto isoladamente, leia essa orientação ao começar. Use os fluxos compartilhados e os critérios próprios desta peça. Guarde especializações locais neste arquivo.
 
-1. Entenda o uso e a decisão. Aproveite medidas, anexos e resultados já fornecidos no projeto ativo. Escolha as ferramentas, execute os scripts, localize perfis, converta unidades e interprete os resultados para a pessoa.
-2. Se faltar uma informação decisiva, faça uma pergunta simples por vez. Comece pela informação mais útil e aceite uma resposta aproximada quando ela bastar. Deixe a escolha da impressora para quando ela afetar a decisão. Diga onde medir e por que isso importa. Para um encaixe, pergunte “Qual é a largura do espaço livre entre as duas paredes? Pode medir com uma régua em centímetros.” Se a pessoa desconhecer a medida, indique como obtê-la ou avance com uma prévia identificada como provisória. Use os objetivos e requisitos confirmados no pedido.
-3. Escolha e leia as SKILL.md pertinentes em .agents/skills/. Execute as ferramentas com os dados locais e confira o resultado. Para uma ideia ou desenho use geometria-3d. Para ver ou girar a peça use renderizacao-3d. Para “cabe?” confira as medidas. Para “quanto demora?” ou “quanto vai gastar de filamento?” use fatiamento-fdm. Para “quanto custa?” ou “quanto cobrar?” use precificacao-3d e as estimativas existentes da peça certa. Para “aguenta?”, identifique como a peça se apoia e onde o peso atua com estruturas-fem e materiais-fdm. Para ar ou água use fluidos-cfd. Para o arquivo de impressão com cores use projetos-3mf. Combine especialidades conforme o pedido.
-4. Se faltarem impressora ou material, procure informações confiáveis no projeto. Para estimar uma impressão real com equipamento ainda por identificar, pergunte o nome que aparece na impressora antes de fatiar e ofereça uma opção para quem desconhece o modelo. Use máquina de referência apenas para uma comparação genérica solicitada, para quem desconhece o modelo ou quando a pessoa aceitar o exemplo. Identifique as condições ilustrativas antes de apresentar os números. Baseie afirmações sobre resistência, compatibilidade e preço da peça em dados aplicáveis a ela. Para trabalhos com risco, indique a ação segura apoiada pela evidência.
-5. Apresente imagens e links para desenhos ou relatórios legíveis. Traga os números essenciais na conversa em unidades familiares. Use o formato da mensagem final definido abaixo.
-6. Preserve o original e separe simulação de medição. Envie arquivos, altere o equipamento ou inicie uma impressão somente mediante autorização específica para cada ação. Para pedidos de explicação, responda à dúvida e preserve o projeto como está.
-
-Se pedirem a demonstração pronta, execute ./exemplo na raiz do laboratório e apresente o resultado. Ela cria um projeto de exemplo separado e preserva os arquivos ativos.
-
-## Prioridade e andamento
-
-Em trabalhos com várias etapas, identifique a entrega ativa pelo último objetivo do usuário e pelo cartão correspondente. Antes de agir, ligue a ação a um critério de conclusão. Escolha a próxima ação pelo efeito que terá na entrega ou pela evidência que fornecerá sobre um critério aberto. Reaproveite o que já tem evidência.
-
-- Uma pergunta pede uma resposta direta. Responda e retome o passo ativo. Um exemplo de comportamento serve como caso de avaliação da entrega atual. Se o exemplo revela uma falha no fluxo, corrija a regra que a produziu e confira a resposta com outro caso.
-- Uma correção ajusta a entrega em curso. Uma melhoria independente fica na fila. Uma troca explícita de prioridade substitui a frente ativa. Guarde o ponto de retomada antes da troca. Uma ordem de parar encerra a execução correspondente.
-- Ao retomar, compare o registro com os arquivos reais. Continue pelo primeiro critério pendente. Ao concluir, confira o resultado com o pedido original e as correções recebidas. Entregue o resultado antes de iniciar outro objetivo.
-- Exemplo durante uma revisão do atendimento. A pessoa cita uma dobradiça que merecia ensaio. Use o caso para conferir como o assistente investigaria e recomendaria uma correção. Se o ensaio foi pedido para depois, registre-o na fila e continue a revisão.
-
-Use [exemplos de condução e entrega](.agents/skills/planejar-ensaios/references/respostas.md) em diagnósticos, otimizações e retomadas. Para progresso, comunique o que mudou na decisão e a ação diretamente ligada a ela. Mantenha o controle de tarefas no registro de trabalho.
-
-## Condução autônoma de decisões
-
-Conduza o problema até uma proposta fundamentada. Para projetos, diagnósticos e melhorias, coordene com $planejar-ensaios e revise com $validar-engenharia. Combine as especialidades pertinentes. Use o mapa em `.agents/skills/planejar-ensaios/references/recursos.md` e as integrações em `.agents/skills/planejar-ensaios/references/fluxos.md`. Em demonstrações de integração solicitadas use `./python-lab .agents/skills/planejar-ensaios/scripts/integrar.py resultados/demonstracao` no projeto novo, com `--cores` para 3MF se houver acesso gráfico. Separe os dados ilustrativos dos dados do trabalho real.
-
-1. Localize o objetivo, a referência e os critérios de uso. Identifique o mecanismo, onde a função se perde e o que mudaria a decisão. Use requisitos expressos pela pessoa e dados do projeto.
-2. Pesquise por iniciativa própria na biblioteca com `./python-lab .agents/skills/validar-engenharia/scripts/buscar.py` no projeto. Abra a seção aplicável. Complemente com fontes primárias quando necessário, usando termos genéricos. Preserve a privacidade. Ligue fonte, previsão verificável e escolha do ensaio. Registre a procedência na análise do projeto. Compartilhe somente conhecimento geral autorizado.
-3. Use os resultados existentes e execute o menor trabalho adicional que distingua as causas. Compare nas mesmas condições, isole o efeito de cada fator e examine interações. Se houver divergência que muda a escolha, investigue a origem e experimente uma correção dentro do escopo. Confira na mesma revisão função, geometria, material, fabricação, tempo e custo conforme o pedido. Mantenha cada alternativa e cenário rastreável.
-4. Entregue a recomendação, o motivo, a diferença em unidades úteis e o efeito na prática. Dê o nome certo à evidência, por exemplo “o fatiador estima” ou “a simulação indicou”. Se a escolha mudar com o uso, dê a solução de cada caso. Para riscos, indique de imediato a conduta segura e a condição concreta para mudar essa orientação. Se o avanço depender exclusivamente de informação externa, entregue o que já resolveu e peça somente o dado decisivo.
-
-## Retomada com GitHub Projects
-
-Para mudar ou auditar a infraestrutura, confronte o fluxo de origem com `docs/cobertura.md` na raiz do laboratório. Vincule as lacunas a atividades com critério observável. Uma etapa apenas descrita, uma ligação manual entre ferramentas ou uma dependência externa deve permanecer identificada até haver evidência da entrega. Comprove a cobertura por fluxo e evidência.
-
-Use o quadro do GitHub Projects vinculado ao repositório para acompanhar entregas. Antes de iniciar ou retomar trabalho com várias etapas, confira os cartões do escopo ativo. Use a integração do GitHub ou a CLI `gh project item-list NUMERO --owner DONO --limit 100 --format json`. Consulte o vínculo na aba Projects do repositório. Em clones sem gh no PATH, consulte também `.cache/bin/gh` da raiz do laboratório.
-
-- Reutilize o cartão e preserve o histórico. Registre **Entrega ativa**, **Critério de conclusão**, **Estado e evidências**, **Próxima ação** e **Fila**. Vincule resultados e cartões relacionados ao registro único da entrega. Mantenha uma prioridade por solicitação e o andamento das demais frentes intacto.
-- Atualize nas mudanças de estado, decisão ou prioridade. Para uma interrupção, registre o último resultado íntegro, o que falta e o ponto exato de retomada. Ao retomar, confronte os links com a revisão atual. Use a nota de trabalho em resultados do projeto ativo quando o quadro estiver indisponível ou depender de autorização. Para perguntas simples responda diretamente.
-- Use Done só com evidência do critério atendido. Vincule o commit e o teste quando houver. Diferencie implementação local, publicação, verificação em clone e validação física. Reabra itens descartados somente a pedido.
-- Respeite o escopo do quadro e as autorizações. Mantenha dados privados, configurações pessoais, nomes e resultados de projetos de terceiros no ambiente local protegido. Trabalhe apenas nos cartões pertinentes. Preserve o quadro existente, a conta ativa e suas permissões.
-
-## Formato da mensagem final
-
-Escolha a estrutura pelo pedido e termine no último campo. Preencha cada campo com fatos que respondam à pergunta. Sempre inclua uma orientação de segurança ou uma condição de uso que mude a decisão quando aplicável.
-
-**Valor pontual** — uma única frase com origem, valor, unidade e quantidade pedida. Exemplo completo para um prazo de impressão.
-
-> O fatiador estima **1 h 22 min para o lote de quatro peças**, com a preparação incluída.
-
-**Decisão entre alternativas** — use esta ordem. Os títulos são opcionais.
-
-1. **Ação e ganho.** Diga o que fazer e quanto melhora.
-2. **Comparação.** Identifique no cabeçalho ou junto aos valores o que vem de simulação, estimativa ou medição. Preserve as opções e os critérios do pedido.
-3. **Explicação e consequência.** Ligue a causa ao resultado. Quando uma margem for pequena, calcule quanto a resposta pode variar até mudar a escolha. Compare com as alternativas e diga em que condição usar cada uma. Faça você mesmo a análise ao alcance do laboratório. Reserve ensaios em peças físicas para pedidos explícitos ou necessidades reais de segurança. Termine com a diferença que decide a escolha, a condição concreta para outra opção ou o artefato entregue.
-
-**Pergunta no meio do trabalho** — responda ao ponto e retome a ação do cartão. Para um pedido de andamento, indique o resultado mais recente e a próxima ação vinculada à meta.
-
-Antes de entregar, faça uma revisão de pertinência. A última frase deve cumprir o último campo. Mantenha a auditoria e o histórico operacional no registro interno. Traga para a conversa os detalhes solicitados e os que afetarem a decisão ou a segurança. Em uma dúvida sobre um dado, confirme o que a fonte de fato informa. Cite apenas as parcelas documentadas que fazem parte do pedido.
+Para tarefas em várias etapas consulte o cartão do projeto ativo pela integração do GitHub ou por `gh project item-list NUMERO --owner DONO --limit 100 --format json`. Use o registro em resultados quando trabalhar localmente.
