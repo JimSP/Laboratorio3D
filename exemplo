@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+if [[ ! -x .venv/bin/python ]]; then
+    echo 'O laboratório ainda precisa ser instalado. Peça ao Codex para preparar o ambiente ou execute ./setup.sh nesta pasta.' >&2
+    exit 1
+fi
+exec .venv/bin/python -I -B ferramentas/exemplo.py

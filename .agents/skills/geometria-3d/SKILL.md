@@ -1,9 +1,11 @@
 ---
 name: geometria-3d
-description: Criar ou modificar CAD paramétrico, conferir STL e 3MF, operações booleanas, dimensões, orientação e renderizações. O consumo real de trajetória cabe ao fatiamento.
+description: Criar ou modificar CAD paramétrico, conferir STL e 3MF, operações booleanas, dimensões, encaixes e orientação. Para gerar vistas use renderizacao-3d. O consumo real de trajetória cabe ao fatiamento.
 ---
 
 # Geometria 3D
+
+Se a pessoa traz apenas uma ideia, ajude a escolher a primeira medida que vai definir o desenho. Mostre onde apoiar a régua e use as unidades que ela conhece. Se já houver uma peça, use a ferramenta para medi-la. Para perguntas sobre encaixe, explique a folga por lado. Para mostrar o desenho, acione $renderizacao-3d.
 
 Preserve o modelo paramétrico e o sistema de coordenadas. Explicite a transformação entre a peça, os eixos físicos e a mesa. Registre as unidades antes de importar STL. Para 3MF, confira unidades, instâncias e transformações da montagem antes de converter.
 

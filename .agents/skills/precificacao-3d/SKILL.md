@@ -5,6 +5,8 @@ description: Estimar custo por kit e por pedido, margem em reais, preço de equi
 
 # Precificação de impressão 3D
 
+Monte a entrada para o usuário. Aproveite registros locais, recibos e estimativas compatíveis. Pergunte pelo que falta em termos de compra ou venda, um dado por vez. Se só conhece o valor do rolo e a quantidade usada, apresente o custo parcial do plástico e explique o que falta. Converta centavos para reais na resposta e mantenha o JSON interno. Não apresente valores do exemplo como custo real.
+
 Copie o [exemplo fictício](assets/exemplo.json) para um novo arquivo em dados/ e substitua os valores. Registre fonte, data e abrangência das tarifas, frete e tributos no projeto. Valores em reais, tempos nas unidades dos campos e percentuais em pontos percentuais. Use ponto decimal no JSON. O programa imprime os valores monetários em **centavos**.
 
 ```sh

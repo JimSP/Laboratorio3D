@@ -5,6 +5,8 @@ description: Analisar rigidez, tensões, flambagem, cargas e deformações por e
 
 # Análise estrutural
 
+Para “aguenta?” sem desenho ou dados suficientes, explique a limitação e pergunte primeiro pela informação que muda a análise, como onde a peça se apoia. Se a pessoa estiver começando, avance uma pergunta por vez. Não declare uma carga segura com base no aspecto da peça ou apenas na ficha do material.
+
 Desenhe o caminho de carga, apoios, contatos e direção das camadas. Escolha barras, cascas ou sólidos conforme os modos de falha relevantes. Identifique o que a idealização exclui. Para OpenSees use ./python-lab com import opensees.openseespy as ops e limpe o domínio entre casos com ops.wipe().
 
 Mantenha um sistema coerente, por exemplo N, mm e MPa em estática. Distinga massa de força, área carregada e peso próprio. Mapeie as propriedades da ficha às direções da impressão. Modele paredes e nervuras ou justifique qualquer homogeneização. Não converta porcentagem de preenchimento diretamente em módulo elástico.
