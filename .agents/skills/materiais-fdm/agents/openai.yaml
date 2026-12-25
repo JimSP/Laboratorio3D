@@ -1,0 +1,4 @@
+interface:
+  display_name: "Materiais FDM"
+  short_description: "Selecionar propriedades por fonte e orientação de impressão"
+  default_prompt: "Use $materiais-fdm e verifique quais dados de PLA Basic se aplicam à peça na direção Z."

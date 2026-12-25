@@ -1,0 +1,4 @@
+interface:
+  display_name: "Projetos 3MF e AMS"
+  short_description: "Inspecionar montagem, filamentos e purga em 3MF"
+  default_prompt: "Use $projetos-3mf e confira o projeto editável e os parâmetros de troca sem modificar o original."

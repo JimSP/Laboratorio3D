@@ -1,0 +1,87 @@
+# Biblioteca técnica de engenharia
+
+As fichas abaixo são sínteses locais para orientar decisões, inclusive offline. Os títulos dão acesso às publicações. O nível de leitura indica o material conferido, sem presumir acesso ao texto integral. Para extrair coeficientes consulte a seção e as condições da publicação original. O catálogo não redistribui os PDFs.
+
+## Fabricação, tolerâncias e comportamento do PLA
+
+### F1 • Interfaces e anisotropia
+
+D. B. Perez, E. Celik e R. L. Karkkainen, 2021. [Investigation of Interlayer Interface Strength and Print Morphology Effects in Fused Deposition Modeling 3D-Printed PLA](https://doi.org/10.1089/3dp.2020.0109). *3D Printing and Additive Manufacturing*. [Resumo conferido no PubMed](https://pubmed.ncbi.nlm.nih.gov/36655175/).
+
+O estudo combina tração na direção das camadas e elementos finitos da microestrutura. As propriedades da amostra diferem das propriedades do filamento. Para analisar ruptura entre camadas, registre orientação, vazios e contato dos cordões. Não transporte os números daquele PLA para outra formulação sem caracterização.
+
+### F2 • Tempo sob carga e tratamento térmico
+
+A. Bertocco et al., 2022. [Stress Relaxation Behavior of Additively Manufactured Polylactic Acid (PLA)](https://doi.org/10.3390/ma15103509). *Materials*. Texto consultado, ensaios e conclusões.
+
+A direção dos cordões, o contorno e o tratamento térmico compõem o histórico do corpo ensaiado. O estudo mede a evolução da tensão sob deformação imposta. Para encaixes mantidos deformados, considere perda de força com o tempo. Para carga sustentada, procure dados de fluência sob tensão imposta. Uma curva de relaxação não fornece diretamente a flecha de longo prazo.
+
+### F3 • Pontes e vãos sem suporte
+
+C. Yang et al., 2021. [Experimental Study on the Dimension Error of Bridged Structures Printed by Fused Deposition Modeling](https://doi.org/10.1088/1755-1315/772/1/012069). *IOP Conference Series: Earth and Environmental Science*. Resumo do editor.
+
+O experimento investiga a flecha variando vão, camada, velocidade e temperatura. Para testar uma abertura ou o teto de um canal, registre o vão real de cada linha e essas condições. Não adote uma distância máxima universal. Uma ponte ancorada pode ainda deformar a passagem.
+
+### F4 • Encaixes e atrito
+
+P. A. Passeraub et al., 2024. [A Study of Fit and Friction Force as a Function of the Printing Process for FFF 3D-Printed Piston–Cylinder Assembly](https://doi.org/10.3390/jmmp8060249). *Journal of Manufacturing and Materials Processing*. Texto consultado, resumo e resultados.
+
+A montagem estudada relaciona fabricação, ajuste dimensional e força de deslizamento. Separe folga nominal, erro de forma e resistência ao movimento. Para uma junta nova confira orientação, superfícies em contato e caminho de inserção. A geometria cilíndrica estudada não fixa a folga de uma trava de outra forma.
+
+### F5 • Dados do fabricante e método estrutural
+
+[Bambu Lab, PLA Basic, TDS V3.0](https://store.bblcdn.com/s1/default/58b85d0f3db94878854a28fdb8a0006e/Bambu_PLA_Basic_Technical_Data_Sheet.pdf), páginas 2 a 4 verificadas. [Dados e limites de uso](../../materiais-fdm/references/pla-basic.md) e [ensaio estrutural](../../estruturas-fem/references/pecas-fdm.md). A ficha descreve propriedades típicas e o preparo das amostras. Preserve em cada cálculo a distinção entre condições do ensaio, processo fatiado e dados medidos da peça.
+
+## Métodos numéricos, experimentos e incerteza
+
+### N1 • Erro de discretização
+
+I. B. Celik et al., 2008. [Procedure for Estimation and Reporting of Uncertainty Due to Discretization in CFD Applications](https://doi.org/10.1115/1.2960953). *Journal of Fluids Engineering*. Resumo e registro bibliográfico. O procedimento organiza estimativas da incerteza de discretização. Antes de aplicá-lo, verifique a sequência de refinamento, as grandezas de interesse e o comportamento da solução. [Orientação operacional de convergência espacial da NASA](https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html), texto consultado.
+
+### N2 • Refinamento com dispersão
+
+L. Eça e M. Hoekstra, 2014. [A procedure for the estimation of the numerical uncertainty of CFD calculations based on grid refinement studies](https://doi.org/10.1016/j.jcp.2014.01.006). *Journal of Computational Physics*. Resumo do editor.
+
+O método trata sequências de refinamento sistemático e ajusta o comportamento do erro. Se a tendência oscila, preserve os pontos, examine dispersão e outras fontes de erro e decida se é preciso ampliar a sequência. Não extraia uma precisão percentual de duas malhas próximas ou de uma extrapolação monotônica inadequada.
+
+### N3 • Convergência, verificação e validação
+
+NASA Glenn, tutorial de verificação e validação. Textos consultados sobre [convergência iterativa](https://www.grc.nasa.gov/www/wind/valid/tutorial/iterconv.html) e [validação](https://www.grc.nasa.gov/www/wind/valid/tutorial/valassess.html). Antes de comparar discretizações, cheque a evolução da grandeza usada para decidir. Antes de alegar precisão física, compare com evidência experimental independente no domínio de aplicação. [Procedimento do laboratório](../../fluidos-cfd/references/malha-e-convergencia.md).
+
+### N4 • Planejamento e propagação da incerteza
+
+NIST/SEMATECH, [seção 5.2.1.2 do Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/pri/section2/pri212.htm), e NIST, [Technical Note 1297, apêndice A](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty). Textos consultados. A variação isolada pode perder interações. Uma mesma fonte de incerteza pode afetar as duas alternativas. Considere a covariância em comparações pareadas. Veja [campanhas](../../planejar-ensaios/references/campanhas.md) e [propagação](evidencia.md).
+
+## Aerodinâmica de baixa velocidade e dinâmica
+
+### A1 • Comparação de planadores em túnel e em voo
+
+M. Koike e M. Ishii, 2009. [Aerodynamic Performance of Hand Launch Glider](https://doi.org/10.2322/jjsass.57.166). [Resumo do editor](https://www.jstage.jst.go.jp/article/jjsass/57/663/57_663_166/_article/-char/en). O trabalho examina modelos na vizinhança de Reynolds 20 mil e a consistência entre túnel de vento e planeio em ar calmo. Use o desenho do ensaio como referência metodológica. Igualdade aproximada de Reynolds não iguala perfil, razão de aspecto, centro de gravidade ou lançamento.
+
+### A2 • Medição de estabilidade
+
+D. V. Uhlig e M. S. Selig, 2011. [Stability and Control Characteristics of Micro Air Vehicles from Experimental Measurements](https://doi.org/10.2514/6.2011-3659). [Texto dos autores](https://m-selig.ae.illinois.edu/pubs/UhligSelig-2011-AIAA-2011-3659-MAVsMotionTracking.pdf), primeira página e resumo consultados. Os autores inferiram forças e momentos por rastreamento de voo em dois veículos a Reynolds abaixo de 25 mil. Houve diferença entre estabilidade estimada e observada. Não deduza amortecimento ou posição ótima do CG apenas da geometria.
+
+### A3 • Separação e transição
+
+B. F. Klose, G. R. Spedding e G. B. Jacobs, 2025. [Flow separation, instability and transition to turbulence on a cambered airfoil at Reynolds number 20 000](https://doi.org/10.1017/jfm.2025.212). *Journal of Fluid Mechanics*. Resumo consultado. [Trabalho anterior do grupo](https://arxiv.org/abs/2108.04910), resumo consultado. No perfil estudado, o estado do escoamento muda com a incidência. Examine separação e transiente quando a classificação variar com a velocidade. Não transfira o ângulo de transição a outro perfil.
+
+### A4 • Perfil Ishii
+
+M. Anyoji et al., 2014. [Computational and Experimental Analysis of a High-Performance Airfoil Under Low-Reynolds-Number Flow Condition](https://doi.org/10.2514/1.C032553). *Journal of Aircraft*. [Resumo institucional](https://kyushu-u.elsevierpure.com/en/publications/computational-and-experimental-analysis-of-a-high-performance-air/). Túnel e simulação de grandes escalas foram usados no perfil Ishii a Reynolds 23 mil. Empregue a comparação para avaliar detalhe geométrico e regime. Uma asa finita impressa com degraus de camada requer verificação própria.
+
+### A5 • Seções triangulares
+
+H. Hidaka e M. Okamoto, 2014. [An Experimental Study of Triangular Airfoils for Mars Airplane](https://doi.org/10.2322/tastj.12.Pk_21). *Aerospace Technology Japan*. Resumo do editor. Foram estudadas seções triangulares em baixo Reynolds em contexto de aeronave para Marte. Use como hipótese para uma comparação controlada de seção. O estudo não demonstra vantagem universal de asas triangulares, nervuras ou canais internos.
+
+### A6 • Efeito solo
+
+T. Lee e G. Lin, 2022. [Review of experimental investigations of wings in ground effect at low Reynolds numbers](https://doi.org/10.3389/fpace.2022.975158). *Frontiers in Aerospace Engineering*. Revisão, resumo e introdução consultados. Geometria e distância ao solo influenciam a comparação. Separe a condição geométrica de primeiro contato do efeito aerodinâmico de proximidade do solo. Evite uma correção universal nos metros finais.
+
+### A7 • Referência experimental para extração de curvas
+
+J. McArthur, 2008. [Aerodynamics of Wings at Low Reynolds Numbers: Boundary Layer Separation and Reattachment](https://sites.usc.edu/drydenwt/files/2023/05/mcarthur-thesis-2008.pdf). Tese, University of Southern California. PDF localizado e identificação conferida. Para a seção de placa plana, confira a seção 4.1 e as figuras 5.1 e 5.2 antes de extrair dados. A digitalização gráfica requer calibração dos eixos e distinção entre as varreduras. O ensaio de seção não valida por si só uma trajetória tridimensional.
+
+### A8 • Equilíbrio e estabilidade
+
+[Cornell, Static Longitudinal Stability and Control](https://courses.cit.cornell.edu/mae5070/StaticLongitudinal.pdf), [MIT, Controls and Stability](https://web.mit.edu/16.00/www/Stability_control.pdf) e [NASA, balanço de forças](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/vector-balance-of-forces-glider/). Notas e material didático consultados. Decida separadamente equilíbrio, tendência restauradora, amortecimento e alcance. [Aplicação à dinâmica](../../fluidos-cfd/references/voo.md).

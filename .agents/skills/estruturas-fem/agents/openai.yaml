@@ -1,0 +1,4 @@
+interface:
+  display_name: "Análise estrutural"
+  short_description: "Simular cargas, deformações e reações com OpenSees"
+  default_prompt: "Use $estruturas-fem e calcule a flecha sob a carga indicada e confira as reações."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geometria 3D"
+  short_description: "Modelar sólidos e conferir malhas, medidas e vistas"
+  default_prompt: "Use $geometria-3d e confira as dimensões, a integridade e a orientação do STL deste projeto."

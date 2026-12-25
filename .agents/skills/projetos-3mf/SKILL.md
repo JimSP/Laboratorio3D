@@ -1,0 +1,24 @@
+---
+name: projetos-3mf
+description: Examinar projetos 3MF do Bambu Studio ou MakerWorld, placas, perfis, cores, AMS e matriz de purga. Aplicar a ferramenta Purga 50 em cópia local quando solicitada. Para STLs avulsos ou kits use fatiamento-fdm.
+---
+
+# Projetos 3MF e AMS
+
+A partir da pasta do projeto, inspecione o arquivo entregue. A leitura é local e não executa comandos embutidos.
+
+```sh
+./python-lab .agents/skills/projetos-3mf/scripts/projeto.py dados/brutos/entrada.3mf
+```
+
+Diferencie a paleta declarada no arquivo dos carretéis presentes no AMS. Use uma leitura autorizada do Studio para confirmar a impressora, os slots e o estado da máquina. Se indisponível, registre a limitação. Preserve o perfil e os modificadores existentes. Para dimensões e posições use $geometria-3d. Não use uma malha achatada para reproduzir a impressão multicolorida.
+
+Apenas quando solicitada a matriz de 50 mm³, use a opção abaixo para um projeto editável de PLA. Confira a matriz original antes. Identifique se a troca específica da A2L é compatível. Uma matriz personalizada por par não equivale ao ajuste uniforme.
+
+```sh
+./python-lab .agents/skills/projetos-3mf/scripts/projeto.py dados/brutos/entrada.3mf --purga-50 resultados/revisao/ajustada.3mf
+```
+
+O ajuste da macro só ocorre com a versão reconhecida da A2L, bico de 0,4 mm e dois a quatro PLAs. Preserve macros desconhecidas. A matriz no arquivo, o G-code produzido e o resultado físico são evidências diferentes. No Studio confira a mesa, o mapeamento de cores, torre, retração e volumes por transição. Nos comandos M620.10 da mesma troca não some A0 com A1. Não abra, envie, reenvie, inicie ou interrompa uma impressão por conta de uma inspeção.
+
+Antes de adaptar um arquivo de terceiros, consulte [Matriz, macro e consumo](references/purga.md).

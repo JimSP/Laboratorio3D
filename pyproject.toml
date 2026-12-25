@@ -1,0 +1,30 @@
+[project]
+name = "laboratorio3d"
+version = "0.1.0"
+description = "Laboratório de impressão 3D e simulação física de engenharia"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "numpy",
+  "scipy",
+  "matplotlib",
+  "trimesh",
+  "meshio",
+  "networkx", "lxml", "pymupdf", "pillow",
+  "opensees==0.2.0",
+  "manifold3d==4.0.0",
+  "mitsuba==3.9.1",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.uv]
+environments = ["((sys_platform == 'darwin' and platform_machine == 'arm64') or (sys_platform == 'linux' and platform_machine == 'x86_64')) and platform_python_implementation == 'CPython'"]

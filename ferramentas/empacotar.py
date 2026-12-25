@@ -1,0 +1,51 @@
+"""Empacota só a infraestrutura versionável. Não percorre projetos nem diretórios de usuário."""
+from pathlib import Path
+import tarfile
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+NOMES = (".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
+         "uv.lock", "README.md", "AGENTS.md", "setup.sh", "verificar.command",
+         "ferramentas/Dockerfile", "ferramentas/bambu.sh", "ferramentas/python-lab",
+         "ferramentas/projeto.ignore", "ferramentas/projeto.md", "ferramentas/projeto.py",
+         "ferramentas/empacotar.py", "materiais/bambu-pla-basic-v3.json")
+PADROES = (".agents/skills/*/SKILL.md", ".agents/skills/*/agents/openai.yaml",
+           ".agents/skills/*/references/*.md", ".agents/skills/*/scripts/*.py",
+           "src/laboratorio3d/*.py", "tests/test_*.py")
+
+
+def neutro(item):
+    item.uid = item.gid = item.mtime = 0
+    item.uname = item.gname = ""
+    return item
+
+
+def empacotar():
+    diretorio = ROOT/"dist"
+    if diretorio.is_symlink():
+        raise ValueError("Destino vinculado")
+    diretorio.mkdir(exist_ok=True)
+    destino = diretorio/"Laboratorio3D.tar.gz"
+    arquivos = {ROOT/n for n in NOMES}
+    for padrao in PADROES:
+        arquivos.update(ROOT.glob(padrao))
+    with tempfile.TemporaryDirectory(dir=diretorio) as tmp:
+        pacote = Path(tmp)/destino.name
+        with tarfile.open(pacote, "w:gz") as tar:
+            for p in sorted(arquivos):
+                if p.resolve() != p or not p.is_file():
+                    raise ValueError(f"Entrada inválida em {p}")
+                caminho = p.relative_to(ROOT)
+                print(caminho)
+                tar.add(p, arcname=str(Path("Laboratorio3D")/caminho), filter=neutro)
+        with tarfile.open(pacote) as tar:
+            for p in arquivos:
+                item = tar.getmember(str(Path("Laboratorio3D")/p.relative_to(ROOT)))
+                if not item.isfile() or tar.extractfile(item).read() != p.read_bytes():
+                    raise ValueError(f"Erro na conferência de {p}")
+        pacote.replace(destino)
+    print(f"{len(arquivos)} arquivos em {destino}")
+
+
+if __name__ == "__main__":
+    empacotar()

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -eu
+# Chamado pelo vínculo na raiz de cada projeto.
+base=$(cd -P "$(dirname "$0")" && pwd)
+raiz=$(cd "$base/../.." && pwd -P)
+cd "$base"
+export XDG_CACHE_HOME="$base/.cache"
+export MPLCONFIGDIR="$XDG_CACHE_HOME/matplotlib"
+export NUMBA_CACHE_DIR="$XDG_CACHE_HOME/numba"
+export PATH="$raiz/.cache/bin:$PATH"
+python="$raiz/.venv/bin/python"
+if [[ "${1:-}" == *.py && -f "$1" ]]; then
+    # -I ignora PYTHONPATH e site-packages do usuário. Inclua só o diretório
+    # do script ativo ou da skill vinculada, sem percorrer os demais projetos.
+    exec "$python" -I -B -c '
+import runpy, sys
+from pathlib import Path
+sys.argv.pop(0)
+script = Path(sys.argv[0]).resolve()
+root = Path.cwd()
+shared = (root.parent.parent / ".agents" / "skills").resolve()
+if not (script.is_relative_to(root) or script.is_relative_to(shared)):
+    raise SystemExit("Use um script do projeto ativo ou de uma skill vinculada.")
+sys.path.append(str(script.parent))
+runpy.run_path(str(script), run_name="__main__")
+' "$@"
+fi
+exec "$python" -I -B "$@"

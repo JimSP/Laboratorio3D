@@ -1,0 +1,14 @@
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+resultados/
+/projetos/
+/graphify-out/
+.env
+.env.*
+*.pem
+*.key
+/dist/

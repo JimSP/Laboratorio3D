@@ -1,0 +1,13 @@
+# Verificação de uma previsão de escoamento
+
+## Antes de ampliar o lote
+
+Defina a grandeza que decide a comparação. Sustentação, arrasto, momento, vazão e queda de pressão podem convergir em ritmos diferentes. Fixe a geometria física, as referências, o domínio, o regime e a definição das integrais. Identifique se o solver entrega pressão cinemática ou em Pa. Compare força e momento integrados com um cálculo independente quando a decisão for sensível a sinais ou escalas.
+
+1. Verifique fechamento, orientação das superfícies, unidades e conectividade dos dutos. Confirme no volume discretizado que os canais permanecem abertos. Compare seções, fluxo por entrada e saída e balanço global. Distinga uma vazão interna pequena de um duto que a malha fechou.
+2. Verifique a qualidade com checkMesh. Depois acompanhe resíduos, balanços e a grandeza de interesse por janelas sucessivas. Uma contagem fixa de iterações não demonstra estabilização. Se houver oscilação persistente, avalie transiente, passo e duração da amostragem. Veja [NASA, convergência iterativa](https://www.grc.nasa.gov/www/wind/valid/tutorial/iterconv.html).
+3. Compare pelo menos três malhas de refinamento sistemático quando precisar estimar ordem observada. Preserve estratégia, geometria e condições físicas. Para domínio fixo e refinamento semelhante, estime a razão de espaçamento por (N_fina/N_grossa)^(1/d), com d igual ao número de dimensões refinadas. Informe também resoluções locais de parede, bordos, esteira e vãos.
+4. Ordene os resultados por resolução. Se os incrementos trocam de sinal, investigue a oscilação antes de calcular ordem ou extrapolação monotônica. Verifique a faixa assintótica e use a formulação adequada às razões reais. O GCI estima um componente de erro numérico sob hipóteses. Não dá uma probabilidade de acerto. Veja [NASA, convergência espacial](https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html).
+5. Varie domínio, esquema e passo de tempo separadamente. Compare o efeito dessas escolhas com a diferença pareada entre desenhos. Uma inversão entre resoluções impede declarar vencedor robusto até entender a causa. Execute controles nos extremos e regiões de mudança de regime, incluindo velocidades altas. Não extrapole uma única malha para toda a faixa sem evidência.
+
+Para ensaios análogos ou dados externos, registre geometria, Reynolds, transição, rugosidade, bloqueio e condição de contorno. Um benchmark verifica a capacidade para aquele problema. Delimite a transferência para a aplicação. Veja [NASA, avaliação de validação](https://www.grc.nasa.gov/www/wind/valid/tutorial/valassess.html).
