@@ -1,0 +1,44 @@
+name: Instalação e repetição em Ubuntu
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  instalar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verificar sistema e instalar
+        run: |
+          . /etc/os-release
+          echo "$PRETTY_NAME $(uname -m)"
+          test "$VERSION_ID" = 24.04
+          test "$(uname -m)" = x86_64
+          docker --version
+          ./setup.sh controle
+      - name: Repetir e verificar instalações
+        run: |
+          export PATH="$PWD/.cache/bin:$PATH"
+          inventario() {
+            .venv/bin/python --version
+            .venv/bin/python -I -c 'from importlib.metadata import distributions
+          for d in sorted(distributions(), key=lambda x:x.name):
+              print(d.name,d.version)'
+            docker image inspect laboratorio3d-openfoam:bookworm --format '{{.Id}}'
+            dpkg-query -W
+            find .venv -name METADATA -printf '%p %i %T@\n' | sort
+            for x in gh codex uv node; do stat -c '%n %i %y' "$(command -v "$x")"; done
+            stat -c '%n %i %y' .cache/bambu/bin/bambu-studio .cache/BOSL2/std.scad .cache/openscad-wasm/openscad.js projetos/controle/.agents/skills/*
+          }
+          inventario > "$RUNNER_TEMP/inicial"
+          ./setup.sh controle
+          inventario > "$RUNNER_TEMP/final"
+          diff -u "$RUNNER_TEMP/inicial" "$RUNNER_TEMP/final"
+          head -73 "$RUNNER_TEMP/final"
+          wc -l "$RUNNER_TEMP/final"
+          gh --version
+          node --version
+          docker run --rm --network none --pull=never laboratorio3d-openfoam:bookworm dpkg-query -W openfoam
+          git status --short
