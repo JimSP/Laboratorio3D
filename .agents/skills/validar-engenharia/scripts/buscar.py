@@ -8,6 +8,19 @@ from lxml import etree
 
 BASE = Path(__file__).resolve().parents[1] / "references"
 TEMAS = {
+    "G01":"barra retangular maciça eixo fraco seção orientação",
+    "G02":"nervura longitudinal raiz reforço engaste ponta cede apoio",
+    "G03":"perfil i mesas viga alma flambagem",
+    "G04":"canal U aberta abas excentricidade",
+    "G05":"caixa fechada tubo retangular giro torção",
+    "G06":"tubo circular anel eixo bucha torção",
+    "G07":"cantoneira L filete raio entalhe canto trinca",
+    "G08":"mão francesa triangular esquadro suporte",
+    "G09":"diagonais X cruzeta contraventamento cruzamento",
+    "G10":"treliça triangular sanduíche peles núcleo",
+    "G11":"multicelular divisória alma central painel pele",
+    "G12":"janela pega alça abertura furo cantos arredondados",
+
     "F1": "quebra quebrar descola delaminacao interface fratura camadas",
     "F2": "relaxacao deformacao fluencia tempo carga calor temperatura mola pressao",
     "F3": "ponte pontes teto canal duto vao cair suporte alca flecha",
@@ -44,7 +57,8 @@ def secoes(raiz):
 def buscar(consulta):
     palavras = termos(consulta)
     fichas = {}
-    for ficha in (BASE/"biblioteca.md").read_text().split("\n### ")[1:]:
+    fontes = [BASE/"biblioteca.md",BASE.parents[1]/"geometria-3d/references/formas.md"]
+    for ficha in ("\n".join(p.read_text() for p in fontes)).split("\n### ")[1:]:
         codigo = ficha.split()[0]
         fichas[codigo] = ficha.split("\n## ")[0].strip()
     locais = dict(artigos())
@@ -52,6 +66,8 @@ def buscar(consulta):
     for codigo, ficha in fichas.items():
         pontos = 5*len(palavras & termos(TEMAS.get(codigo, "")))
         pontos += 3*len(palavras & termos(ficha.splitlines()[0])) + len(palavras & termos(ficha))
+        if codigo.lower() in palavras:
+            pontos += 100
         acesso = "Ficha e links. Verifique o nível de leitura."
         if codigo in locais:
             hits = [(len(palavras & termos(t)), n, nome) for n, nome, t in secoes(locais[codigo])]

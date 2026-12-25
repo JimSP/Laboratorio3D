@@ -4,7 +4,7 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NOMES = (".github/workflows/ubuntu.yml", ".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
+NOMES = (".agents/skills/geometria-3d/assets/formas.svg", ".github/workflows/ubuntu.yml", ".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
          "uv.lock", "README.md", "docs/guia-tecnico.md", "docs/suporte.png", "docs/atendimento.md", "docs/cobertura.md",
          "exemplo", "ferramentas/exemplo.py", "AGENTS.md", "setup.sh", "verificar.command",
          "ferramentas/links.swift", "ferramentas/Dockerfile", "ferramentas/bambu.sh", "ferramentas/scad.sh", "ferramentas/python-lab",

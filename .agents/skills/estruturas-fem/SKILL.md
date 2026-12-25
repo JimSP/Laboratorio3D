@@ -5,6 +5,8 @@ description: Analisar rigidez, tensões, deformações, torção, pressão, cisa
 
 # Análise estrutural
 
+Ao projetar ou otimizar uma peça funcional, consulte [da perda de função à alteração de geometria](../geometria-3d/references/mecanica.md). Relacione o campo mecânico à seção crítica, à orientação do material e à trajetória real antes de recomendar o redesenho.
+
 Para localizar limites, falhas e causas e testar correções, aplique o [ciclo de análise e redesenho](../planejar-ensaios/references/investigacao.md#funcao). Compare todas as alternativas com seus efeitos no uso e na fabricação. Aproveite os casos existentes e execute apenas as comparações que faltarem para fundamentar a proposta.
 
 Para “aguenta?” sem desenho ou dados suficientes, explique a limitação e pergunte primeiro pela informação que muda a análise, como onde a peça se apoia. Se a pessoa estiver começando, avance uma pergunta por vez. Não declare uma carga segura com base no aspecto da peça ou apenas na ficha do material.

@@ -1,0 +1,24 @@
+# Da perda de função à alteração de geometria
+
+Use esta análise ao criar ou modificar uma peça funcional, mesmo se a pessoa só pedir para gastar menos. Acompanhe a mesma revisão desde a solicitação até o uso. Consulte [investigação](../../planejar-ensaios/references/investigacao.md#funcao), [estrutura](../../estruturas-fem/references/pecas-fdm.md), [material](../../materiais-fdm/SKILL.md) e [deposição](../../fatiamento-fdm/SKILL.md).
+
+## Reconstruir a causa
+
+1. Localize no desenho as regiões de contato, os apoios, os graus de liberdade, a carga, as mudanças de seção e o caminho entre eles. Registre os eixos do CAD, da montagem, da mesa e do modelo mecânico. Volte da coordenada crítica do ensaio à seção do CAD e aos trajetos que a formam. Diferencie região de maior deslocamento da que governa a deformação ou o início de dano.
+2. Examine o campo nas regiões vizinhas e nas resoluções disponíveis. Reações incompatíveis, singularidade na borda engastada ou pico que se desloca com a malha exigem rever a idealização. Separe descontinuidade no modelo, falta de material na deposição e falha da própria forma.
+3. Consulte a [biblioteca](../../validar-engenharia/references/biblioteca.md) e escreva uma previsão refutável antes da alteração. Use as relações abaixo para explicar a tendência no regime adequado. Confirme com o modelo da peça. Inclua uma alternativa que teste a explicação.
+
+| Comportamento observado | Geometria e mecanismo a investigar | Alteração e verificação |
+|---|---|---|
+| Alongamento ou tração localizada | Seção líquida perpendicular à força, desvio da carga no furo, entalhes e interfaces Z. Em barra axial compare F/A e a integral de F/(EA). | Redistribua paredes pelo contorno ou suavize a transição. Confira o pico em região convergida e se o fatiador preservou o contorno. |
+| Flexão sob pressão ou peso | Compare momento e rigidez EI ao longo do vão. No modelo homogêneo a distância ao eixo neutro pesa ao quadrado em I. Maior flecha na ponta pode se originar junto ao apoio. | Leve reforço até o caminho de reação, altere altura, continuidade, espaçamento ou posição. Verifique flexão local das peles, flambagem, massa e acesso. Use o eixo neutro e excentricidade reais quando afetarem o resultado. |
+| Torção, cisalhamento ou abertura de junta | Continuidade da seção, fluxo de cisalhamento, transferência na raiz e direção entre camadas. Em seção aberta não substitua constante de torção por momento polar. | Experimente fechar ou ligar paredes e mudar orientação. Verifique giro relativo, tensões, montagem, pontes e possibilidade de remover suporte. |
+| Folga, desgaste, impacto ou calor | Local de contato, raio, duração, temperatura, restrição à dilatação e taxa de carregamento. | Investigue reforço, área de contato, alívio, orientação ou material apropriado. Confirme o regime do ensaio. Rigidez estática não demonstra durabilidade. |
+
+## Passar do CAD à deposição
+
+- Recupere máquina, bico, perfil resolvido, orientação, altura inicial e demais camadas, larguras por função, gerador de paredes, preenchimento, suporte e material. Preserve os limites do equipamento, do perfil aplicável e da ficha. Não estime quantidade de linhas apenas dividindo a espessura pelo diâmetro do bico. Identifique a primeira camada em que o caminho diverge do desenho e o trecho local. Um ajuste de processo pode alterar várias grandezas.
+- Compare a seção nominal e a efetivamente depositada. Para uma placa plana, use `estrutura.secoes_projetadas(espessura_mm,passo)` com o mapa calculado por `paineis_depositados`. A resposta por faixa X traz área e segundo momento em torno do plano médio do modelo. Em peças ocas, com nervuras excêntricas ou materiais distintos, recupere a distribuição em Z, eixos e ligações. Não use o momento da placa projetada como momento real.
+- Compare trajetórias ao redor das aberturas, largura, número de cordões, continuidade entre camadas, ancoragem, remoção de suportes e tolerância da montagem. Varie um parâmetro até os valores vizinhos em que o fatiador efetivamente muda de caminho. Se dois desenhos resultarem na mesma seção depositada, investigue o perfil antes de atribuir ganho ao CAD.
+- Oriente as propriedades pelos eixos da impressão. Separe módulo, resistência, temperatura, tempo em carga e dispersão. Compare orientações quando o esforço cruzar camadas. Use condições e procedência compatíveis. Separe consumo com auxiliares da massa na peça. Não trate resistência de filamento ou preenchimento percentual como resistência local.
+- Compare a correção sob as mesmas condições de uso e examine pelo menos o modo concorrente relevante. Cruze geometria e perfil quando houver interação. Preserve as alternativas e as falhas. Entregue a região crítica, o motivo sustentado, a mudança proposta, a previsão confrontada com o resultado, o limite de uso estimado, a incerteza e o efeito no custo e prazo. Não escolha pela menor massa, pelo menor pico isolado ou pela média dos cenários.

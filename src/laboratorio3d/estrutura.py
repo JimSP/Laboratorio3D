@@ -224,3 +224,14 @@ def conducao(camadas,area_mm2,delta_C):
     R = 1000*x[:,0]/(area_mm2*x[:,1])
     q = delta_C/R.sum()
     return dict(resistencia_K_W=float(R.sum()),fluxo_W=float(q),quedas_C=(q*R).tolist())
+
+
+def secoes_projetadas(espessura_mm,passo):
+    """Faixas normais a X. Retângulos centrados em Z=0 na casca de espessura equivalente."""
+    esp = np.asarray(espessura_mm,float)
+    if (esp.ndim!=2 or not esp.size or not np.isfinite(esp).all() or np.any(esp<0)
+            or not 0<passo<float("inf")):
+        raise ValueError("Confira o mapa de deposição em mm")
+    return dict(x_mm=((np.arange(esp.shape[1])+.5)*passo).tolist(),
+                area_mm2=(passo*esp.sum(axis=0)).tolist(),
+                I_y_mm4=(passo*(esp**3).sum(axis=0)/12).tolist())

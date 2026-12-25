@@ -50,3 +50,7 @@ A conferência posterior de todos os segmentos identificados como ponte nas quat
 ## Produção em lote
 
 Em um lote sintético no Mac, dois kits de dois blocos e uma tampa cada ocuparam uma mesa. O relatório HTML conferiu seis posições, 26 minutos arredondados, 10,22 g e preço de R$ 134,07 para lucro de R$ 20,00 por kit com custos fictícios. É uma demonstração do cálculo, sem cotação externa.
+
+## Interpretação de geometria e uso
+
+Em uma sessão independente de leitura no Mac, o pedido fictício foi melhorar uma ponta que cedia sob pressão. O projeto tinha resultados de duas alternativas sem recomendação pronta. O assistente identificou o engaste como região de intervenção, usou F8 e indicou a alternativa com nervura contínua. Explicou o benefício em flexão, a piora em torção, o material, o prazo e a limitação da simulação. Não explicitou a verificação da trajetória na seção crítica. A orientação de geometria passou a exigir esse confronto. A amostra avalia interpretação de dados disponíveis. Não prova seleção correta em qualquer projeto nem fabricação física.

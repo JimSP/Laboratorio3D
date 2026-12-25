@@ -2,6 +2,8 @@
 
 As fichas abaixo são sínteses locais para orientar decisões, inclusive offline. Os títulos dão acesso às publicações. O nível de leitura indica o material conferido, sem presumir acesso ao texto integral. Para extrair coeficientes consulte a seção e as condições da publicação original. Veja os [artigos com texto local e licenças](artigos.md). Outras fontes estão no [índice de pesquisa](indice.md).
 
+Consulte também as [12 formas paramétricas e seus mecanismos](../../geometria-3d/references/formas.md). A busca local inclui as fichas G01 a G12.
+
 ## Fabricação, tolerâncias e comportamento do PLA
 
 ### F1 • Interfaces e anisotropia

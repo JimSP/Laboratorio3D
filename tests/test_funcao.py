@@ -165,3 +165,32 @@ def test_decompor_arrasto_e_regime(tmp_path):
     assert r["CDpressao"] == pytest.approx(0.08)
     assert r["CDfriction"] == pytest.approx(0.02)
     assert r["Cm"] == pytest.approx(0.2)
+
+
+def test_distribuicao_da_secao():
+    r = estrutura.secoes_projetadas([[1, 2, 0], [1, 0, 0]], 2)
+    assert r["x_mm"] == [1, 3, 5]
+    assert r["area_mm2"] == [4, 4, 0]
+    assert r["I_y_mm4"] == pytest.approx([1 / 3, 4 / 3, 0])
+
+
+def test_biblioteca_formas():
+    from laboratorio3d.formas import FORMAS, secao, modelo, propriedades
+
+    assert len(FORMAS) == 12
+    for k in FORMAS:
+        p = secao(k)
+        mesh = modelo(p, 60)
+        r = propriedades(p)
+        assert mesh.is_watertight and mesh.is_volume
+        assert mesh.volume == pytest.approx(60 * r["area_mm2"], rel=1e-5)
+        assert np.allclose(mesh.center_mass[1:], r["centro_yz_mm"])
+        assert mesh.moment_inertia[0, 0] == pytest.approx(
+            60 * (r["I_y_mm4"] + r["I_z_mm4"]), rel=1e-5
+        )
+    assert propriedades(secao("G01", 20, 4))["I_y_mm4"] == pytest.approx(20 * 4**3 / 12)
+    assert propriedades(secao("G05"))["I_y_mm4"] == pytest.approx(
+        (30 * 20**3 - 26 * 16**3) / 12
+    )
+    with pytest.raises(ValueError):
+        secao("G11", largura=5, parede=2)
