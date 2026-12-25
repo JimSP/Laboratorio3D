@@ -2,7 +2,8 @@
 # Instala só pré-requisitos ausentes. Não altera perfis, contas ou permissões do Docker.
 set -euo pipefail
 cd "$(dirname "$0")"
-export PATH="$PWD/.cache/bin:$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin:/Applications/Docker.app/Contents/Resources/bin"
+source "$PWD/ferramentas/ambiente.sh"
+caminhos_lab "$PWD"
 unset VIRTUAL_ENV PYTHONPATH PYTHONHOME UV_PROJECT_ENVIRONMENT UV_PYTHON
 falha() { echo "$*" >&2; exit 1; }
 tem() { command -v "$1" >/dev/null 2>&1; }
@@ -43,10 +44,11 @@ baixar() {
         echo "$2  $3" | shasum -a 256 -c -
     fi
 }
+source ferramentas/sistema.sh
 if [[ "$so" == Linux ]]; then
     tem dpkg-query || falha "Use Ubuntu 24.04 x86-64."
     faltam=()
-    for pkg in curl ca-certificates libgl1 libgomp1 libwebkit2gtk-4.1-0; do
+    for pkg in curl ca-certificates git python3 libgl1 libgomp1 libwebkit2gtk-4.1-0; do
         if [[ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true)" != "install ok installed" ]]; then
             faltam+=("$pkg")
         fi
@@ -63,37 +65,24 @@ if [[ "$so" == Linux ]]; then
     if ! tem docker; then faltam+=(docker.io); fi
     if (( ${#faltam[@]} )); then
         echo "Pacotes ausentes: ${faltam[*]}"
-        admin() { if [[ "$EUID" == 0 ]]; then "$@"; else sudo "$@"; fi; }
-        admin apt-get update
-        admin apt-get install -y --no-upgrade --no-remove --no-install-recommends "${faltam[@]}"
+        admin_lab apt-get update
+        admin_lab apt-get install -y --no-upgrade --no-remove --no-install-recommends "${faltam[@]}"
     fi
-elif ! tem docker; then
-    if [[ -d /Applications/Docker.app ]]; then falha "Docker Desktop presente sem CLI acessível."; fi
-    tem brew || falha "Instale o Docker ou disponibilize o Homebrew para instalar o Docker Desktop."
-    HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask docker-desktop
-fi
-
-if ! docker info >/dev/null 2>&1; then
-    if [[ "$so" == Darwin && -d /Applications/Docker.app ]]; then
-        open -a Docker
-        for tentativa in {1..60}; do
-            if docker info >/dev/null 2>&1; then break; fi
-            sleep 2
-        done
-    fi
-    docker info >/dev/null 2>&1 || falha "Docker instalado, mas indisponível. Verifique o serviço, a licença e o acesso do usuário."
+    iniciar_docker_linux "$@"
+else
+    preparar_mac
 fi
 if ! tem uv; then
     baixar "https://github.com/astral-sh/uv/releases/download/0.12.0/uv-$uv_alvo.tar.gz" "$uv_sha" "$tmp/uv.tgz"
     tar -xzf "$tmp/uv.tgz" -C "$tmp" "uv-$uv_alvo/uv"
     mv -n "$tmp/uv-$uv_alvo/uv" .cache/bin/uv
 fi
-if ! tem codex; then
+if ! tem codex || ! codex plugin add --help >/dev/null 2>&1; then
     baixar "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-$codex_alvo.tar.gz" "$codex_sha" "$tmp/codex.tgz"
     tar -xzf "$tmp/codex.tgz" -C "$tmp" "codex-$codex_alvo"
     mv -n "$tmp/codex-$codex_alvo" .cache/bin/codex
 fi
-if ! tem gh; then
+if ! tem gh || ! gh project --help >/dev/null 2>&1; then
     if [[ "$so" == Darwin ]]; then
         pacote=gh_2.97.0_macOS_arm64
         baixar "https://github.com/cli/cli/releases/download/v2.97.0/$pacote.zip" a58b8fd77b417a38f47a0b54d1370c59b0fcdb324ccc9ca002b0998f7c4c999e "$tmp/gh.zip"
@@ -108,6 +97,7 @@ fi
 gh project --help >/dev/null || falha "A CLI gh precisa oferecer Projects. Instalação existente preservada."
 uv --version
 codex --version
+codex plugin add --help >/dev/null || falha "Verifique a CLI do Codex em .cache/bin."
 source ferramentas/bambu.sh
 bambu
 # O binário de OpenSees 0.2.0 requer Tcl 8. Verificar o runtime de fato.
@@ -154,3 +144,7 @@ fi
 ./verificar.command
 if [[ $# == 1 ]]; then .venv/bin/python -I ferramentas/projeto.py "$1"; fi
 if [[ "$plugin" == 1 ]]; then .venv/bin/python -I ferramentas/integracao_codex.py; fi
+if [[ $# == 1 ]]; then
+    echo "Projeto pronto. Abra $PWD/projetos/$1 no Codex ou execute ./codex-lab $1"
+    if [[ "$plugin" == 1 ]]; then echo "No Codex, revise o SessionStart do Laboratório 3D em /hooks."; fi
+fi

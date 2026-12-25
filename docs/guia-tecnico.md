@@ -4,24 +4,24 @@
 
 ## Instalação
 
-Você precisa de Git, Bash e acesso à internet para baixar as dependências ausentes. Use o terminal da sua conta de usuário.
+O instalador usa Bash e internet para obter dependências ausentes. Você pode começar pelo ZIP ou pelo clone com Git. Use o terminal da sua conta de usuário.
 
 | Plataforma | O que preparar |
 |---|---|
-| macOS 15 ou superior, Apple Silicon | Tenha o Docker funcionando ou o Homebrew disponível para instalar o Docker Desktop. |
-| Ubuntu 24.04, x86-64 | Tenha acesso ao APT e ao `sudo` se faltarem pacotes. O usuário precisa ter permissão para executar o Docker. |
+| macOS 15 ou superior, Apple Silicon | O setup verifica as ferramentas da Apple e instala o [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/) a partir da imagem oficial para Apple Silicon quando necessário. |
+| Ubuntu 24.04, x86-64 | Tenha acesso ao APT e ao `sudo` se faltarem pacotes. O setup inicia o serviço local e verifica a permissão. A inclusão no [grupo docker](https://docs.docker.com/engine/install/linux-postinstall/) exige autorização explícita e concede privilégios equivalentes a root. |
 
 A instalação completa desta versão foi testada em macOS com Apple Silicon. A [verificação da instalação em Ubuntu](https://github.com/JimSP/Laboratorio3D/actions/runs/51828790080) cobriu a instalação e repetição da base. As verificações adicionais de engenharia e atendimento desta revisão foram feitas no Mac. Windows nativo e Macs Intel ficam fora das plataformas previstas.
 
 ```bash
 git clone https://github.com/JimSP/Laboratorio3D.git
 cd Laboratorio3D
-./setup.sh meu-projeto
+./setup.sh --plugin meu-projeto
 ```
 
 Troque `meu-projeto` por um nome com letras minúsculas, números e hífens entre palavras. O [instalador](../setup.sh) prepara o ambiente, executa os testes e imprime o caminho do projeto quando conclui. Na primeira execução, o sistema pode solicitar permissões ou a aceitação dos termos do Docker Desktop.
 
-**Abra `projetos/meu-projeto` como pasta de trabalho no Codex.** Se a CLI do Codex foi baixada pelo instalador, o executável fica em `.cache/bin/codex` na raiz do clone. A autenticação é individual.
+**Abra `projetos/meu-projeto` como pasta de trabalho no Codex.** Se a CLI do Codex foi baixada pelo instalador, o executável fica em `.cache/bin/codex` na raiz do clone. A autenticação é individual. O comando `./codex-lab meu-projeto` localiza a CLI. Para ativar o acompanhamento automático, revise a definição em `/hooks`. Consulte [a integração com o Codex](codex.md).
 
 ## Acompanhamento das entregas
 
@@ -80,7 +80,7 @@ Execute na raiz do repositório.
 - **OpenSCAD e BOSL2.** O instalador procura o executável nativo e bibliotecas existentes. Na ausência do executável, usa openscad-wasm 0.0.4 com Node 18 ou superior. Se faltar Node, o instalador baixa a versão 22.22.0 no cache local. Para instalações personalizadas, indique caminhos absolutos em OPENSCAD_BIN, OPENSCAD_WASM e BOSL2_DIR conforme o caso. Mantenha as variáveis também ao trabalhar no projeto.
 - **Bambu Studio.** O fatiador aceita perfis de fábrica BBL e perfis JSON exportados para `dados/`. Para preservar modificadores e configurações complexas de um 3MF editável, faça o fatiamento no próprio Studio. O instalador não cadastra impressoras, altera associações do MakerWorld ou importa calibrações pessoais.
 - **OpenFOAM.** O setup reutiliza a imagem `laboratorio3d-openfoam:bookworm` e só a constrói se estiver ausente. O [Dockerfile](../ferramentas/Dockerfile) fixa a imagem base e a versão do pacote. O teste de CFD executa em um contêiner sem rede.
-- **Verificação.** Os downloads diretos de uv, Codex, gh, Bambu Studio, Node, OpenSCAD WASM e BOSL2 têm verificação SHA-256. Os [testes](../tests/) cobrem a descoberta das skills, a separação de projetos, a geometria, o fatiamento, a tração elástica e um caso de escoamento. Uma peça nova ainda exige condições de contorno, propriedades e critérios de validação adequados à aplicação.
+- **Verificação.** Os downloads diretos de Docker Desktop, uv, Codex, gh, Bambu Studio, Node, OpenSCAD WASM e BOSL2 têm verificação SHA-256. Os [testes](../tests/) cobrem a descoberta das skills, a separação de projetos, a geometria, o fatiamento, a tração elástica e um caso de escoamento. Uma peça nova ainda exige condições de contorno, propriedades e critérios de validação adequados à aplicação.
 
 ## Solução de problemas
 

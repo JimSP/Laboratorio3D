@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+source ferramentas/ambiente.sh
+caminhos_lab "$PWD"
+if [[ $# != 1 || ! "$1" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ || ! -x "projetos/$1/python-lab" || -L "projetos/$1" ]]; then
+    echo "Use ./codex-lab meu-projeto depois de ./setup.sh --plugin meu-projeto" >&2
+    exit 1
+fi
+cd "projetos/$1"
+exec codex

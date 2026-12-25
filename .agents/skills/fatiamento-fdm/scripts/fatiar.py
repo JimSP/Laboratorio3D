@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import plistlib
 import sys
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -20,7 +21,11 @@ else:
                  (Path("/Applications"), Path.home()/"Applications", LAB/".cache")]
     else:
         bases = [Path("/opt/BambuStudio"), Path.home()/"Applications/BambuStudio", LAB/".cache/bambu"]
-    APP = next((d for d in bases if (d/BIN).is_file()), None)
+        instalado = shutil.which("bambu-studio")
+        if instalado:
+            bases.insert(0, Path(instalado).resolve().parents[1])
+    recursos = "Resources" if MAC else "resources"
+    APP = next((d for d in bases if os.access(d/BIN, os.X_OK) and (d/recursos/"profiles/BBL").is_dir()), None)
     if APP is None:
         raise SystemExit("Indique BAMBU_ROOT ou execute o setup do laboratório.")
 PROFILES = APP/("Resources" if MAC else "resources")/"profiles/BBL"

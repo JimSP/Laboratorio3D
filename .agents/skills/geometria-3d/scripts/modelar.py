@@ -28,8 +28,8 @@ if lib is None:
     p.error("BOSL2 indisponível. Execute o setup.")
 native = os.environ.get("OPENSCAD_BIN") or shutil.which("openscad")
 mac = Path("/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD")
-if not native and mac.is_file():
-    native = mac
+if not native:
+    native = next((exe for exe in (mac, Path.home()/mac.relative_to("/")) if os.access(exe, os.X_OK)), None)
 args = [item for text in a.D for item in ("-D",text)]
 with TemporaryDirectory() as d:
     obj = Path(d)/"saida.stl"

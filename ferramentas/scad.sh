@@ -5,11 +5,14 @@ preparar_scad() {
     if [[ -z "$binario" && -x /Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD ]]; then
         binario=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD
     fi
+    if [[ -z "$binario" && -x "$HOME/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD" ]]; then
+        binario="$HOME/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD"
+    fi
     if [[ -n "$binario" ]]; then
         [[ -x "$binario" ]] || falha "OPENSCAD_BIN deve apontar para o executável."
         echo "OpenSCAD existente em $binario"
     else
-        if ! tem node; then
+        if ! tem node || ! node -e 'if (Number(process.versions.node.split(".")[0]) < 18) process.exit(1)'; then
             if [[ "$so" == Darwin ]]; then
                 plataforma=darwin-arm64
                 soma=5ed4db0fcf1eaf84d91ad12462631d73bf4576c1377e192d222e48026a902640
