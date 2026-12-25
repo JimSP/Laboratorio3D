@@ -29,3 +29,8 @@ def test_retomada_e_revisao(tmp_path):
     assert json.loads(evento("Stop", True)) == {}
     registro.write_text(json.dumps(dict(revisar=False, itens={"trava":dict(estado="bloqueada")})))
     assert json.loads(evento("Stop")) == {}
+    fluxo = pasta/"resultados/fluxo"
+    fluxo.mkdir()
+    (fluxo/"estado.json").write_text('{"etapa":"retomar"}')
+    assert json.loads(evento("Stop"))["decision"]=="block"
+    assert json.loads(evento("Stop",True))=={}

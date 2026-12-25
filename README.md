@@ -93,6 +93,8 @@ A tabela usa uma força de 10 newtons (N), distribuída nos 20 mm centrais da bo
 
 **O que o Codex fez sozinho?** Em uma sessão independente, o Codex encontrou a divisória na ficha de uso, simulou a pressão e criou outra alternativa. Preservou os 2 mm apenas nas duas paredes que recebem a força da mola. O fatiador estimou **37,53 g e 46 min 18 s**. [Ver o que o assistente fez por conta própria](docs/organizador.md#autonomia).
 
+**E se o esforço vier da frente?** O Laboratório comparou as quatro bandejas em 112 condições. [Veja em quais delas a economia de plástico mudou a rigidez da frente](docs/organizador.md#ciclo).
+
 [Ver a simulação, os limites e o custo do organizador](docs/organizador.md) · [Abrir o desenho ajustável](docs/organizador.scad)
 
 ## Testes e recursos

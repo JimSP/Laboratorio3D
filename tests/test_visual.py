@@ -105,8 +105,28 @@ def test_entrega(tmp_path,monkeypatch):
                                              pontos=serie)))
     controle([[0,0],[1,1],[2,2]])
     ensaios[0].update(tipo="mecanico",x="Força (N)",y="Abertura (mm)")
-    ensaios.append(dict(ensaios[0],stl=str(base),dados=str(dados_base)))
+    ensaios.append(dict(ensaios[0],nome="Esforço de referência",stl=str(base),dados=str(dados_base)))
+    assert gerar()["candidato"] is None and "Funções do conjunto" in verificar(str(alvo))
+    assert verificar(final=True) and not verificar()
+    cfg["funcoes"]=[dict(nome="Reter o conjunto",ensaios=["Força"])]
+    assert gerar()["candidato"] is None and "Complete a comparação" in verificar(str(alvo))
+    cfg["funcoes"][0]["ensaios"].append("Esforço de referência")
     assert not gerar()["pendencias"] and not verificar(str(alvo))
+    assert not verificar(final=True)
+    estado = Path("resultados/fluxo/estado.json")
+    atual = estado.read_bytes()
+    estado.write_text(json.dumps(dict(etapa="retomar")))
+    assert verificar() and verificar(str(alvo))
+    estado.write_bytes(atual)
+    assert not verificar(str(alvo))
+    ensaios[1]["condicoes"] = dict(apoio="livre")
+    assert gerar()["candidato"] is None
+    del ensaios[1]["condicoes"]
+    for e in ensaios:
+        del e["dominio"]
+    assert gerar()["candidato"] is None
+    for e in ensaios:
+        e["dominio"]=[0,2]
     controle([[0,0],[1.5,1],[2,2]])
     assert gerar()["candidato"] is None
     # Reconheça também uma redução interna sem declaração de referência.

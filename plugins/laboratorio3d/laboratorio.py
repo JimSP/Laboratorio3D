@@ -211,9 +211,26 @@ def contexto():
             arq.stat().st_mtime_ns > min(painel.stat().st_mtime_ns,relatorio.stat().st_mtime_ns)
             for arq in modelos.rglob("*") if arq.is_file() and not arq.is_symlink()
             and arq.suffix.lower() in (".stl",".3mf",".scad",".step",".stp",".obj",".blend",".fcstd")))
-        if (dados.get("revisar") or falta_visual) and not evento.get("stop_hook_active"):
+        falta_fluxo = False
+        if (pasta/"controle.json").exists() or (projeto/"resultados/fluxo").exists():
+            try:
+                controle = ler(pasta/"controle.json")
+                estado = projeto/"resultados/fluxo/estado.json"
+                import hashlib
+                if estado.resolve()!=estado or not estado.is_file():
+                    raise ValueError("Confira o fluxo local.")
+                with estado.open("rb") as f:
+                    digest = hashlib.sha256()
+                    for bloco in iter(lambda:f.read(1024*1024),b""):
+                        digest.update(bloco)
+                    falta_fluxo = (controle.get("fluxo")!="concluída" or
+                        digest.hexdigest()!=
+                        controle["arquivos"]["resultados/fluxo/estado.json"])
+            except ERROS:
+                falta_fluxo = True
+        if (dados.get("revisar") or falta_visual or falta_fluxo) and not evento.get("stop_hook_active"):
             print(json.dumps(dict(decision="block", reason=(
-                "Para entrega de peça, gere e mostre o painel e o relatório com planejar-ensaios. "
+                "Retome o fluxo automático com relatorio.py --gerar e mostre o painel e o relatório com planejar-ensaios. "
                 "Confira o registro desta entrega com a skill gerir-projetos. Execute revisar --final "
                 "para conclusão ou revisar para uma pausa. Retome o critério pendente que pertence ao pedido."))))
         else:

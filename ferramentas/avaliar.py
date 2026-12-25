@@ -27,7 +27,7 @@ GRUPOS = [
     ("Fluidos e movimento","Cavidade real no OpenFOAM. Grade e retomada da polar usam um motor de controle. O caso tridimensional é conferido separadamente.",
      "openfoam grade_e_retomada secao decompor_arrasto_e_regime ordens_e_referencia metodos_compartilhados"),
     ("Campanhas","Reaproveitamento de resultados, restrições, empates, efeitos de parâmetros e procura de limites.",
-     "retomada_real retomada_restricoes_e_empates efeitos limites_sem_extrapolar"),
+     "retomada_real retomada_restricoes_e_empates efeitos limites_sem_extrapolar varredura_cruzada contrastes_locais fluxo_automatico"),
     ("Tempo e preço","Comparação de perfis e custos. Valores comerciais, taxas e respostas de serviços externos são exemplos de controle.",
      "comparar_e_precificar precificacao frete tarifas energia tarifas_renovacao_e_repasse"),
     ("Entrega ao usuário","Resumo, relatório visual e invalidação de entradas alteradas. A aparência da peça requer inspeção da imagem.",

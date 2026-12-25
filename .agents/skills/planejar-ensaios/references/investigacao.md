@@ -4,6 +4,10 @@
 
 Leia as instruções, artefatos e histórico do projeto ativo. Formule a necessidade em termos observáveis. Por exemplo, “cabe com a tampa no lugar?”, “reduz o tempo por kit mantendo o encaixe?” ou “em que condições uma alternativa deixa de ser estável?”. Identifique a referência real. Registre objetivos, unidades e restrições confirmadas separadamente de diagnósticos. Use as prioridades da pessoa para interpretar tempo, massa e rigidez. Se faltar um parâmetro, verifique se uma faixa justificada permite decidir com os dados disponíveis.
 
+## Alcance das conclusões
+
+Use `campanha.decidir` com fatores separados em cada variante e os parâmetros físicos de cada cenário. O campo `contrastes` contém os pares em que muda um único fator declarado, os parâmetros mantidos, as diferenças nas unidades originais e as lacunas. Cenários de mesmo conteúdo contam como um contexto. Uma variação de sinal nos valores brutos merece confronto com a resolução, sensibilidade da malha e tolerância funcional. Para explorar limites use `campanha.varrer_limites` com os eixos e níveis do projeto, critério, sentido, resolução e orçamento. Investigue também regimes entre os pontos quando o mecanismo sugerir uma transição interna. Registre o domínio efetivamente explorado.
+
 ## Investigar
 
 Busque primeiro o mecanismo que pode explicar o problema. Consulte a ficha aplicável na [biblioteca](../../validar-engenharia/references/biblioteca.md), o manual ou o código da versão instalada e fontes independentes quando for necessário testar uma explicação. Pesquise por grandeza, regime e método. Abra a fonte e registre o que ela sustenta, em que condições, o que continua incerto e a ligação com a decisão. Confronte afirmações do fabricante com a orientação de impressão e as condições de ensaio. Identifique autor, revisão, trecho, data e link. Atribua cada medição ao produto de origem.
@@ -34,6 +38,19 @@ Use os [exemplos de solução e retomada](respostas.md). Comece pela ação sust
 Salve em resultados/ uma nota legível vinculando a pergunta, fontes efetivamente consultadas, previsões, medidas ou simulações, comparações e limites. Conserve os artefatos de cálculo localmente. Atualize a tarefa pertinente quando houver quadro autorizado. Para uma dúvida do usuário, entregue uma explicação. Reserve a fabricação para pedidos explícitos e autorizados.
 
 <a id="funcao"></a>
+
+<a id="cobertura"></a>
+
+## Cobertura do uso antes da escolha
+
+Comece pelas ações da pessoa. Para cada fase liste o que encosta, apoia, move, aquece, retém, recebe esforço ou transmite movimento. Confira dimensões internas, espessuras e caminhos de impressão da referência e da alternativa. Aplique a mesma análise às mudanças que você próprio propuser.
+
+1. Identifique cada região alterada e o que passa a depender dela. Percorra instalação, repouso, operação com carga, partida e parada, retirada e uso repetido, conforme o caso. Inclua os objetos vizinhos e o conteúdo. Faça uma linha por mecanismo de perda de função. **Antes de calcular**, ligue cada linha a um ensaio ou a uma justificativa observável de independência. Remova uma hipótese do escopo só quando os dados do uso a descartarem.
+2. Combine os efeitos que coexistem. Teste o espaço ocupado pela peça deformada durante o movimento. Em contatos elásticos, compare o esforço que ainda mantém o contato ao esforço que esgota a folga. Verifique a força de retenção disponível na partida e parada. Para partes apoiadas diferencie transmissão direta ao apoio, contato pontual e perda local de apoio. Examine também paredes transversais e ligações. Varie duração, repetição e condições ambientais quando alterarem o mecanismo.
+3. Use cálculos simples para decidir onde aprofundar. Aproveite resultados válidos e confronte os novos com eles. Quando faltar um valor, investigue a relação inversa, a faixa admissível ou o valor crítico com unidades e origem. Execute primeiro as análises restantes. Se a decisão depender de um dado de uso, ensine como obtê-lo. Um ensaio ilustrativo descreve o cenário calculado.
+4. Entregue uma tabela curta com **fase e componente | falha possível | referência e alternativa | evidência | consequência**. Vincule cada função quantitativa ao seu ensaio conforme o [guia visual](visual.md). Mostre a recomendação por condição e diga qual resultado a faria mudar.
+
+Exemplo de presilha de uma luminária. Encaixar exige abertura suficiente para ultrapassar a borda. Ficar no lugar exige pressão após a montagem. Segurar o corpo inclinado exige resistir ao deslizamento e ao momento. A parede mais fina pode facilitar a entrada e perder pressão. Localize a força de instalação, o intervalo de aperto instalado, a inclinação que inicia o deslizamento e a perda de aperto tolerável com o tempo. Confira se a nova trajetória imprimível preserva os braços e a raiz.
 
 ## Função e fabricação na mesma variante
 

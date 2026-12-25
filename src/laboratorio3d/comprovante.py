@@ -42,12 +42,21 @@ def resumo_uso(fontes):
     return sha256(json.dumps(fontes,sort_keys=True).encode()).hexdigest()
 
 
-def verificar(fabricar=None):
+def verificar(fabricar=None, *, final=False):
     try:
         dados = json.loads(local("resultados/entrega/controle.json").read_text())
         if dados.get("uso_sha256") != resumo_uso(fontes_uso()):
             return "Confira os dados de uso e gere novamente o relatório da montagem."
         arquivos = dados["arquivos"]
+        fase = "resultados/fluxo/estado.json"
+        if {fase,"resultados/fluxo/plano.json"}-arquivos.keys():
+            return "Gere a entrega pelo fluxo automático do Laboratório."
+        fluxo = json.loads(local(fase).read_text())
+        if (fluxo["etapa"]!="concluída" or fluxo["erros"] or
+                fluxo["previstos"]!=fluxo["concluidos"] or
+                fluxo["previstos"] and not {"resultados/fluxo/limites.json",
+                    "resultados/fluxo/paredes/resumo.json"}<=arquivos.keys()):
+            return "Retome a grade de testes antes de concluir."
         if not {"resultados/entrega/relatorio.html","resultados/entrega/painel.png",
                 dados["config"]}.issubset(arquivos) or not set(dados["modelos"]).issubset(arquivos):
             return "Restaure os arquivos da entrega visual."
@@ -56,6 +65,8 @@ def verificar(fabricar=None):
         for p,s in dados["arquivos"].items():
             if assinatura(p)!=s:
                 return f"Regenere a comparação após a alteração de {p}."
+        if final and dados.get("lacunas"):
+            return "Complete a comparação antes de encerrar — " + " · ".join(dados["lacunas"])
         if fabricar is not None:
             if dados["pendencias"]:
                 return "Resolva antes de fabricar — " + " · ".join(dados["pendencias"])

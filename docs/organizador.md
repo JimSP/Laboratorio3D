@@ -76,6 +76,32 @@ A sessão usou um quarto do conjunto por simetria, com o fundo apoiado, cantos c
 
 O relatório do laboratório procura reduções de volume ou consumo entre opções de mesmas dimensões externas. Para outras alterações de seção, o assistente indica a referência estrutural. A conferência compara os ensaios e limites declarados nas duas versões. O assistente interpreta o uso e os dados. O verificador detecta uma comparação ausente ou incompatível, sem validar sozinho as condições físicas escolhidas.
 
+<a id="ciclo"></a>
+
+## Em que condições a escolha muda?
+
+O fatiador estimou **3,74 g e 1 min 42 s a menos para E em relação a D**. O que se perde ao afinar as duas pontas? Para isolar essa mudança comparamos E e D com o mesmo fundo, as mesmas laterais e o mesmo perfil de impressão. O desenho E tem 1,4 mm nas pontas e o D tem 2 mm.
+
+![Exemplo com 10 N por lado e na frente, contato de 12 mm. A frente de D cedeu 0,77 mm e a de E, 1,98 mm na simulação.](conjunto.png)
+
+A figura mostra **uma condição**, com malha de 2 mm. Na grade de 3 mm, mantendo **10 N na frente**, a diferença E menos D variou de **1,14 a 1,24 mm** nas 14 combinações de força lateral e largura de contato. Nas outras 14, sem a carga frontal, a diferença frontal ficou abaixo de 0,001 mm em módulo. Esse segundo grupo não sustenta uma preferência por rigidez frontal. O ganho de tempo vem do fatiamento das duas versões completas.
+
+Para decidir entre D e E, compare a folga exigida na frente com o deslocamento na condição de uso. Por exemplo, com uma folga hipotética de 1 mm e as forças da figura, D preservaria cerca de 0,23 mm e E alcançaria o obstáculo. A partir do contato, o obstáculo passa a fazer parte do problema. Os valores de deslocamento livre deixam de representar o conjunto encostado.
+
+<details>
+<summary>Como o Laboratório executou a comparação e procurou os limites</summary>
+
+O [fluxo automático](../src/laboratorio3d/fluxo.py) lê as seções dos STLs em três direções. Para bandejas retangulares abertas, de espessura constante por par de paredes, compara o sólido com a forma ideal antes de usar o [modelo de cascas](../src/laboratorio3d/bandeja.py). Ao gerar a entrega com os quatro STLs B a E, o ambiente executa a mesma grade. O caso de referência usa PLA Basic, apoio plano contínuo, base travada longitudinalmente, simetria em X e carga no centro de cada borda. Módulos da ficha em XY e Z, Poisson de 0,30 e cisalhamento de 800 MPa como hipóteses. As cascas representam seções contínuas ideais.
+
+- **112 condições** combinam quatro desenhos, 0 a 15 N por lado em passos de 2,5 N, 0 ou 10 N na frente e contatos de 12 ou 24 mm. São 104 soluções OpenSees e oito estados iniciais sem esforço. O motor confere equilíbrio e guarda cada caso para retomada.
+- **560 verificações de espaço** descontam o deslocamento lateral da folga disponível de 0 a 4 mm. **1.440 verificações de retenção** cruzam dois contatos, três rigidezes de mola, quatro comprimentos livres, três coeficientes de atrito e cinco forças de arrasto nos quatro desenhos. Há refino por bisseção nas mudanças de sinal até 0,05 mm ou 0,05 N. São cálculos derivados das curvas, sem aumentar o número de ensaios independentes.
+- A mola ideal equilibra sua compressão com a abertura das paredes. A retenção tangencial é estimada por duas vezes o coeficiente de atrito vezes a força normal de uma sapata. A grade interpola a curva simulada e o [cálculo complementar](uso.py) resolve também o equilíbrio diretamente. Com 90 mm livres, 4 N/mm, atrito 0,30 e contato de 12 mm, a estimativa direta foi 5,74 N em B, 2,28 N em C, 5,70 N em D e 5,64 N em E. Consulte os modelos de [mola](https://openstax.org/books/college-physics-2e/pages/16-1-hookes-law-stress-and-strain-revisited) e [atrito estático](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction).
+- **Perda local de apoio** foi uma hipótese separada. Com 10 N centrais em 10 × 10 mm sobre vãos quadrados de 20 e 40 mm, a flecha simulada foi 0,021 e 0,096 mm para a seção equivalente de B, contra 0,056 e 0,265 mm para a base de 1,4 mm. Para B o cálculo usou as frações cobertas no G-code em 40 × 40 mm e ligação perfeita entre camadas, equivalente a 1,979 mm em flexão.
+
+Para reproduzir a figura e o caso complementar, copie [uso.py](uso.py) para a pasta de ensaios do projeto e execute `./python-lab ensaios/uso.py`. As dimensões do móvel são as deste exemplo. A previsão é estática. Ruptura, impacto e retenção ao longo do tempo exigem seus respectivos modelos e dados.
+
+</details>
+
 <a id="orcamento"></a>
 
 ## 4. Do plástico ao preço

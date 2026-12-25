@@ -76,7 +76,7 @@ def revisar(d):
         import runpy
         controle = runpy.run_path(str(LAB/"src/laboratorio3d/comprovante.py"))
         if controle["modelos"]() or Path("resultados/entrega").exists():
-            erro = controle["verificar"]()
+            erro = controle["verificar"](final=True)
             if erro:
                 faltam.append(erro)
     return faltam

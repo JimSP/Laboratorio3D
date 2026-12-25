@@ -7,7 +7,9 @@ description: Conduzir pedidos abertos de criação, diagnóstico ou otimização
 
 Em toda entrega de peça ou teste siga o [guia de entrega visual e verificação de interfaces](references/visual.md). Gere a imagem e o HTML, mostre o painel ao usuário e confira a revisão específica antes de recomendar impressão.
 
-Faça o inventário das condições de uso em dados, peças vizinhas e desenhos. Para cada função registre a fonte, a falha possível, a grandeza e o limite. Teste as alternativas nas mesmas condições e procure um contraexemplo à opção preferida. Confirme o resultado na tabela e no painel. Ao retomar uma aprovação, reconstrua esses requisitos a partir da montagem e confira a cobertura do relatório.
+Use as diferenças calculadas pelo fluxo como fonte do parecer. Para cada efeito indique as condições comparadas, a grandeza e o intervalo observado. Teste a explicação variando um fator por vez e procure a condição que muda a escolha.
+
+Primeiro, use o [mapa de funções do conjunto](references/investigacao.md#cobertura). Faça o inventário das condições de uso em dados, peças vizinhas e desenhos. Para cada função registre a fonte, a falha possível, a grandeza e o limite. Teste as alternativas nas mesmas condições e procure um contraexemplo à opção preferida. Confirme o resultado na tabela e no painel. Ao retomar uma aprovação, reconstrua esses requisitos a partir da montagem e confira a cobertura do relatório.
 
 Quando a economia altera paredes, fundo, seção, orientação ou linhas de impressão, investigue por iniciativa própria o efeito mecânico. Recupere material, apoios, contatos e direção do esforço. Use $estruturas-fem e $materiais-fdm. Se a força é desconhecida, varie a carga, compare os limites e identifique a faixa que muda a decisão. Teste uma correção localizada e confira a fabricação. Apresente lado a lado função, deformação, tempo e consumo. Vincule o ensaio mecânico de cada versão conforme o guia visual.
 

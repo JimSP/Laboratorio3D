@@ -194,3 +194,84 @@ def test_biblioteca_formas():
     )
     with pytest.raises(ValueError):
         secao("G11", largura=5, parede=2)
+
+
+def test_varredura_cruzada():
+    grade = {"modelo":["A","B"],"apoio":[1,2],"x":[0,1,2]}
+    def executar(f,**kw):
+        return campanha.varrer_limites(grade,f,eixo="x",criterio=0,
+            resolucao=.05,orcamento=kw.get("orcamento",20),sentido=kw.get("sentido","minimo"))
+    def curva(p):
+        if p["modelo"]=="A":
+            return (p["x"]-1)**2-.6 if p["apoio"]==1 else 1
+        return -1 if p["apoio"]==1 else p["x"]
+    r = executar(curva)
+    assert r["pontos_grade"]==12
+    assert [l["estado"] for l in r["linhas"]]==[
+        "transicao","sem_falha_observada","fora_em_toda_grade","atingiu_criterio"]
+    assert len(r["linhas"][0]["transicoes"])==2
+    assert executar(curva,orcamento=0)["linhas"][0]["estado"]=="refino_pendente"
+    assert executar(curva,sentido="maximo")["linhas"][1]["estado"]=="fora_em_toda_grade"
+    erros = executar(lambda p:1/(p["x"]-1))
+    assert all(l["estado"]=="incompleta" and not l["transicoes"] for l in erros["linhas"])
+    assert executar(lambda p:float("nan"))["linhas"][0]["estado"]=="incompleta"
+    with pytest.raises(ValueError):
+        campanha.varrer_limites({"x":[1,1]},curva,eixo="x",criterio=0,
+                                 resolucao=.1,orcamento=3,sentido="maximo")
+
+
+def test_contrastes_locais(tmp_path,monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    vs = {"A":dict(t=1,material="PLA"),"B":dict(t=2,material="PLA"),
+          "C":dict(t=3,material="PETG")}
+    def rodar(cenarios):
+        def motor(c,v,p):
+            if c=="erro" and v["t"]==2:
+                raise ValueError("cálculo incompleto")
+            return dict(mm=(v["t"]-1)*{"piso":1,"livre":-2,"zero":0}.get(c,0))
+        return campanha.decidir("resultados/medidas",cenarios,vs,"A","1",motor,"mm",{})
+    r = rodar({"a":"piso","duplicado":"piso"})
+    [g] = r["contrastes"]
+    assert g["padrao"]["mm"]["estado"]=="observacao_local"
+    assert g["observacoes"][0]["par"]==["A","B"]
+    r = rodar({"a":"piso","b":"livre","c":"zero"})
+    m = r["contrastes"][0]["padrao"]["mm"]
+    assert m["sinais_opostos"] and m["minimo"]==-2 and m["maximo"]==1 and m["zeros"]==1
+    r = rodar({"a":"piso","b":"erro"})
+    assert r["estado"]=="parcial" and not r["cenarios"]["b"]["vencedores"]
+    assert r["contrastes"][0]["padrao"]["mm"]["estado"]=="incompleto"
+    assert "incompleto" in r["cenarios"]["b"]["motivos"]["B"]
+
+
+def test_fluxo_automatico(tmp_path,monkeypatch):
+    import trimesh
+    from laboratorio3d import fluxo,bandeja
+    from laboratorio3d.comprovante import local
+    monkeypatch.chdir(tmp_path)
+    Path("modelos").mkdir()
+    Path("resultados").mkdir()
+    m = trimesh.creation.box([90,100,30])
+    assert bandeja.reconhecer(m) is None
+    assert np.allclose(fluxo.secoes(m)["Z"],9000)
+    m = m.difference(trimesh.creation.box([86,96,30]).apply_translation([0,0,2]))
+    p = "modelos/bandeja.stl"
+    m.export(p)
+    assert bandeja.reconhecer(m)["lado"]==2
+    chamadas = []
+    def simular(forma,lateral,frente,contato,ex,ez):
+        chamadas.append((lateral,frente,contato))
+        if len(chamadas)==3:
+            raise ValueError("falha")
+        return dict(abre=lateral/10,lateral=lateral/10,frente=frente/10,sobe=0.,tracao=0.)
+    monkeypatch.setattr(bandeja,"simular",simular)
+    def executar():
+        return fluxo.executar([dict(stl=p,m=m)],local)
+    r = executar()
+    assert r["etapa"]=="retomar" and r["concluidos"]==27 and len(set(chamadas))==28
+    r = executar()
+    assert r["etapa"]=="concluída" and len(chamadas)==29 and chamadas[-1]==chamadas[2]
+    assert executar()["concluidos"]==28 and len(chamadas)==29
+    limites = json.loads((fluxo.RAIZ/"limites.json").read_text())
+    assert limites["guia"]["pontos_grade"]==140 and limites["retencao"]["pontos_grade"]==360
+    next((fluxo.RAIZ/"paredes").glob("*/*/campos.json")).write_text("{}")
+    assert executar()["concluidos"]==28 and len(chamadas)==30

@@ -2,6 +2,14 @@
 
 Assuma a preparação do relatório e mostre a imagem diretamente na conversa junto com o link do HTML. Use linguagem cotidiana. A pessoa recebe a conclusão, a comparação e a imagem. O assistente prepara as entradas técnicas.
 
+## Como o ambiente confere uma conclusão
+
+O comando de geração executa o fluxo do laboratório. Para cada STL, confere o sólido e mede nove seções em cada eixo. Para bandejas retangulares abertas e simétricas reconhecidas, o próprio ambiente chama OpenSees e explora deslocamento, folga e retenção com hipóteses de referência. O relatório identifica essas condições. Vincule as condições de serviço da peça e os limites de aceitação aos ensaios próprios do projeto. Um resultado de referência serve para formular a hipótese a investigar.
+
+Em uma redução estrutural, identifique em `condicoes` os apoios, aplicação da carga, material e orientação. Use o mesmo método e as mesmas condições na referência e na candidata. Informe `dominio` com os extremos da curva, os dois extremos entre as amostras e pelo menos um ponto interior, em ordem crescente. A revisão de conclusão verifica a cobertura das funções. Uma entrega de diagnóstico preserva as falhas para orientar o próximo cálculo. Ao retomar, gere novamente. O motor recupera os casos íntegros e recalcula os afetados.
+
+O relatório calcula diferenças de volume pelos STLs e diferenças de tempo e massa pelas estimativas com arquivos de perfil idênticos. A interpretação do autor tem seção própria. Para comunicar um resultado, indique versão, condição, valor de referência, resultado e unidade. Preserve inversões e empates. Exemplo de saída para uma observação local — “Sob 10 N, no apoio central do ensaio, a ponta passou de 1,2 para 0,9 mm. Vamos comparar o apoio nas extremidades.” Execute essa comparação antes de ampliar o alcance da proposta.
+
 ## Da função à escolha
 
 Exemplo de verificação para um passa-cabos. O cabo de 4 mm atravessa um furo de 6 mm. O conector já montado mede 9 mm. Simule a passagem do conjunto desde a entrada, inclua a mudança de direção e meça a menor folga. Um conector preso exige outra geometria. Compare o consumo das versões que permitem a instalação.
@@ -14,7 +22,17 @@ Exemplo de verificação para um passa-cabos. O cabo de 4 mm atravessa um furo d
 
 Exemplo. Para baratear uma presilha, a seção ficou mais fina. A distância entre os furos continua correta. Compare a abertura das duas versões sob a mesma força e localize a carga que solta a presilha. Experimente preservar material na região que dobra. Fatie novamente e mostre o efeito na função e no consumo.
 
-Na configuração de uma redução estrutural indique `"referencia_estrutural":"modelos/original.stl"` e a revisão candidata. O verificador também procura automaticamente uma versão mais pesada ou volumosa com as mesmas dimensões externas. Em cada ensaio de resposta mecânica use `"tipo":"mecanico"`, dados vinculados ao STL correspondente, mesmas condições, mesmos eixos com unidades, mesmos valores de X, domínio e limites de uso. Para comparar somente um ponto, use o mesmo X nos dois ensaios. Separe a investigação do limite, que pode ultrapassar a faixa de uso, das cargas exigidas para fabricação. Explique as hipóteses usadas. Guarde uma hipótese de carga ainda sem confirmação nas pendências e apresente a faixa de aplicação calculada. Após mudar apenas o perfil, preserve uma cópia identificada por variante do STL e vincule cada estimativa ao G-code correspondente.
+Na configuração de uma redução estrutural indique `"referencia_estrutural":"modelos/original.stl"` e a revisão candidata. O verificador também procura automaticamente uma versão mais pesada ou volumosa com as mesmas dimensões externas. Em cada ensaio de resposta mecânica use `"tipo":"mecanico"`, dados vinculados ao STL correspondente, mesmas condições, mesmos eixos com unidades, mesmos valores de X, domínio e limites de uso. Registre uma observação isolada como diagnóstico local. Separe a investigação do limite, que pode ultrapassar a faixa de uso, das cargas exigidas para fabricação. Explique as hipóteses usadas. Guarde uma hipótese de carga ainda sem confirmação nas pendências e apresente a faixa de aplicação calculada. Após mudar apenas o perfil, preserve uma cópia identificada por variante do STL e vincule cada estimativa ao G-code correspondente.
+
+### Funções verificadas
+
+Para comparar uma redução estrutural, inclua em `ensaios/entrega.json` uma lista `funcoes`. Cada item tem `nome` (etapa, região e função) e `ensaios` (nomes exatos de ensaios com limites, um por versão comparada). Exemplo de uma linha para uma presilha:
+
+```json
+{"nome":"Instalada · braço · manter aperto","ensaios":["Aperto original","Aperto fino","Aperto reforçado"]}
+```
+
+Associe a cada função os resultados correspondentes em todas as versões que disputam a escolha. Use séries próprias para funções distintas. Mostre a folga, resistência ou resposta na unidade que decide o uso. Registre as condições que dependem de dado externo nas pendências e faça a investigação de sensibilidade no relatório. O quadro é gerado a partir dos resultados conferidos.
 
 ## Fluxo
 

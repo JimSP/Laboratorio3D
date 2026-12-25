@@ -154,10 +154,13 @@ def decidir(destino, cenarios, variantes, referencia, versao, motor, objetivo, l
                 vencedores = [] if ausentes else [k for k in ordem if bons[k]==bons[ordem[0]]]
                 comparacao[nome] = dict(respostas=respostas,fora=violacoes,ausentes=ausentes,
                                          efeitos=efeitos(respostas,variantes,referencia),
-                                         motivos={k:casos[k].get("motivo","medida ausente") for k in ausentes},
+                                         motivos={k:linha["casos"][k].get("motivo","medida ausente") for k in ausentes},
                                          vencedores=vencedores,ordem_viavel=ordem)
             r = dict(estado="parcial" if any(v["ausentes"] for v in comparacao.values()) else "concluido",
                      objetivo=objetivo,limites=limites,maior=maior,cenarios=comparacao)
+            r["contrastes"] = contrastes(cenarios,variantes,
+                {k:l["respostas"] for k,l in comparacao.items()},
+                {k:l["ausentes"] for k,l in comparacao.items()})
             gravar(alvo,r)
             return r
         except BaseException:
@@ -186,6 +189,53 @@ def efeitos(respostas, variantes, referencia):
                     pares.append(dict(fator=fator,de=anterior,para=nome,delta=delta(anterior,nome)))
             iguais.append(nome)
     return dict(referencia=referencia,variacao=relativos,pares=pares)
+
+
+def contrastes(cenarios, variantes, respostas, indisponiveis=None):
+    """Compare um fator por vez, mantendo explícitos os pares e o domínio observado."""
+    # A lista esperada vem do desenho do experimento, antes de consultar os resultados.
+    pares = efeitos({v:{} for v in variantes},variantes,next(iter(variantes)))["pares"]
+    grupos = {}
+    for p in pares:
+        a,b,k = p["de"],p["para"],p["fator"]
+        if serializar(variantes[a][k])>serializar(variantes[b][k]):
+            a,b = b,a
+        chave = (k,serializar(variantes[a][k]),serializar(variantes[b][k]))
+        grupo = grupos.setdefault(chave,dict(fator=k,de=variantes[a][k],para=variantes[b][k],
+                                             observacoes=[],faltam=[]))
+        fixos = {n:v for n,v in variantes[a].items() if n!=k}
+        for nome,c in cenarios.items():
+            linha = respostas.get(nome,{})
+            id_ = dict(cenario=nome,condicoes=c,fixos=fixos,par=[a,b])
+            if (not linha.get(a) or not linha.get(b) or set(linha[a])!=set(linha[b])
+                    or {a,b}.intersection((indisponiveis or {}).get(nome,[]))):
+                grupo["faltam"].append(id_)
+                continue
+            delta = {m:linha[b][m]-v for m,v in linha[a].items()}
+            if not all(math.isfinite(d) for d in delta.values()):
+                raise ValueError("Variação não finita.")
+            grupo["observacoes"].append(dict(**id_,delta=delta))
+    for g in grupos.values():
+        obs = g["observacoes"]
+        g["padrao"] = {}
+        for m in sorted({m for o in obs for m in o["delta"]}):
+            deltas = []
+            contextos = set()
+            for o in obs:
+                if m in o["delta"]:
+                    d = o["delta"][m]
+                    deltas.append(d)
+                    contextos.add(serializar([o["condicoes"],o["fixos"]]))
+            if g["faltam"] or any(m not in o["delta"] for o in obs):
+                estado = "incompleto"
+            elif len(contextos)<2:
+                estado = "observacao_local"
+            else:
+                estado = "faixa_observada"
+            g["padrao"][m] = dict(estado=estado,contextos=len(contextos),
+                minimo=min(deltas),maximo=max(deltas),zeros=deltas.count(0),
+                sinais_opostos=min(deltas)<0<max(deltas))
+    return list(grupos.values())
 
 
 def localizar_limites(amostras, medir, *, criterio, resolucao, orcamento):
@@ -222,3 +272,58 @@ def localizar_limites(amostras, medir, *, criterio, resolucao, orcamento):
                 coincidencias=[x for x,v in dados.items() if v==criterio],
                 transicoes=[dict(inicio=a,fim=b,resolvida=b-a<=resolucao) for a,b in intervalos()],
                 falhas=falhas)
+
+
+def varrer_limites(eixos, medir, *, eixo, criterio, sentido, resolucao, orcamento):
+    """Grade cartesiana e refino de todas as inversões observadas por linha.
+
+    medir recebe um dicionário de coordenadas e retorna uma resposta escalar.
+    O orçamento de refino é por linha, adicional à grade obrigatória.
+    """
+    from itertools import product
+    if eixo not in eixos or sentido not in ("maximo","minimo"):
+        raise ValueError("Escolha o eixo e o sentido do limite.")
+    niveis = {chave:list(valores) for chave,valores in eixos.items()}
+    if any(not v or len(set(v))!=len(v) for v in niveis.values()):
+        raise ValueError("Informe níveis únicos e não vazios.")
+    xs = sorted(map(float,niveis.pop(eixo)))
+    if (len(set(xs))!=len(xs) or len(xs)<2 or
+            not all(math.isfinite(v) for v in [*xs,criterio,resolucao])
+            or resolucao<=0 or type(orcamento)!=int or orcamento<0):
+        raise ValueError("Confira eixo, critério, resolução e orçamento.")
+    linhas = []
+    for valores in product(*niveis.values()):
+        fixos = dict(zip(niveis,valores))
+        def calcular(x):
+            v = float(medir({**fixos,eixo:x}))
+            if not math.isfinite(v):
+                raise ValueError("Resposta não finita.")
+            return v
+        dados,erros = {},{}
+        for x in xs:
+            try:
+                dados[x] = calcular(x)
+            except Exception as exc:
+                erros[x] = f"{type(exc).__name__} {exc}".strip()
+        if erros:
+            # Uma lacuna na grade pode esconder outras transições.
+            linha = dict(amostras=dados,novas=[],transicoes=[],coincidencias=[
+                x for x,v in dados.items() if v==criterio],falhas=erros)
+        else:
+            linha = localizar_limites(dados,calcular,criterio=criterio,
+                                       resolucao=resolucao,orcamento=orcamento)
+        if linha["falhas"]:
+            estado = "incompleta"
+        elif any(not p["resolvida"] for p in linha["transicoes"]):
+            estado = "refino_pendente"
+        elif linha["transicoes"]:
+            estado = "transicao"
+        elif linha["coincidencias"]:
+            estado = "atingiu_criterio"
+        elif (max(dados.values())<criterio if sentido=="maximo" else min(dados.values())>criterio):
+            estado = "sem_falha_observada"
+        else:
+            estado = "fora_em_toda_grade"
+        linhas.append(dict(fixos=fixos,estado=estado,**linha))
+    return dict(eixo=eixo,criterio=criterio,sentido=sentido,resolucao=resolucao,
+                pontos_grade=len(xs)*len(linhas),linhas=linhas)

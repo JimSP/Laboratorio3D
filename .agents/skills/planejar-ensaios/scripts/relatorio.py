@@ -27,6 +27,8 @@ def ler_caso(v, requisitos, entrada):
     if v.get("estimativa"):
         est = entrada(v["estimativa"])
         e = json.loads(est.read_text())
+        perfis = [est.parent/(k+".json") for k in ("machine","process","filament")]
+        e["arquivos_perfil"] = [assinatura(entrada(p)) for p in perfis if p.is_file()]
         if assinatura(p)!=e["sha256"]:
             raise ValueError("A estimativa pertence a outra geometria.")
         [(nome,soma)] = e["gcode_sha256"].items()
@@ -212,13 +214,114 @@ def verificar_reducao(casos, series, alvo, referencia):
         return
     base = max(pares,key=lambda c:c["m"].volume)
     def condicoes(caso):
-        return {(e["x"],e["y"],tuple(e["limites"]),tuple(e.get("dominio",())),x)
-                for e,pts,c in series if c is caso and e.get("tipo")=="mecanico"
-                and "limites" in e for x,_ in pts}
+        from collections import Counter
+        return Counter((e["x"],e["y"],e["metodo"],json.dumps(e.get("condicoes"),sort_keys=True),
+                        tuple(e["limites"]),tuple(e["dominio"]),tuple(x for x,_ in pts))
+                       for e,pts,c in series if c is caso and e.get("tipo")=="mecanico"
+                       and "limites" in e and "dominio" in e
+                       and all(x<y for (x,_),(y,_) in zip(pts,pts[1:]))
+                       and len(pts)>=3 and pts[0][0]==e["dominio"][0] and pts[-1][0]==e["dominio"][1])
     atuais, anteriores = condicoes(alvo),condicoes(base)
-    if not atuais or atuais != anteriores:
+    previstos = sum(e.get("tipo")=="mecanico" and "limites" in e
+                    for e,_,c in series if c is alvo or c is base)
+    if not atuais or atuais!=anteriores or 2*sum(atuais.values())!=previstos:
         alvo["itens"].append(dict(nome="Efeito mecânico da redução",tipo="ensaio",ok=False,
             resultado="Compare com "+base["nome"]+" sob as mesmas cargas e limites de uso."))
+
+    return base
+
+
+def cobertura(funcoes, casos, series, alvo, base):
+    """Relacione funções declaradas a ensaios com limites de cada STL."""
+    linhas = []
+    nomes = set()
+    if base and not funcoes:
+        alvo["itens"].append(dict(nome="Funções do conjunto",tipo="ensaio",ok=False,
+            resultado="Vincule os ensaios de uso da referência e da alternativa a cada função."))
+    for funcao in funcoes:
+        nome, testes = funcao["nome"],funcao["ensaios"]
+        if (not isinstance(nome,str) or not nome.strip() or nome in nomes or
+                not isinstance(testes,list) or not testes or
+                not all(isinstance(t,str) and t.strip() for t in testes)):
+            raise ValueError("Use funções distintas com nomes de ensaios.")
+        nomes.add(nome)
+        for caso in casos:
+            vinculados = [(e,controle_ensaio(e,pts)) for e,pts,c in series
+                          if c is caso and e["nome"] in testes and "limites" in e]
+            if vinculados:
+                estado = "Atende" if all(i["ok"] for _,i in vinculados) else "Rever"
+                evidencia = " · ".join(e["nome"] for e,_ in vinculados)
+            else:
+                estado,evidencia = "A conferir","Falta ensaio com limites"
+                if alvo and (caso is alvo or caso is base):
+                    alvo["itens"].append(dict(nome=nome,tipo="ensaio",ok=False,
+                        resultado="Complete a comparação de uso para "+caso["nome"]+"."))
+            linhas.append([nome,caso["nome"],evidencia,estado])
+    return linhas
+
+
+def comparacoes(casos,base,alvo,series,fluxo):
+    """A comparação publicada é calculada. Texto livre tem origem separada."""
+    from itertools import combinations
+    partes = ["<h2>Diferenças calculadas</h2>"]
+    valores = []
+    for a,b in combinations(casos,2):
+        if base is b or alvo is a and base is not a:
+            a,b = b,a
+        par = a["nome"]+" → "+b["nome"]
+        valores.append([par,"Volume nominal (cm³)","STL",fmt((b["m"].volume-a["m"].volume)/1000)])
+        u,v = a["e"],b["e"]
+        if u and v and len(u["arquivos_perfil"])==3 and not (u.get("aviso") or v.get("aviso")) and all(
+                u[k]==v[k] for k in ("perfis","mesa","versao","arquivos_perfil")):
+            for k,nome in (("tempo_estimado_s","Tempo (s)"),("consumo_estimado_g","Filamento (g)")):
+                valores.append([par,nome,"Estimativas do mesmo perfil",fmt(v[k]-u[k])])
+    if valores:
+        partes.append("<p>Valores da segunda opção menos os da primeira. Cada linha vale para os arquivos comparados.</p>")
+        partes.append(tabela(["Versões","Medida","Origem","Diferença"],valores))
+    if base:
+        curvas = []
+        for e,pts,c in series:
+            if c is not alvo or e.get("tipo")!="mecanico":
+                continue
+            pares = [q for f,q,d in series if d is base and all(
+                f.get(k)==e.get(k) for k in ("tipo","metodo","x","y","limites","dominio","condicoes"))
+                and [x for x,_ in q]==[x for x,_ in pts]]
+            if len(pares)==1:
+                for (x,y),(_,a) in zip(pts,pares[0]):
+                    curvas.append([e["nome"],e["x"]+" = "+fmt(x),e["y"],fmt(a),fmt(y),fmt(y-a)])
+        if curvas:
+            partes.append(tabela(["Ensaio","Condição","Medida",base["nome"],alvo["nome"],"Diferença"],curvas))
+    if fluxo["previstos"]:
+        partes.append("<h2>Bandejas • simulação de referência</h2><p>"+
+            str(fluxo["concluidos"])+" de "+str(fluxo["previstos"])+
+            " casos. PLA Basic idealizado, base apoiada e travada longitudinalmente. "
+            "Cargas centrais de comparação. A linha sem esforço é o estado inicial. "
+            "O uso real exige seus próprios apoios, cargas e folgas.</p>")
+        linhas = []
+        nomes = {c["stl"]:c["nome"] for c in casos}
+        for i,d in fluxo["condicoes"].items():
+            for stl,m in fluxo["medidas"][i].items():
+                linhas.append([nomes[stl],fmt(d["lateral"]),fmt(d["frente"]),fmt(d["contato"]),
+                               fmt(m["lateral"]),fmt(m["frente"]),fmt(m["tracao"])])
+        partes.append("<details><summary>Ver cada combinação de forças e contato</summary>"+
+            tabela(["Modelo","N por lado","N na frente","Contato (mm)","Lado (mm)","Frente (mm)",
+                    "Tração nominal (MPa)"],linhas)+"</details>")
+        for g in fluxo["contrastes"]:
+            a,b = g["observacoes"][0]["par"]
+            fator = {"lado":"paredes laterais","frente":"paredes das pontas","fundo":"fundo",
+                     "altura":"altura","largura":"largura","profundidade":"profundidade"}[g["fator"]]
+            titulo = nomes[a]+" → "+nomes[b]+" • "+fator+" de "+fmt(g["de"])+" a "+fmt(g["para"])+" mm"
+            linhas = []
+            for o in g["observacoes"]:
+                c,d = o["condicoes"],o["delta"]
+                linhas.append([fmt(c["lateral"]),fmt(c["frente"]),fmt(c["contato"]),
+                               fmt(d["lateral"]),fmt(d["frente"])])
+            partes.append("<details><summary>"+escape(titulo)+"</summary>"+
+                "<p>Diferenças calculadas na mesma condição, arredondadas a 0,001 mm. "
+                "O arredondamento serve para leitura. A precisão depende do modelo e da malha.</p>"+
+                tabela(["N por lado","N na frente","Contato (mm)","Δ lado (mm)","Δ frente (mm)"],linhas)+
+                "</details>")
+    return "".join(partes)
 
 
 def gerar(arquivo):
@@ -270,8 +373,15 @@ def gerar(arquivo):
         if "limites" in ensaio:
             caso["itens"].append(controle_ensaio(ensaio,pts))
         series.append((ensaio,pts,caso))
-    if alvos:
-        verificar_reducao(casos,series,alvos[0],cfg.get("referencia_estrutural"))
+    alvo = alvos[0] if alvos else None
+    antes = len(alvo["itens"]) if alvo else 0
+    base = verificar_reducao(casos,series,alvo,cfg.get("referencia_estrutural")) if alvo else None
+    from laboratorio3d import fluxo
+    auto = fluxo.executar(casos,entrada)
+    if auto["erros"]:
+        pendencias.append("Retome os cálculos incompletos em resultados/fluxo/estado.json.")
+    mapa = cobertura(cfg.get("funcoes",[]),casos,series,alvo,base)
+    lacunas = [i["nome"] for i in alvo["itens"][antes:] if not i["ok"]] if alvo else []
     referencias = set(inventario) - {c["stl"] for c in casos}
     montagem = fontes or referencias or cfg.get("fontes_uso")
     for caso in casos:
@@ -295,7 +405,7 @@ def gerar(arquivo):
             controles.append([c["nome"],i["nome"],resumo(i),"Atende" if i["ok"] else "Rever"])
             if not i["ok"] and c["stl"]==candidato:
                 pendencias.append(i["nome"]+" • "+resumo(i))
-    if len(set(perfis))>1:
+    if len(set(perfis))>1 or len({tuple(c["e"]["arquivos_perfil"]) for c in casos if c["e"]})>1:
         pendencias.append("Perfis diferentes. Isole o efeito do perfil ao comparar os modelos.")
     extras = ""
     for ensaio,pts,caso in series:
@@ -307,9 +417,9 @@ def gerar(arquivo):
         extras += "<h2>"+escape(ensaio["nome"])+"</h2>"+img(desenho.read_bytes(),ensaio["metodo"])
         if len(pts)>1:
             extras += img(figura([caso],cfg,
-                                 dict(ensaio,pontos=pts)),ensaio["efeito"])
+                                 dict(ensaio,pontos=pts)),"Interpretação do autor • "+ensaio["efeito"])
         else:
-            extras += "<p>"+escape(ensaio["efeito"])+"</p>"
+            extras += "<p>Interpretação do autor • "+escape(ensaio["efeito"])+"</p>"
         extras += tabela([ensaio["x"],ensaio["y"]],[[fmt(x),fmt(y)] for x,y in pts])
     png = figura(casos,cfg)
     status = "Diagnóstico • revisar antes de fabricar" if pendencias else "Revisão conferida nos critérios declarados"
@@ -327,20 +437,26 @@ th{background:#103f50;color:white}.scroll{overflow:auto}details{overflow-wrap:an
 @media print{body,main{padding:0;background:white}figure,tr{break-inside:avoid}h2{break-after:avoid}.scroll{overflow:visible}}
 </style><main><header>LABORATÓRIO 3D &nbsp; / &nbsp; REVISÃO DA PEÇA</header>"""
     html += "<h1>"+escape(cfg["titulo"])+"</h1><strong>"+escape(status)+"</strong>"
-    html += "<p>"+escape(cfg["objetivo"])+"</p><h2>O que mudou</h2><p>"+escape(cfg["conclusao"])+"</p>"
+    html += "<p>"+escape(cfg["objetivo"])+"</p>"
+    html += comparacoes(casos,base,alvo,series,auto)
     if alvos:
         rotulo = "Revisão em análise"
         if any(not i["ok"] for i in alvos[0]["itens"]):
             rotulo = "Revisão incompatível com os critérios ou sem verificação suficiente"
             candidato = None
         html += "<p>"+rotulo+" · "+escape(alvos[0]["nome"])+"</p>"
-    html += "<p>"+escape(cfg["acao"])+"</p>"+"".join("<p>• "+escape(x)+"</p>" for x in pendencias)
+    html += ("<details><summary>Interpretação e proposta do autor</summary><p>"+
+             escape(cfg["conclusao"])+"</p><p>"+escape(cfg["acao"])+"</p></details>")
+    html += "".join("<p>• "+escape(x)+"</p>" for x in pendencias)
     html += img(png,"Vistas do STL e cortes em escala geométrica. O gráfico usa dados digitais da peça.")
     html += "<h2>Comparação por versão</h2>"+tabela(
         ["Modelo","Dimensões (mm)","Volume (cm³)","Tempo (min)","Filamento (g)","Avisos"],linhas)
     if perfis:
         html += "<p>Tempo e material estimados pelo Bambu Studio.</p>"
         html += "".join("<small>"+escape(p)+"</small><br>" for p in dict.fromkeys(perfis))
+    if mapa:
+        html += "<h2>Funções verificadas no uso</h2>"+tabela(
+            ["Etapa e função","Modelo","Ensaio","Resultado"],mapa)
     if controles:
         html += "<h2>O que foi conferido</h2>"+tabela(["Modelo","Requisito","Resultado","Avaliação"],controles)
     html += extras+"<h2>De onde vieram os dados</h2><p>"+escape(cfg["origem"])+"</p>"
@@ -363,7 +479,7 @@ th{background:#103f50;color:white}.scroll{overflow:auto}details{overflow-wrap:an
             tmp.write_bytes(dados)
             tmp.replace(pasta/nome)
             entrada(pasta/nome)
-        controle = dict(config=str(arquivo),candidato=candidato,pendencias=pendencias,
+        controle = dict(fluxo=auto["etapa"] if not lacunas else "retomar",lacunas=lacunas,config=str(arquivo),candidato=candidato,pendencias=pendencias,
                         arquivos=entradas,modelos=inventario,uso_sha256=resumo_uso(fontes))
         tmp = Path(d)/"controle.json"
         tmp.write_text(json.dumps(controle,ensure_ascii=False,indent=2))
