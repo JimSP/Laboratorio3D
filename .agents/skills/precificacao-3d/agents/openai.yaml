@@ -1,0 +1,4 @@
+interface:
+  display_name: "Precificação de impressão 3D"
+  short_description: "Calcular custo por pedido, lucro e preço por canal"
+  default_prompt: "Use $precificacao-3d e compare o preço mínimo por canal para o lucro informado."

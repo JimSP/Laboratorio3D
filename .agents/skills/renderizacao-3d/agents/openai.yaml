@@ -1,0 +1,4 @@
+interface:
+  display_name: "Renderização 3D"
+  short_description: "Gerar vistas de peças e montagens com Mitsuba"
+  default_prompt: "Use $renderizacao-3d e gere uma perspectiva e uma vista frontal do STL."

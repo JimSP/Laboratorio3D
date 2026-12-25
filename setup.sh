@@ -91,6 +91,19 @@ if ! tem codex; then
     tar -xzf "$tmp/codex.tgz" -C "$tmp" "codex-$codex_alvo"
     mv -n "$tmp/codex-$codex_alvo" .cache/bin/codex
 fi
+if ! tem gh; then
+    if [[ "$so" == Darwin ]]; then
+        pacote=gh_2.97.0_macOS_arm64
+        baixar "https://github.com/cli/cli/releases/download/v2.97.0/$pacote.zip" a58b8fd77b417a38f47a0b54d1370c59b0fcdb324ccc9ca002b0998f7c4c999e "$tmp/gh.zip"
+        unzip -q "$tmp/gh.zip" "$pacote/bin/gh" -d "$tmp"
+    else
+        pacote=gh_2.97.0_linux_amd64
+        baixar "https://github.com/cli/cli/releases/download/v2.97.0/$pacote.tar.gz" a2c9b8497e1f85b1ad0dfcb78b5a622e098801b8e461e459e88e1ee12f018112 "$tmp/gh.tar.gz"
+        tar -xzf "$tmp/gh.tar.gz" -C "$tmp" "$pacote/bin/gh"
+    fi
+    mv -n "$tmp/$pacote/bin/gh" .cache/bin/gh
+fi
+gh project --help >/dev/null || falha "A CLI gh precisa oferecer Projects. Instalação existente preservada."
 uv --version
 codex --version
 source ferramentas/bambu.sh
@@ -128,6 +141,8 @@ else
     fi
     uv --no-config sync --locked --inexact
 fi
+source ferramentas/scad.sh
+preparar_scad
 imagem=laboratorio3d-openfoam:bookworm
 if docker image inspect "$imagem" >/dev/null 2>&1; then
     echo "Imagem existente: $imagem"

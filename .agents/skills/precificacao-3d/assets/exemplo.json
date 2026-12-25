@@ -1,0 +1,19 @@
+{
+  "lote": {
+    "unidades": 1, "gramas": 500, "segundos": 16200, "preco_kg": 120,
+    "maquina_h": 3, "manutencao_h": 1, "watts": 200, "tarifa_kwh": 2,
+    "reimpressao_pct": 10
+  },
+  "kit": {"minutos": 30, "trabalho_h": 38, "insumos": 2},
+  "pedido": {
+    "embalagem": 4, "frete": 12, "devolucoes": 2, "outros": 1.50,
+    "fixos_periodo": 100, "pedidos_periodo": 3
+  },
+  "canais": {
+    "exemplo": {
+      "anuncios": 4, "pagamento_pct": 2, "parcelamento_pct": 3,
+      "tributos_pct": 5, "retencao_pct": 40,
+      "faixas": [{"de": 0, "fixa": 5, "comissao_pct": 12}]
+    }
+  }
+}

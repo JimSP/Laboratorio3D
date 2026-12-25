@@ -230,3 +230,152 @@ def test_purga_nao_altera_macros_desconhecidas(lab):
     saida = json.loads(rotina["adjust"](json.dumps(cfg).encode()))
     assert all(saida[k] == v for k,v in cfg.items())
     assert saida["flush_volumes_matrix"] == ["0", "50", "50", "0"]
+
+
+def rodar(pasta, programa, *args, ok=True):
+    r = executar_local(pasta, ".agents/skills/"+programa+".py", *args)
+    assert (r.returncode == 0) == ok, r.stderr[-1800:] + r.stdout[-500:]
+    return r.stdout
+
+
+def test_fluxo_projeto(lab):
+    pasta = preparar(lab, "fluxo")
+    assert "gh project item-list" in (pasta/"AGENTS.md").read_text()
+    assert "gh project item-list" in (ROOT/"AGENTS.md").read_text()
+    subprocess.run(["gh", "project", "--help"], check=True, capture_output=True)
+
+
+def test_cad_e_relevo(lab):
+    from PIL import Image
+    pasta = preparar(lab, "desenho")
+    origem = pasta/"modelos/bloco.scad"
+    origem.write_text("include <BOSL2/std.scad>\nlado=5;\ncuboid([lado,8,4]);\n")
+    stl = pasta/"modelos/bloco.stl"
+    rodar(pasta, "geometria-3d/scripts/modelar", origem, stl, "-D", "lado=12")
+    bloco = trimesh.load_mesh(stl)
+    assert bloco.is_volume and bloco.volume == pytest.approx(384)
+    mapa = pasta/"dados/brutos/mapa.png"
+    im = Image.new("L", (5, 3))
+    im.putpixel((2, 1), 255)
+    im.save(mapa)
+    relevo = pasta/"modelos/placa.stl"
+    args = [mapa, relevo, "--largura", "20", "--base", "2", "--altura", "3"]
+    rodar(pasta, "geometria-3d/scripts/relevo", *args)
+    m = trimesh.load_mesh(relevo)
+    assert m.is_volume and m.body_count == 1 and m.extents == pytest.approx([20, 10, 5])
+    rodar(pasta, "geometria-3d/scripts/relevo", *args, ok=False)
+
+
+def test_vistas(lab):
+    from PIL import Image
+    pasta = preparar(lab, "vistas")
+    base = trimesh.creation.box(extents=(8, 20, 5))
+    base.units = "mm"
+    base.export(pasta/"modelos/peca.stl")
+    trimesh.Scene([base, base.copy().apply_translation([16, 0, 0])]).export(pasta/"modelos/par.3mf")
+    script = "renderizacao-3d/scripts/renderizar"
+    for arq, vista in [("peca.stl", "perspectiva"), ("par.3mf", "topo")]:
+        png = pasta/f"resultados/{vista}.png"
+        rodar(pasta, script, "modelos/"+arq, png, "--vista", vista, "--pixels", "80", "--amostras", "4")
+        with Image.open(png) as im:
+            assert im.size == (80, 80)
+            assert im.getpixel((16, 40)) != im.getpixel((40, 40))
+            if vista == "topo":
+                assert im.getpixel((16, 40))[0] < im.getpixel((40, 40))[0]
+    html = pasta/"resultados/par.html"
+    rodar(pasta, script, "modelos/par.3mf", html)
+    dados = html.read_text()
+    assert "<script" in dados and "base64," in dados and "<script src=" not in dados
+    rodar(pasta, script, "modelos/peca.stl", "../outra.png", ok=False)
+
+
+def test_precificacao(lab):
+    pasta = preparar(lab, "orcamento")
+    dados = json.loads((ROOT/".agents/skills/precificacao-3d/assets/exemplo.json").read_text())
+    def orcar(preco):
+        (pasta/"dados/tabela.json").write_text(json.dumps(dados))
+        return json.loads(rodar(pasta, "precificacao-3d/scripts/precificar", "dados/tabela.json",
+                                "--preco", preco, "--lucro", "24.38"))
+    r = orcar("250")
+    assert r["producao"]["producao"] == 10878
+    c = r["canais"]["exemplo"]
+    assert c["equilibrio"]["preco"] == 21874
+    assert c["meta"]["preco"] == 25000
+    assert [c["venda"][k] for k in ("custo", "lucro", "retido", "a_recolher")] == [22562, 2438, 500, 750]
+    assert orcar("218.73")["canais"]["exemplo"]["venda"]["lucro"] == -1
+    lote = dados["lote"]
+    del lote["maquina_h"], lote["watts"]
+    lote.update(compra=3100, residual=100, vida_h=1000, kwh=.9)
+    dados["canais"]["outro"] = dict(faixas=[
+        dict(de=0, ate=200, comissao_pct=0, fixa=100),
+        dict(de=200.01, comissao_pct=1, comissao_minima=10)])
+    b = orcar("250")
+    assert b["producao"] == r["producao"]
+    assert b["canais"]["outro"]["equilibrio"]["preco"] == 20001
+    assert b["canais"]["outro"]["venda"]["taxas"]["comissao"] == 1000
+
+
+def test_movimentos(monkeypatch):
+    import math
+    monkeypatch.syspath_prepend(str(ROOT/".agents/skills/fatiamento-fdm/scripts"))
+    from trajetoria import medir
+    linhas = """G90
+M82
+G92 E0
+; CHANGE_LAYER
+; FEATURE: Outer wall
+G1 X3 Y4 E1
+G3 I1 J0 Z2 P1
+; SKIPPABLE_START
+G150.3
+G1 X500
+; SKIPPABLE_END
+G2 X5 I1 J0 E2
+G91
+M83
+G1 X-3 Y-4 E1
+; WIPE_START
+G1 X1 E-0.4
+; WIPE_END""".splitlines()
+    r = medir(linhas)
+    assert r["extrusao_mm"] == pytest.approx(10+math.pi)
+    assert r["deslocamento_mm"] == pytest.approx(math.hypot(math.tau, 2))
+    assert r["limpeza_mm"] == 1 and r["retracao_filamento_mm"] == pytest.approx(.4)
+    with pytest.raises(ValueError):
+        medir(linhas + ["G3 R1 X2"])
+
+
+def test_comparar_e_precificar(lab):
+    pasta = preparar(lab, "lote")
+    trimesh.creation.box(extents=(15, 15, 10)).export(pasta/"modelos/cubo.stl")
+    script = "fatiamento-fdm/scripts/comparar"
+    args = ["modelos/cubo.stl", "resultados/lote", "--maquina", "Bambu Lab A2L 0.4 nozzle",
+            "--processo", "0.20mm Standard @BBL A2L", "--processo", "0.16mm Standard @BBL A2L",
+            "--filamento", "Bambu PLA Basic @BBL A2L 0.4 nozzle", "--mesa", "Textured PEI Plate"]
+    def executar(objetivo, *extras, ok=True):
+        return json.loads(rodar(pasta, script, *args, "--objetivo", objetivo, *extras, ok=ok))
+    a = executar("tempo", "--sem-suporte")
+    assert len(a["casos"]) == 2 and all(not c["reutilizado"] for c in a["casos"])
+    rapido = min(a["casos"], key=lambda c: c["tempo_estimado_s"])
+    assert rapido["processo"] in a["melhores"]
+    for c in a["casos"]:
+        bruto = json.loads((pasta/c["estimativa"]).read_text())
+        assert bruto["tempo_estimado_s"] == c["tempo_estimado_s"]
+        assert bruto["consumo_estimado_g"] == c["consumo_estimado_g"]
+        assert c["extrusao_mm"] > 0 and c["deslocamento_mm"] > 0
+    b = executar("consumo")
+    assert all(c["reutilizado"] for c in b["casos"])
+    assert min(b["casos"], key=lambda c: c["consumo_estimado_g"])["processo"] in b["melhores"]
+    assert not executar("tempo", "--max-gramas", ".01", ok=False)["melhores"]
+    assert executar("tempo", "--processo", "ausente", ok=False)["falhas"].keys() == {"ausente"}
+    shutil.copy(ROOT/".agents/skills/precificacao-3d/assets/exemplo.json", pasta/"dados/tabela.json")
+    r = json.loads(rodar(pasta, "precificacao-3d/scripts/precificar", "dados/tabela.json",
+                         "--estimativa", rapido["estimativa"]))
+    assert r["producao"]["gramas"] == rapido["consumo_estimado_g"]
+    assert r["producao"]["segundos"] == rapido["tempo_estimado_s"]
+    anterior = (pasta/rapido["estimativa"]).parent
+    anterior.rename(pasta/"resultados/isolado")
+    retomada = executar("deslocamento")
+    assert sum(c["reutilizado"] for c in retomada["casos"]) == 1
+    (anterior/"saida/plate_1.gcode").write_text("incompleto")
+    assert rapido["processo"] in executar("tempo", ok=False)["falhas"]

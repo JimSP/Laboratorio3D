@@ -22,3 +22,20 @@ Para divergências de consumo, confira a troca entre enchimento sólido e espars
 Para investigar tempos, consumo, pontes, centro de massa ou alterações inesperadas de enchimento, consulte [Auditoria de trajetórias](references/trajetorias.md).
 
 Para embasar uma decisão técnica, consulte só as fichas pertinentes da [biblioteca científica](../validar-engenharia/references/biblioteca.md) (F3). Confira o nível de leitura antes de atribuir uma conclusão ao artigo.
+
+## Comparação de trajetórias
+
+```sh
+./python-lab .agents/skills/fatiamento-fdm/scripts/comparar.py modelos/peca.stl resultados/lote \
+  --maquina 'Bambu Lab A2L 0.4 nozzle' --filamento 'Bambu PLA Basic @BBL A2L 0.4 nozzle' \
+  --mesa 'Textured PEI Plate' --processo '0.16mm Standard @BBL A2L' \
+  --processo '0.20mm Standard @BBL A2L' --objetivo tempo
+```
+
+Repita --processo com nomes ou JSON em dados/. Fixe a geometria, a orientação do STL, a mesa, o material e a máquina. Para investigar uma causa, derive perfis alterando apenas o parâmetro de interesse. A comparação de perfis completos inclui todas as diferenças entre eles.
+
+Escolha tempo, consumo ou deslocamento. Aplique --max-gramas, --max-segundos e --sem-suporte apenas quando solicitados. O filtro de suporte usa o que foi detectado no resultado. Confira avisos, pontes, qualidade e resistência antes de selecionar uma variante. O menor valor é limitado aos processos elegíveis efetivamente testados.
+
+O arquivo comparacao.json registra estimativas totais do Studio, tempos por função, distância 3D com e sem extrusão e limpeza. A medição começa na primeira função de impressão e exclui Custom e blocos opcionais. Usa G0/G1 e arcos XY G2/G3 com centro I/J em milímetros. O comprimento do caminho com E positivo não determina por si só a massa depositada. A geometria do caminho não mede o tempo de aceleração.
+
+Repita o comando para retomar. Cada caso concluído tem sua pasta identificada pelas entradas, binário e rotina de fatiamento. O programa verifica o manifesto antes de reutilizar o resultado. O resumo do lote reflete a última consulta. Preserve uma cópia para comparar decisões anteriores. Uma falha ou falta de candidato produz código de saída diferente de zero. Resultados parciais exigem revisão. Encaminhe o caminho estimativa do caso escolhido a $precificacao-3d.

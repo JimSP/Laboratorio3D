@@ -18,3 +18,14 @@ O leitor de 3MF usa a montagem geométrica em mm. Para configuração de impress
 Ao revisar encaixes, montagem modular ou relevos, consulte [Montagem e uso](references/montagens.md).
 
 Para embasar uma decisão técnica, consulte só as fichas pertinentes da [biblioteca científica](../validar-engenharia/references/biblioteca.md) (F4). Confira o nível de leitura antes de atribuir uma conclusão ao artigo.
+
+## Modelagem e relevo
+
+Copie o [suporte paramétrico](assets/suporte.scad) para modelos/ antes de editar. O compilador executa OpenSCAD nativo ou o módulo WASM do setup. A alternativa WASM inclui BOSL2 e arquivos .scad vizinhos à entrada. Dependências adicionais, fontes e importação de outros formatos podem requerer o executável nativo. Use fontes confiáveis.
+
+```sh
+./python-lab .agents/skills/geometria-3d/scripts/modelar.py modelos/suporte.scad modelos/variante.stl -D largura=110
+./python-lab .agents/skills/geometria-3d/scripts/relevo.py dados/brutos/mapa.png modelos/relevo.stl --largura 80 --base 2 --altura 1.5
+```
+
+O relevo forma um volume fechado com verso plano. O preto corresponde ao topo da base e o branco acrescenta a altura inteira. Os valores são em milímetros. A malha usa um vértice por pixel no topo com espaçamento uniforme e sem recorte. Use um mapa de alturas com resolução adequada à impressão. Em fotografias, brilho e profundidade física são grandezas distintas. Para gerar PNG e HTML use $renderizacao-3d.

@@ -1,6 +1,6 @@
 # Laboratório 3D
 
-**Projete peças para impressão FDM, estime tempo e consumo no Bambu Studio e teste hipóteses de engenharia antes de fabricar.** O Laboratório 3D reúne ferramentas de geometria, simulação estrutural e dinâmica dos fluidos em um ambiente local com oito skills para o Codex.
+**Projete peças para impressão FDM, estime tempo e consumo no Bambu Studio e teste hipóteses de engenharia antes de fabricar.** O Laboratório 3D reúne ferramentas de geometria, simulação estrutural e dinâmica dos fluidos em um ambiente local com dez skills para o Codex.
 
 Imagine que você precisa reduzir o peso de um suporte sem aumentar demais a deformação. Você pode comparar duas geometrias, fatiar as duas com o mesmo perfil, estimar a flecha sob a mesma carga e registrar quais hipóteses ainda precisam de verificação física. O laboratório mantém os arquivos dessa comparação separados dos seus outros projetos.
 
@@ -52,6 +52,36 @@ Com o projeto aberto, experimente este pedido no Codex.
 
 O perfil acima serve para o exemplo. Para o seu trabalho, escolha a máquina, o bico, o material e a placa que pretende usar.
 
+## Do desenho ao orçamento
+
+Execute dentro de `projetos/meu-projeto` com os nomes de saída livres. O exemplo gera uma peça paramétrica, uma perspectiva e um modelo interativo. Compara três perfis na mesma máquina e usa a estimativa de menor tempo no orçamento fictício.
+
+```bash
+cp -n .agents/skills/geometria-3d/assets/suporte.scad modelos/
+cp -n .agents/skills/precificacao-3d/assets/exemplo.json dados/custos.json
+./python-lab .agents/skills/geometria-3d/scripts/modelar.py modelos/suporte.scad modelos/suporte.stl
+./python-lab .agents/skills/geometria-3d/scripts/inspecionar.py modelos/suporte.stl
+./python-lab .agents/skills/renderizacao-3d/scripts/renderizar.py modelos/suporte.stl resultados/vista.png
+./python-lab .agents/skills/renderizacao-3d/scripts/renderizar.py modelos/suporte.stl resultados/girar.html
+./python-lab .agents/skills/fatiamento-fdm/scripts/comparar.py modelos/suporte.stl resultados/lote \
+  --maquina 'Bambu Lab A2L 0.4 nozzle' --filamento 'Bambu PLA Basic @BBL A2L 0.4 nozzle' \
+  --mesa 'Textured PEI Plate' --processo '0.16mm Standard @BBL A2L' \
+  --processo '0.20mm Standard @BBL A2L' --processo '0.24mm Standard @BBL A2L' --objetivo tempo
+estimativa=$(./python-lab -c 'import json
+r=json.load(open("resultados/lote/comparacao.json"))
+assert not r["falhas"] and r["melhores"]
+print(next(c["estimativa"] for c in r["casos"] if c["processo"] in r["melhores"]))')
+./python-lab .agents/skills/precificacao-3d/scripts/precificar.py dados/custos.json --estimativa "$estimativa" --lucro 20
+```
+
+Veja `resultados/lote/comparacao.json` para conferir o tempo, os gramas, os deslocamentos, as exclusões e os avisos de cada perfil. Você pode repetir apenas o comando de comparação com `--objetivo consumo` ou `--objetivo deslocamento`. O comparador reaproveita os casos íntegros. O orçamento informa centavos de real por kit. Revise os custos do exemplo e a viabilidade da impressão antes de usar o resultado.
+
+## Acompanhamento das entregas
+
+Use o [GitHub Projects](https://cli.github.com/manual/gh_project) vinculado ao seu repositório. Abra a aba Projects ou consulte `gh project list --owner DONO` e `gh project item-list NUMERO --owner DONO --format json`. O acesso ao quadro é individual. Para organizar trabalho próprio em um fork, use o quadro da sua conta. O instalador reutiliza a CLI gh ou a disponibiliza em `.cache/bin/gh`. A instalação e os testes locais dispensam login no GitHub.
+
+O Codex recebe a rotina de retomada pelo [AGENTS.md](AGENTS.md) e pelo [modelo de projeto](ferramentas/projeto.md). Cada cartão registra o estado observado, a próxima ação, o critério de conclusão e os links de evidência. Os cartões são atualizados durante o trabalho. Não há sincronização em segundo plano. O gerador preserva instruções locais já existentes.
+
 ## Skills e referências
 
 O Codex encontra as [skills locais](.agents/skills/) na pasta do projeto. Você pode descrever a tarefa em linguagem natural ou mencionar uma skill pelo nome.
@@ -60,6 +90,8 @@ O Codex encontra as [skills locais](.agents/skills/) na pasta do projeto. Você 
 |---|---|---|
 | [`$planejar-ensaios`](.agents/skills/planejar-ensaios/SKILL.md) | Definir variantes e cenários, retomar comparações e identificar casos ausentes | [Campanhas](.agents/skills/planejar-ensaios/references/campanhas.md) |
 | [`$geometria-3d`](.agents/skills/geometria-3d/SKILL.md) | Modelar sólidos, inspecionar STL e 3MF ou preparar vistas | [Montagem e encaixes](.agents/skills/geometria-3d/references/montagens.md) |
+| [`$renderizacao-3d`](.agents/skills/renderizacao-3d/SKILL.md) | Gerar vistas PNG e HTML interativo de STLs e montagens 3MF. |
+| [`$precificacao-3d`](.agents/skills/precificacao-3d/SKILL.md) | Orçar kits, calcular o equilíbrio por canal e conferir o lucro. |
 | [`$materiais-fdm`](.agents/skills/materiais-fdm/SKILL.md) | Selecionar propriedades segundo a orientação de impressão e as condições do ensaio | [PLA Basic](.agents/skills/materiais-fdm/references/pla-basic.md) |
 | [`$projetos-3mf`](.agents/skills/projetos-3mf/SKILL.md) | Conferir filamentos, AMS e purga ou ajustar uma cópia de um projeto compatível | [Matriz e troca de cores](.agents/skills/projetos-3mf/references/purga.md) |
 | [`$fatiamento-fdm`](.agents/skills/fatiamento-fdm/SKILL.md) | Fatiar uma peça ou um conjunto de STLs e investigar o consumo | [Trajetórias e pontes](.agents/skills/fatiamento-fdm/references/trajetorias.md) |
@@ -98,9 +130,10 @@ Execute na raiz do repositório.
 ## O que o instalador prepara
 
 - **Python e bibliotecas.** O uv mantém as dependências de [uv.lock](uv.lock) em `.venv`. O OpenSees requer CPython 3.13 com Tcl 8. Se faltar um interpretador compatível, o setup procura a distribuição 3.13.4 do uv. NumPy e SciPy fazem os cálculos no computador. Manifold3D, trimesh, meshio e Mitsuba atendem à geometria e à renderização. Pillow e PyMuPDF permitem analisar imagens e documentos técnicos.
+- **OpenSCAD e BOSL2.** O instalador procura o executável nativo e bibliotecas existentes. Na ausência do executável, usa openscad-wasm 0.0.4 com Node 18 ou superior. Se faltar Node, o instalador baixa a versão 22.22.0 no cache local. Para instalações personalizadas, indique caminhos absolutos em OPENSCAD_BIN, OPENSCAD_WASM e BOSL2_DIR conforme o caso. Mantenha as variáveis também ao trabalhar no projeto.
 - **Bambu Studio.** O fatiador aceita perfis de fábrica BBL e perfis JSON exportados para `dados/`. Para preservar modificadores e configurações complexas de um 3MF editável, faça o fatiamento no próprio Studio. O instalador não cadastra impressoras, altera associações do MakerWorld ou importa calibrações pessoais.
 - **OpenFOAM.** O setup reutiliza a imagem `laboratorio3d-openfoam:bookworm` e só a constrói se estiver ausente. O [Dockerfile](ferramentas/Dockerfile) fixa a imagem base e a versão do pacote. O teste de CFD executa em um contêiner sem rede.
-- **Verificação.** Os downloads diretos de uv, Codex e Bambu Studio têm verificação SHA-256. Os [testes](tests/) cobrem a descoberta das skills, a separação de projetos, a geometria, o fatiamento, a tração elástica e um caso de escoamento. Uma peça nova ainda exige condições de contorno, propriedades e critérios de validação adequados à aplicação.
+- **Verificação.** Os downloads diretos de uv, Codex, gh, Bambu Studio, Node, OpenSCAD WASM e BOSL2 têm verificação SHA-256. Os [testes](tests/) cobrem a descoberta das skills, a separação de projetos, a geometria, o fatiamento, a tração elástica e um caso de escoamento. Uma peça nova ainda exige condições de contorno, propriedades e critérios de validação adequados à aplicação.
 
 ## Solução de problemas
 
