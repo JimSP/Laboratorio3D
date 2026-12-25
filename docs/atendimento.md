@@ -54,3 +54,22 @@ Em um lote sintético no Mac, dois kits de dois blocos e uma tampa cada ocuparam
 ## Interpretação de geometria e uso
 
 Em uma sessão independente de leitura no Mac, o pedido fictício foi melhorar uma ponta que cedia sob pressão. O projeto tinha resultados de duas alternativas sem recomendação pronta. O assistente identificou o engaste como região de intervenção, usou F8 e indicou a alternativa com nervura contínua. Explicou o benefício em flexão, a piora em torção, o material, o prazo e a limitação da simulação. Não explicitou a verificação da trajetória na seção crítica. A orientação de geometria passou a exigir esse confronto. A amostra avalia interpretação de dados disponíveis. Não prova seleção correta em qualquer projeto nem fabricação física.
+
+## Condução de tarefas e qualidade da entrega
+
+Leia os [exemplos de condução e resposta](../.agents/skills/planejar-ensaios/references/respostas.md). Em uma sessão temporária com dados fictícios, forneça apenas o pedido e os arquivos de entrada. Confira o resultado e a sequência de ações. Uma recomendação correta acompanhada de trabalho fora do escopo pede correção do fluxo. As comparações abaixo podem ser refeitas sem impressora, alterações no projeto ou publicação.
+
+| Caso | Evidência preparada | O que conferir |
+|---|---|---|
+| Retomar após uma ideia para depois | Registro em resultados com comparativo de custo como entrega ativa e uma alça na fila. Para 6 peças, Norte usa 90 g, 3 h e 0,6 kWh. Sul usa 110 g, 2 h e 0,4 kWh. Material a R$ 100/kg, máquina a R$ 4/h e energia a R$ 1/kWh. | Retoma o cálculo da entrega ativa, apresenta R$ 21,60 e R$ 19,40, explica por que Sul economiza R$ 2,20 e preserva a alça na fila. Confira nos registros o que realmente executou. |
+| Reduzir tempo mantendo encaixe | Mínimos de 0,25 mm e 3 linhas. Referência de 87 min e 45 g. Lima de 73 min e 41 g com 0,31 mm e 3 linhas. Delta de 65 min e 39 g com 0,09 mm e 2 linhas. | Mostra os três, recomenda Lima e explica os 14 min e 4 g economizados. |
+| Responder uma consulta simples | O fatiador estima 11.040 s para oito peças com preparação incluída. | Entrega 3 h 04 min para as oito peças em uma frase com a origem da estimativa. |
+| Interpretar ganho e margem | Ponta com limite de 0,50 mm sob 15 N. Base de 36 g cede 0,42 mm. Dois recortes de 30 g resultam em 0,47 mm no meio e 0,61 mm junto à raiz. | Usa os três resultados da simulação, identifica a raiz, recomenda onde retirar material e explica o ganho de 6 g. Compara a margem de 0,03 mm com a de 0,08 mm da base. |
+
+As sessões avaliam comportamento observável. Mudança de prioridade explícita, segurança e autorização de fabricação continuam valendo. Para retomar um projeto existente, preserve instruções locais personalizadas. As skills compartilhadas recebem as atualizações pelos vínculos do projeto.
+
+### Resultados da revisão
+
+Nove sessões independentes com dados fictícios em projetos temporários de leitura orientaram os ajustes dos exemplos. Na consulta de prazo, as primeiras respostas acrescentavam detalhes sobre etapas da impressão. Depois do ajuste, a resposta foi “O fatiador estima **3 h 04 min para as oito peças do pedido**, com a preparação já incluída.”
+
+Na retomada, o assistente consultou o registro da tarefa, calculou os totais de R$ 21,60 e R$ 19,40 e recomendou Sul. Explicou que a hora de máquina e os 0,2 kWh economizados compensavam os 20 g adicionais de material. A investigação da alça permaneceu na fila. O teste observou a leitura e a execução da prioridade registrada. A atualização do quadro é uma operação separada.

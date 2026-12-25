@@ -9,7 +9,7 @@ Ao projetar ou otimizar uma peça funcional, consulte [da perda de função à a
 
 Para localizar limites, falhas e causas e testar correções, aplique o [ciclo de análise e redesenho](../planejar-ensaios/references/investigacao.md#funcao). Compare todas as alternativas com seus efeitos no uso e na fabricação. Aproveite os casos existentes e execute apenas as comparações que faltarem para fundamentar a proposta.
 
-Entregue tempo total aproximado e gramas por peça ou conjunto na conversa. Para comparar, mostre uma tabela curta e diga quanto se ganha ou perde. Mantenha o JSON e os registros técnicos internos. Se faltar o modelo da impressora e o pedido for sobre uma peça real, interrompa antes de escolher um perfil e pergunte qual nome aparece na impressora. Não presuma que a máquina é a do exemplo. Se a pessoa ainda não escolheu uma, ofereça uma comparação de referência identificada como tal. Nunca use o perfil do exemplo como se fosse dela.
+Para uma pergunta de tempo ou consumo, entregue a medida pedida na primeira frase com a quantidade correspondente. Inclua etapas e parcelas apenas quando constarem dos dados. Para comparar, mostre todas as alternativas na tabela, identifique o caminho que mudou e termine com a diferença que justifica a proposta. Use os [exemplos de decisão](../planejar-ensaios/references/respostas.md). Mantenha o JSON e os registros técnicos internos. Se faltar o modelo da impressora e o pedido for sobre uma peça real, interrompa antes de escolher um perfil e pergunte qual nome aparece na impressora. Confirme a máquina real no projeto. Para quem ainda está escolhendo a impressora, ofereça uma comparação de referência identificada como tal. Identifique a procedência de cada perfil.
 
 Escolha máquina, bico, placa, material, processo e orientação conforme o projeto. Para estimar STLs em mm com perfis de fábrica BBL, use este exemplo de sintaxe com os nomes adequados ao caso
 
@@ -19,9 +19,9 @@ Escolha máquina, bico, placa, material, processo e orientação conforme o proj
   --filamento 'Bambu PLA Basic @BBL A2L 0.4 nozzle' --mesa 'Textured PEI Plate'
 ```
 
-Para kits passe todos os STLs antes do destino. A lista pode repetir o mesmo STL para múltiplas unidades. Confira a quantidade de objetos e mesas. Para usar um perfil exportado, substitua o nome na opção correspondente por um caminho JSON em dados/ do projeto. A herança pode referenciar perfis de fábrica BBL. Confira os parâmetros salvos e o G-code resultante. Um perfil pessoal ausente não deve ser substituído silenciosamente pelo padrão.
+Para kits passe todos os STLs antes do destino. A lista pode repetir o mesmo STL para múltiplas unidades. Confira a quantidade de objetos e mesas. Para usar um perfil exportado, substitua o nome na opção correspondente por um caminho JSON em dados/ do projeto. A herança pode referenciar perfis de fábrica BBL. Confira os parâmetros salvos e o G-code resultante. Se faltar um perfil pessoal, recupere a configuração solicitada ou obtenha a escolha da pessoa antes de substituí-lo.
 
-O script usa diretório de configuração temporário. Guarda perfis resolvidos, cópia da entrada, log, saída e estimativa.json. Identifique versão, tempos, massa total, avisos e escopo. Para 3MF com modificadores, consulte $projetos-3mf, preserve as configurações exportadas pelo usuário e confira no Studio se foram aplicadas. O exemplo com perfis de fábrica não inclui essas alterações.
+O script usa diretório de configuração temporário. Guarda perfis resolvidos, cópia da entrada, log, saída e estimativa.json. Identifique versão, tempos, massa total, avisos e escopo. Para 3MF com modificadores, consulte $projetos-3mf, preserve as configurações exportadas pelo usuário e confira no Studio se foram aplicadas. O exemplo utiliza os perfis de fábrica originais.
 
 Para divergências de consumo, confira a troca entre enchimento sólido e esparso e compare distâncias extrudadas por função. Em vãos examine as duas ancoragens, o sentido das linhas, o comprimento livre e as camadas vizinhas. Diferencie caminho geométrico de evidência de deposição física. Para centro de massa, exclua extrusões fora da peça, considere retrações, modos de extrusão e transformação da mesa.
 
@@ -42,7 +42,7 @@ Repita --processo com nomes ou JSON em dados/. Fixe a geometria, a orientação 
 
 Escolha tempo, consumo ou deslocamento. Aplique --max-gramas, --max-segundos e --sem-suporte apenas quando solicitados. O filtro de suporte usa o que foi detectado no resultado. Confira avisos, pontes, qualidade e resistência antes de selecionar uma variante. O menor valor é limitado aos processos elegíveis efetivamente testados.
 
-O arquivo comparacao.json registra estimativas totais do Studio, tempos por função, distância 3D com e sem extrusão e limpeza. A medição começa na primeira função de impressão e exclui Custom e blocos opcionais. Usa G0/G1 e arcos XY G2/G3 com centro I/J em milímetros. O comprimento do caminho com E positivo não determina por si só a massa depositada. A geometria do caminho não mede o tempo de aceleração.
+O arquivo comparacao.json registra estimativas totais do Studio, tempos por função, distância 3D com e sem extrusão e limpeza. A medição começa na primeira função de impressão e exclui Custom e blocos opcionais. Usa G0/G1 e arcos XY G2/G3 com centro I/J em milímetros. Calcule a massa pelo volume efetivamente extrudado e pela densidade pertinente. Obtenha o tempo com aceleração no planejador do fatiador.
 
 Repita o comando para retomar. Cada caso concluído tem sua pasta identificada pelas entradas, binário e rotina de fatiamento. O programa verifica o manifesto antes de reutilizar o resultado. O resumo do lote reflete a última consulta. Preserve uma cópia para comparar decisões anteriores. Uma falha ou falta de candidato produz código de saída diferente de zero. Resultados parciais exigem revisão. Encaminhe o caminho estimativa do caso escolhido a $precificacao-3d.
 
@@ -50,8 +50,10 @@ Repita o comando para retomar. Cada caso concluído tem sua pasta identificada p
 
 Use [deposito.py](scripts/deposito.py) para inspecionar o G-code anotado do Bambu Studio de uma peça e um material. Informe o caminho, `--diametro` em mm e `--densidade` em g/cm³ do perfil efetivo. Confira a massa contra a parcela da peça no fatiamento. A integração de cordões lineares fornece massa, centro e tensor de inércia. Para converter eixos, passe `--matriz` com a transformação rígida 4×4 da mesa para a peça em JSON. Confira rótulos de purga, suporte e adesão. Identifique trechos sem classificação antes de usar os números.
 
-Para uma ponte, examine contato nas duas extremidades de cada segmento e o vão livre. Para um canal reto, informe `--eixo X`, Y ou Z e `--canal x y z X Y Z` com cantos mínimo e máximo do prisma em mm na mesa. Inspecione a projeção dos cordões ao longo de todo o percurso, inclusive suportes. Uma passagem reta comum não mede perda de pressão nem prevê queda do cordão quente. Verifique o fechamento no caminho real e consulte F3.
+Para uma ponte, examine contato nas duas extremidades de cada segmento e o vão livre. Para um canal reto, informe `--eixo X`, Y ou Z e `--canal x y z X Y Z` com cantos mínimo e máximo do prisma em mm na mesa. Inspecione a projeção dos cordões ao longo de todo o percurso, inclusive suportes. Para prever perda de pressão ou queda do cordão quente, complemente a verificação de passagem com a análise física correspondente. Verifique o fechamento no caminho real e consulte F3.
 
 Para kits, use [producao.py](scripts/producao.py) com cada STL de um kit na ordem desejada, repetindo itens conforme a composição, seguido de destino novo em resultados, `--kits` e os mesmos quatro parâmetros de máquina, processo, filamento e mesa do fatiamento. Com `--custos` e, se aplicável, `--lucro` ou `--preco`, apresente a ficha local `producao.html` com orçamento por kit. O mapa usa retângulos externos. Confira orientação e interferência no modelo.
 
 Para integrar cálculos e fabricação, consulte [operações e limites](../planejar-ensaios/references/fluxos.md).
+
+Para uma consulta pontual, finalize na própria frase com o total pedido. Por exemplo, “O fatiador estima **37 minutos para as duas peças juntas**.”
