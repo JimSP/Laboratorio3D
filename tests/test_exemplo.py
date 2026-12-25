@@ -48,3 +48,15 @@ def test_guia_e_links():
                 assert alvo.is_relative_to(ROOT) and alvo.exists(), href
     inicio = (ROOT/"README.md").read_text()
     assert ".json" not in inicio and "./python-lab" not in inicio
+    # Instalação e demonstração acessíveis sem expandir seções.
+    visivel = re.sub(r"<details>.*?</details>", "", inicio, flags=re.S)
+    primeira = visivel.split("\n## ")[1]
+    assert primeira.startswith("Instalar o plugin no Codex")
+    assert "bash setup.sh --plugin meu-projeto" in primeira
+    assert "archive/refs/heads/main.zip" in visivel.split("\n## ")[0]
+    assert "](#índice)" in visivel and "## Índice" in visivel
+    assert "](docs/suporte-96.stl)" in visivel
+    secoes = {re.sub(r"[^\w -]", "", titulo.lower()).replace(" ", "-")
+              for titulo in re.findall(r"^##+ (.+)$", inicio, re.M)}
+    for ancora in re.findall(r"\]\(#([^)]+)\)", inicio):
+        assert ancora in secoes, ancora

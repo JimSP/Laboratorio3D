@@ -35,6 +35,7 @@ O Codex encontra as [skills locais](../.agents/skills/) na pasta do projeto. Voc
 
 | Skill | Quando usar | Referência local |
 |---|---|---|
+| [`$gerir-projetos`](../.agents/skills/gerir-projetos/SKILL.md) | Acompanhar etapas, evidências e pendências localmente ou no GitHub Projects | [Versões por projeto](../.agents/skills/gerir-projetos/references/versoes.md) |
 | [`$planejar-ensaios`](../.agents/skills/planejar-ensaios/SKILL.md) | Definir variantes e cenários, retomar comparações e identificar casos ausentes | [Campanhas](../.agents/skills/planejar-ensaios/references/campanhas.md) |
 | [`$geometria-3d`](../.agents/skills/geometria-3d/SKILL.md) | Modelar sólidos, inspecionar STL e 3MF ou preparar vistas | [Montagem e encaixes](../.agents/skills/geometria-3d/references/montagens.md) |
 | [`$renderizacao-3d`](../.agents/skills/renderizacao-3d/SKILL.md) | Gerar vistas PNG e HTML interativo de STLs e montagens 3MF. | [Vistas](../.agents/skills/renderizacao-3d/SKILL.md) |

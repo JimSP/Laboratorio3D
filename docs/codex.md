@@ -19,7 +19,7 @@ Abra uma nova sessão em `projetos/suporte`. Revise o projeto antes de confiar n
 ## O que é compartilhado
 
 - O [AGENTS.md](../AGENTS.md) centraliza a conduta. O [modelo local](../ferramentas/projeto.md) mantém o contexto da peça e aponta para a raiz inclusive em pacotes extraídos fora do Git.
-- As dez [skills técnicas](../.agents/skills) ficam disponíveis por vínculo local. O [plugin](../plugins/laboratorio3d/skills/conduzir-laboratorio/SKILL.md) acrescenta uma skill de coordenação e um hook. O clone fornece motores e referências. Mantenha a pasta do clone no caminho cadastrado.
+- As [especialidades técnicas e a gestão de projetos](guia-tecnico.md#skills-e-referências) ficam disponíveis por vínculo local. O [plugin](../plugins/laboratorio3d/skills/conduzir-laboratorio/SKILL.md) acrescenta uma skill de coordenação e um hook. O clone fornece motores e referências. Mantenha a pasta do clone no caminho cadastrado.
 - A [sequência de investigação](../.agents/skills/planejar-ensaios/references/fluxos.md) liga o pedido às operações e aos critérios de decisão. O [guia de resposta](../.agents/skills/planejar-ensaios/references/respostas.md) contém exemplos de continuidade e recomendações.
 - O preparo gera no projeto uma configuração local de MCP com o caminho absoluto do servidor. Isso também funciona na CLI em que a variável do diretório do plugin permanece literal nos argumentos. Reprepare a peça depois de mover o clone. A configuração personalizada permanece sob gestão do dono.
 - A integração GitHub consulta arquivos e revisões. Para Projects use as operações disponíveis na sessão ou a CLI autenticada. A alternativa local mantém o andamento no diretório de resultados da peça. O clone público usa o quadro e as credenciais do próprio usuário.
