@@ -51,6 +51,45 @@ def test_entrega(tmp_path,monkeypatch):
             dados="resultados/pontos.json",ilustracao="resultados/ensaio.png",x="Tempo (s)",y="Carga (N)",limites=[0,4])]
     assert gerar()["pendencias"] and verificar(str(alvo)) and not verificar()
     assert "Carga (N)" in pagina.read_text()
+    assert "Rever" in pagina.read_text()
+    assert json.loads(Path("resultados/entrega/controle.json").read_text())["candidato"] is None
+
+    Path("dados").mkdir()
+    ficha = Path("dados/montagem.txt")
+    ficha.write_text("Curso de 2 s")
+    assert "dados de uso" in verificar()
+    ensaios = cfg.pop("ensaios")
+    assert gerar()["pendencias"] and verificar(str(alvo))
+    assert "Função na montagem" in pagina.read_text()
+    assert "Função na montagem" in verificar(str(alvo))
+    cfg["ensaios"] = ensaios
+    ensaios[0].update(limites=[0,5],dominio=[0,2])
+    assert gerar()["pendencias"] and "faltam extremos" in pagina.read_text()
+    def pontos(serie):
+        Path("resultados/pontos.json").write_text(json.dumps(dict(stl_sha256=soma,pontos=serie)))
+    pontos([[0,0],[2,0]])
+    assert gerar()["pendencias"]
+    pontos([[0,0],[1,6],[2,0]])
+    assert gerar()["candidato"] is None and "Tempo (s) = 1" in pagina.read_text()
+    pontos([[0,0],[1,5],[2,0]])
+    assert not gerar()["pendencias"] and not verificar(str(alvo))
+    outro = Path("modelos/menor.stl")
+    trimesh.creation.box([1.5,2,2]).export(outro)
+    cfg["variantes"].append(dict(stl=str(outro),nome="Menor"))
+    Path("resultados/outro.json").write_text(json.dumps(dict(
+        stl_sha256=sha256(outro.read_bytes()).hexdigest(),pontos=[[0,0],[1,6],[2,0]])))
+    ensaios.append(dict(ensaios[0],stl=str(outro),dados="resultados/outro.json"))
+    assert not gerar()["pendencias"] and not verificar(str(alvo))
+    assert "Tempo (s) = 1" in pagina.read_text()
+    assert "<td>Rever</td>" in pagina.read_text() and verificar(str(outro))
+    ficha.write_text("Curso de 3 s")
+    assert verificar(str(alvo)) and verificar()
+    ficha.unlink()
+    assert verificar(str(alvo))
+    ficha.write_text("Curso de 2 s")
+    assert not verificar(str(alvo))
+    Path("dados/nova.txt").write_text("Adendo")
+    assert verificar(str(alvo))
     cfg["criterios"]=[]
     assert gerar()["pendencias"]
     g.write_text("modificado")

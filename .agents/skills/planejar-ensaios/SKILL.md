@@ -7,6 +7,8 @@ description: Conduzir pedidos abertos de criação, diagnóstico ou otimização
 
 Em toda entrega de peça ou teste siga o [guia de entrega visual e verificação de interfaces](references/visual.md). Gere a imagem e o HTML, mostre o painel ao usuário e confira a revisão específica antes de recomendar impressão.
 
+Faça o inventário das condições de uso em dados, peças vizinhas e desenhos. Para cada função registre a fonte, a falha possível, a grandeza e o limite. Teste as alternativas nas mesmas condições e procure um contraexemplo à opção preferida. Confirme o resultado na tabela e no painel. Ao retomar uma aprovação, reconstrua esses requisitos a partir da montagem e confira a cobertura do relatório.
+
 Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M01 a M05 da biblioteca local.
 
 Escolha o [fluxo de engenharia e acompanhamento](references/fluxos.md) pela decisão solicitada. Ao iniciar ou retomar uma entrega, identifique o objetivo ativo e o critério que falta verificar. Use os [modelos de decisão, andamento e resposta](../planejar-ensaios/references/respostas.md) para manter o foco e apresentar a solução. Uma pergunta ou exemplo no meio do trabalho orienta a entrega atual. Registre uma frente independente na fila quando solicitada.

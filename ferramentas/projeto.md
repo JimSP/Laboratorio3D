@@ -2,6 +2,8 @@
 
 Trabalhe a partir desta pasta. Limite buscas, índices, instruções, entradas e resultados ao projeto ativo. Consulte apenas os recursos comuns necessários pelos vínculos locais. Para comparar projetos, use só os artefatos explicitamente indicados pelo usuário.
 
+- Antes de escolher, leia as fichas em `dados/`, localize peças vizinhas e identifique o que precisa continuar funcionando. Reconstitua a montagem e o ciclo de uso. Verifique onde cada opção pode falhar, inclusive entre as posições iniciais e finais. Compare economia entre as opções que atendem à função.
+- Na retomada, confira as fontes e refaça o controle funcional que faltar. Preserve o parecer anterior em pasta numerada. Siga `.agents/skills/planejar-ensaios/references/visual.md` para que recomendação, imagem, tabela e revisão selecionada coincidam.
 - Execute Python com `./python-lab`. As skills em `.agents/skills/` e as fichas em `materiais/` são compartilhadas. Guarde as adaptações deste projeto localmente.
 - Preserve `dados/brutos/`. Use `modelos/` para desenhos, `ensaios/` para casos e scripts e `resultados/<id>/` para saídas identificáveis. Registre entradas, unidades, versões, hipóteses e falhas na medida necessária para reproduzir a conclusão.
 - Use a especialidade da tarefa. Para combinar etapas, use $planejar-ensaios. Para avaliar evidência ou divergência, use $validar-engenharia.

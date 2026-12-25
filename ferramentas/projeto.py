@@ -11,8 +11,9 @@ from pathlib import Path
 LAB = Path(__file__).resolve().parents[1]
 
 
-# Modelos oficiais até e2ea455. Qualquer edição local preserva o arquivo inteiro.
+# Modelos oficiais anteriores. Qualquer edição local preserva o arquivo inteiro.
 MODELOS = {
+    "fbb49aa899347bdddbaf439c839fd20cb37007a23740b9e8655dee71188a7192",
     "65f641c8ddaa7f2376e3b242bba2e276b1fcbd551a4e0215675371824ef409f9",
     "ab65d5a7800db86b98a7090c6b37e39912373e4d07cca671bd135b0d2b907aa1",
     "c24b9af70131602d83671d23a30d11d860724fae7b7a9b690d2374c7de4a7f83",

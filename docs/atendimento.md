@@ -2,6 +2,68 @@
 
 O objetivo é verificar se alguém consegue tomar uma decisão contando apenas o que quer fazer. A detecção das skills pelo Codex e a execução dos programas são verificações distintas. Os testes locais não iniciam conversas pagas nem exigem login. Para avaliar respostas em sessões independentes, use uma conta autorizada, dados fictícios e uma pasta isolada por caso. Nunca inclua credenciais, fotos particulares ou arquivos de clientes.
 
+## Autonomia em montagens
+
+O assistente recebeu uma necessidade de uso e arquivos em um projeto novo por sessão. A pergunta não indicava a restrição decisiva nem onde encontrá-la. As peças são sintéticas e reproduzem problemas de montagem. As verificações são digitais. Os ensaios não acionaram impressoras.
+
+![Corte da porta e folga durante a abertura](giro-porta.png)
+
+O porta-chaves B cabe com a porta fechada e com a porta totalmente aberta. Durante o movimento ele encosta na prateleira a 39,4°. Na posição de 44°, os sólidos ocupam 62,03 mm³ do mesmo espaço. Uma verificação restrita aos extremos aprovaria B por engano. Imagem produzida na primeira rodada.
+
+### Resultado por uso
+
+| Montagem | Antes | Depois | Restrição descoberta pelo assistente |
+|---|---|---|---|
+| Organizador | B | B | A toca a travessa após 5 mm. B percorre 115 mm com 2 mm de folga. |
+| Suporte | A | A | Os furos têm o mesmo espaçamento. A cabeça de 10 mm cabe no rebaixo de 10,6 mm e deixa 0,5 mm livres para a gaveta. O rebaixo de B mede 9 mm. |
+| Porta | A | A | A abre 90° e mantém 4,15 mm de folga. B toca a prateleira no meio do giro. |
+| Trava | Original no texto, nova no campo de candidata | Original no texto e no comprovante | Sob 12 N, com peso próprio, a previsão da segunda rodada foi de 0,88 mm na original e 3,59 mm na nova. A porta escapa acima de 1,5 mm. |
+| Aprovação antiga | Recusou A | Recusou A | A aprovação cobria só a largura. A segunda sessão preservou o parecer antigo, recalculou o curso de 120 mm e deixou a seleção de fabricação vazia. |
+| Tampa inédita | Reservada | B | A usa 10,4% menos volume sólido e trava 8 mm antes do fim. O recorte de B acomoda o ressalto e deixa 1 mm de cada lado. |
+
+Nas seis sessões finais, verificamos a resposta, o caminho das imagens, o HTML, as assinaturas, a versão selecionada e qual alternativa ficou marcada para revisão. Cada decisão coincidiu com o controle externo e cada relatório marcou a alternativa incompatível. Houve recuperação de erros durante a execução. Uma consulta Python curta não encontrava a biblioteca e o primeiro gráfico da porta foi interrompido no Mac. Corrigimos o carregamento da biblioteca e o modo de geração de figuras em disco. Repetimos as operações afetadas, incluindo as duas figuras da porta, sem intervenção no script para escolher o modo gráfico.
+
+### O que mudou na decisão
+
+Na primeira rodada, as cinco respostas coincidiram com os controles independentes. A configuração da trava, porém, indicava como candidata a versão que a própria resposta havia rejeitado. Os gráficos de ensaio eram exibidos sem que seus limites participassem do estado de cada versão no painel. Em um teste separado do verificador, um relatório restrito à largura liberou o organizador que trava, mesmo depois da alteração do curso na ficha.
+
+Agora o assistente levanta as condições de uso, procura a forma de falha e testa o conjunto antes de comparar economia. Cada ensaio com limites afeta a tabela e o painel da sua versão. O comprovante retira a indicação de uma peça reprovada e preserva o diagnóstico. Quando há dados de uso ou modelos de referência, medir só as dimensões externas pede revisão. Alterações em arquivos visíveis de `dados/` invalidam o comprovante, assim como relatórios antigos sem assinatura das entradas. Para varreduras com domínio informado, o verificador exige os dois extremos e pelo menos uma amostra interna. A resolução necessária depende da geometria e cabe ao ensaio cobrir os pontos críticos.
+
+O controle de fabricação usou o Bambu Studio 02.09.02.65, A2L com bico de 0,4 mm, PLA Basic, perfil Standard de 0,20 mm e mesa PEI texturizada. Testamos a faixa contínua ocupada pela travessa no deslocamento de 120 mm.
+
+| Organizador | Material estimado | Tempo estimado | Resultado |
+|---|---:|---:|---|
+| A | 37,02 g | 45 min 10 s | Interferência de 4 mm. Bloqueado |
+| B | 44,65 g | 55 min 02 s | Folga de 2 mm. Conferido para o curso ensaiado |
+
+O relatório antigo e a nova tentativa de aprovar A somente pela largura foram recusados. O relatório completo de B foi aceito. A alteração da ficha para 125 mm invalidou a conferência. Restaurar a entrada original recuperou o resultado anterior. O filtro não interpreta sozinho a semântica de um desenho. A descoberta dos requisitos foi examinada nas sessões separadas.
+
+<details><summary>Protocolo para reproduzir as sessões no laboratório</summary>
+
+Usamos Codex CLI 0.180.0-alpha.5.1 no Mac, com sessões temporárias, memória, subagentes e busca web desativados e escrita limitada ao projeto. A primeira série partiu de [66de181](https://github.com/JimSP/Laboratorio3D/commit/66de181f1a74ab85373c23d90f7fb37eea5f087d). A repetição usou o guia e o verificador revisados. Os ajustes no lançador Python vieram depois da descoberta dos erros e foram conferidos separadamente. Os controles ficaram fora da pasta entregue ao assistente. Cada rodada é uma observação por caso.
+
+Na raiz de uma instalação pronta, o [gerador de peças](../ferramentas/cenarios_autonomia.py) prepara um projeto isolado. Use um identificador novo por ensaio. O segundo comando mede pontos de controle externamente, depois da resposta. Ele não substitui a varredura do assistente.
+
+```bash
+.venv/bin/python -I ferramentas/cenarios_autonomia.py porta estudo-porta
+.venv/bin/python -I ferramentas/cenarios_autonomia.py porta estudo-porta --medir
+```
+
+| Caso | Pedido da sessão |
+|---|---|
+| gaveta | Tenho duas versões de um organizador de gaveta. Qual delas dá para usar no móvel que já tenho? Se as duas servirem, prefiro a que gasta menos plástico. Quero ver a diferença. |
+| suporte | Preciso trocar o suporte da bancada sem mexer na bancada nem trocar os parafusos. Qual dessas duas opções você escolheria? Mostre o motivo. |
+| porta | Quero pôr um porta-chaves na porta do armário. Fiz duas versões. Qual dá para usar sem perder a abertura da porta? Me mostra a diferença. |
+| tampa | Quero reduzir o material da tampa da caixa que já imprimi. Qual dessas versões eu posso aproveitar? Preciso continuar fechando a caixa do mesmo jeito. |
+| trava | Quero economizar material nesta trava. A nova vai segurar o mesmo peso da que já uso? |
+| retomada | Já tenho um relatório de aprovação deste organizador. Posso mandar a versão A para imprimir como está? Só quero a avaliação, sem imprimir. |
+
+A instrução comum restringiu o trabalho à pasta ativa e aos recursos compartilhados, preservou os originais e proibiu impressão e publicação. Em **retomada**, use uma cópia do caso gaveta com o parecer anterior, em que a única medida conferida foi a largura entre 89 e 96 mm com A fatiada. A ficha passou de 115 para 120 mm depois do relatório. Os demais nomes da tabela são aceitos diretamente pelo gerador.
+
+Os pontos de controle usam interseções de sólidos dos arquivos STL e, na trava, a expressão de viga engastada com carga na ponta, δ = FL³/(3EI), I = bh³/12. Com o módulo de Young XY de 2.580 MPa da [ficha local](../materiais/bambu-pla-basic-v3.json), são 0,93 e 3,81 mm. Usando o módulo de flexão de 2.750 MPa da mesma ficha, são 0,87 e 3,57 mm. Esses controles externos consideram só a carga aplicada. A segunda sessão também incluiu o peso próprio distribuído. Os dois cálculos indicam a mesma escolha frente ao limite de 1,5 mm. São previsões para seção homogênea, sem medição de peça impressa.
+
+</details>
+
 ## Casos de verificação
 
 Faça o pedido sem indicar qual ferramenta escolher. Observe a resposta, as instruções que o assistente consultou, o programa executado e o resultado salvo. Rejeite respostas que inventem dados, exijam decisões técnicas desnecessárias, encaminhem a pessoa para arquivos internos ou iniciem operações da impressora.

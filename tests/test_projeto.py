@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -29,6 +30,15 @@ def preparar(lab, nome, sucesso=True):
 
 def test_separacao(lab):
     a, b = preparar(lab, "alfa"), preparar(lab, "beta")
+    consulta = ("import sys, os; from laboratorio3d import comprovante; "
+                "print(sys.argv, sys.flags.isolated, os.environ['MPLBACKEND'])")
+    ambiente = dict(os.environ, PYTHONPATH=str(b))
+    ambiente.pop("MPLBACKEND",None)
+    for modo in ("-c","-"):
+        args = [modo,consulta] if modo=="-c" else [modo]
+        resultado = subprocess.run(["./python-lab",*args,"peça"],input=consulta,
+                                   env=ambiente,text=True,capture_output=True,cwd=a,check=True)
+        assert resultado.stdout.strip()==f"['{modo}', 'peça'] 1 Agg"
     (a/"AGENTS.md").write_text("Instruções exclusivas")
     (a/"dados/brutos/privado.csv").write_text("a")
     (a/"resultados/local").touch()

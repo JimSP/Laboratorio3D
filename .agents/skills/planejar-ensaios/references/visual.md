@@ -2,6 +2,16 @@
 
 Assuma a preparação do relatório e mostre a imagem diretamente na conversa junto com o link do HTML. Use linguagem cotidiana. A pessoa recebe a conclusão, a comparação e a imagem. O assistente prepara as entradas técnicas.
 
+## Da função à escolha
+
+Exemplo de verificação para um passa-cabos. O cabo de 4 mm atravessa um furo de 6 mm. O conector já montado mede 9 mm. Simule a passagem do conjunto desde a entrada, inclua a mudança de direção e meça a menor folga. Um conector preso exige outra geometria. Compare o consumo das versões que permitem a instalação.
+
+- Para cada versão, vincule os resultados determinantes ao STL exato, com `limites` inclusivos em Y. Em uma varredura, registre também `dominio` em X, por exemplo `"dominio":[0,40],"limites":[0,0]` para interferência em mm³ ao longo de 40 mm. Cubra os extremos e o interior. Determine o passo a partir da menor interferência possível, refine os trechos críticos e confirme por geometria contínua quando possível. A checagem automática de amostras é um mínimo.
+- Use `candidato` para a opção recomendada que atende aos limites. Omita o campo em diagnóstico sem escolha. Represente alternativas reprovadas na comparação com suas causas. Verifique o estado do relatório antes de reaproveitá-lo. Dados de uso novos, removidos ou alterados pedem nova avaliação.
+- Guarde as fichas de entrada em `dados/`. A entrega vincula automaticamente os arquivos locais visíveis dessa pasta por uma assinatura conjunta. Para documentos adicionais em outras pastas do projeto, use `"fontes_uso":["ensaios/requisitos.md"]`. Guarde saídas em `resultados/`. Ao atualizar uma entrega antiga, confira a montagem e regenere o relatório.
+
+## Fluxo
+
 1. Antes de editar, registre em ensaios o uso, quais faces encostam, o que passa pelos vãos, a posição de cada referência e de onde veio a medida. Use a peça receptora, o desenho cotado ou a revisão aceita. Fixe essas referências para todas as variantes. Meça a revisão original. Se uma medida vier de um pressuposto, identifique-a como hipótese e investigue sua sensibilidade.
 2. Crie variantes com nomes distintos. Verifique o sólido exportado em mm e a montagem no mesmo referencial. Confira o caminho de inserção com as poses de geometria.interferencia. Confira paredes, apoios, curso, bordas, folgas, eixos e tolerâncias nos extremos. Procure a forma de falha mais provável, simule e confira o mesmo ponto no fatiamento. Corrija e repita o trecho que mudou.
 3. Guarde as previsões e medições separadas. Para cada ensaio apresente no mínimo uma ilustração com escala e legenda, condição de contorno, dados com unidades e efeito sobre a função. Exemplos incluem carga e deformação, distribuição térmica, plano de escoamento e forças, seção da ponte e apoios ou custo e quantidade. Use os resultados completos por cenário para as curvas. Um valor isolado pede uma tabela. O painel traz também o perfil geométrico ou a passagem por camada.

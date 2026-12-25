@@ -5,11 +5,27 @@ base=$(cd -P "$(dirname "$0")" && pwd)
 raiz=$(cd "$base/../.." && pwd -P)
 cd "$base"
 export XDG_CACHE_HOME="$base/.cache"
+# Os ensaios salvam figuras em disco, inclusive em sessões sem janela.
+export MPLBACKEND="${MPLBACKEND:-Agg}"
 export MPLCONFIGDIR="$XDG_CACHE_HOME/matplotlib"
 export NUMBA_CACHE_DIR="$XDG_CACHE_HOME/numba"
 source "$raiz/ferramentas/ambiente.sh"
 caminhos_lab "$raiz"
 python="$raiz/.venv/bin/python"
+if [[ ( "${1:-}" == -c && $# -ge 2 ) || ( "${1:-}" == - && ! -t 0 ) ]]; then
+    # A consulta direta e a entrada por pipe precisam da mesma biblioteca do laboratório.
+    exec "$python" -I -B -c '
+import sys
+from pathlib import Path
+sys.path.append(str(Path.cwd().parent.parent / "src"))
+sys.argv.pop(0)
+if sys.argv[0] == "-c":
+    exec(compile(sys.argv.pop(1), "<string>", "exec"))
+else:
+    __file__ = "<stdin>"
+    exec(compile(sys.stdin.buffer.read(), __file__, "exec"))
+' "$@"
+fi
 if [[ "${1:-}" == *.py && -f "$1" ]]; then
     # -I ignora PYTHONPATH e site-packages do usuário. Inclua só o diretório
     # do script ativo ou da skill vinculada, sem percorrer os demais projetos.

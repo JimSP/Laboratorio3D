@@ -1,5 +1,5 @@
 """Rastreia a versão do relatório, dos modelos, dos requisitos e das evidências."""
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 from pathlib import Path
 
@@ -22,9 +22,31 @@ def modelos():
                   p.suffix.lower() in {".stl",".3mf",".scad",".step",".stp",".obj",".blend",".fcstd"})
 
 
+def fontes_uso():
+    """Inventário local das entradas do projeto, inclusive inclusões e remoções."""
+    raiz = Path("dados")
+    if raiz.is_symlink():
+        raise ValueError("Use dados locais do projeto.")
+    fontes = {}
+    for p in sorted(raiz.rglob("*")):
+        if any(parte.startswith(".") for parte in p.parts):
+            continue
+        if p.is_symlink():
+            raise ValueError("Use arquivos locais em dados.")
+        if p.is_file():
+            fontes[str(p)] = assinatura(p)
+    return fontes
+
+
+def resumo_uso(fontes):
+    return sha256(json.dumps(fontes,sort_keys=True).encode()).hexdigest()
+
+
 def verificar(fabricar=None):
     try:
         dados = json.loads(local("resultados/entrega/controle.json").read_text())
+        if dados.get("uso_sha256") != resumo_uso(fontes_uso()):
+            return "Confira os dados de uso e gere novamente o relatório da montagem."
         arquivos = dados["arquivos"]
         if not {"resultados/entrega/relatorio.html","resultados/entrega/painel.png",
                 dados["config"]}.issubset(arquivos) or not set(dados["modelos"]).issubset(arquivos):
@@ -35,10 +57,10 @@ def verificar(fabricar=None):
             if assinatura(p)!=s:
                 return f"Regenere a comparação após a alteração de {p}."
         if fabricar is not None:
-            if not dados["candidato"] or fabricar != dados["candidato"]:
-                return "Selecione a revisão exata conferida para fabricação."
             if dados["pendencias"]:
                 return "Resolva antes de fabricar — " + " · ".join(dados["pendencias"])
+            if not dados["candidato"] or fabricar != dados["candidato"]:
+                return "Selecione a revisão exata conferida para fabricação."
     except (ValueError,KeyError,TypeError,OSError):
         return "Gere novamente o relatório visual com os arquivos do projeto."
     return ""

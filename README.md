@@ -194,6 +194,6 @@ A instalação executa controles automáticos com casos de resultado conhecido. 
 | [Codex e plugin](tests/test_codex.py) | Repete o preparo, preserva personalizações, instala o plugin em perfil temporário, confere as skills, o hook e o servidor MCP e reproduz encerramento, interrupção e tentativas de leitura fora do projeto. | Confere se o assistente encontra as ferramentas e acessa os resultados da peça certa. |
 | [Primeira experiência](tests/test_exemplo.py) | Verifica o primeiro acesso, os links do guia e a conversão de estimativas em minutos, gramas, imagens e preços legíveis. | Ajuda a detectar uma demonstração que calcula corretamente, mas entrega um resultado difícil de usar. |
 
-[Resultados de sessões independentes com o assistente](docs/atendimento.md) · [Cobertura dos fluxos de trabalho](docs/cobertura.md)
+[Como o assistente encontrou uma colisão durante a abertura da porta e conferiu outras montagens](docs/atendimento.md#autonomia-em-montagens) · [Resultados de sessões independentes com o assistente](docs/atendimento.md) · [Cobertura dos fluxos de trabalho](docs/cobertura.md)
 
 </details>

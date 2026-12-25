@@ -13,11 +13,11 @@ NOMES = ("ferramentas/avaliar.py", "ferramentas/contexto.sh", "plugins/laborator
          "plugins/laboratorio3d/laboratorio.py", "plugins/laboratorio3d/skills/conduzir-laboratorio/SKILL.md",
          "plugins/laboratorio3d/skills/conduzir-laboratorio/agents/openai.yaml",
          ".agents/skills/geometria-3d/assets/formas.svg", ".github/workflows/ubuntu.yml", ".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
-         "uv.lock", "README.md", "docs/guia-tecnico.md", "docs/suporte.png", "docs/encaixe.png", "docs/controles.png", "docs/atendimento.md", "docs/cobertura.md",
+         "uv.lock", "README.md", "docs/guia-tecnico.md", "docs/suporte.png", "docs/encaixe.png", "docs/giro-porta.png", "docs/controles.png", "docs/atendimento.md", "docs/cobertura.md",
          "exemplo", "ferramentas/exemplo.py", "AGENTS.md", "setup.sh", "verificar.command",
          "ferramentas/links.swift", "ferramentas/Dockerfile", "ferramentas/bambu.sh", "ferramentas/scad.sh", "ferramentas/python-lab",
          "ferramentas/projeto.ignore", "ferramentas/projeto.md", "ferramentas/projeto.py",
-         "ferramentas/empacotar.py", "materiais/bambu-pla-basic-v3.json")
+         "ferramentas/empacotar.py", "ferramentas/cenarios_autonomia.py", "materiais/bambu-pla-basic-v3.json")
 PADROES = (".agents/skills/validar-engenharia/references/artigos/*.xml",
            ".agents/skills/*/SKILL.md", ".agents/skills/*/agents/openai.yaml",
            ".agents/skills/*/references/*.md", ".agents/skills/*/scripts/*.py",

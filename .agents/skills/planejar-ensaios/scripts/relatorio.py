@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 from textwrap import fill
 
-from laboratorio3d.comprovante import assinatura, local, modelos, verificar
+from laboratorio3d.comprovante import assinatura, fontes_uso, local, modelos, resumo_uso, verificar
 
 SKILLS = Path(__file__).resolve().parents[2]
 for pasta in ("renderizacao-3d","fatiamento-fdm"):
@@ -47,6 +47,8 @@ def fmt(x):
 
 
 def resumo(i):
+    if i["tipo"]=="ensaio":
+        return i["resultado"]
     if i["tipo"]=="furos":
         if len(i["observados"])!=len(i["previstos"]):
             return f'{len(i["observados"])} de {len(i["previstos"])} aberturas'
@@ -169,6 +171,28 @@ def img(png,legenda):
         png).decode()+'"><figcaption>'+escape(legenda)+'</figcaption></figure>'
 
 
+def controle_ensaio(ensaio, pts):
+    from laboratorio3d.interfaces import numero
+    lo,hi = map(numero,ensaio["limites"])
+    if lo>hi:
+        raise ValueError("Ordene os limites do ensaio.")
+    xs,ys = zip(*pts)
+    texto = (f'{ensaio["y"]} de {fmt(min(ys))} a {fmt(max(ys))}'
+             f' • permitido de {fmt(lo)} a {fmt(hi)}')
+    falha = next(((x,y) for x,y in pts if not lo<=y<=hi),None)
+    if falha:
+        texto += f' • {ensaio["x"]} = {fmt(falha[0])} → {fmt(falha[1])}'
+    ok = falha is None
+    if "dominio" in ensaio:
+        a,b = map(numero,ensaio["dominio"])
+        if not a<b:
+            raise ValueError("Informe o intervalo crescente de uso.")
+        if a not in xs or b not in xs or not any(a<x<b for x in xs):
+            texto += f' • faltam extremos ou interior de {fmt(a)} a {fmt(b)} em {ensaio["x"]}'
+            ok = False
+    return dict(nome=ensaio["nome"],tipo="ensaio",ok=ok,resultado=texto)
+
+
 def gerar(arquivo):
     from laboratorio3d.interfaces import numero
     import tempfile
@@ -178,6 +202,10 @@ def gerar(arquivo):
         entradas.setdefault(str(p),assinatura(p))
         return p
     cfg = json.loads(entrada(arquivo).read_text())
+    fontes = fontes_uso()
+    inventario = modelos()
+    for fonte in cfg.get("fontes_uso",[]):
+        entrada(fonte)
     regras = cfg["criterios"]
     casos = [ler_caso(v,regras,entrada) for v in cfg["variantes"]]
     candidato = cfg.get("candidato")
@@ -198,6 +226,29 @@ def gerar(arquivo):
         pendencias.append("Confira a fabricação da revisão selecionada no fatiador.")
     elif alvos[0]["e"].get("aviso"):
         pendencias.append("Revise o aviso do fatiador.")
+    series = []
+    for ensaio in cfg.get("ensaios",[]):
+        from PIL import Image
+        dados = json.loads(entrada(ensaio["dados"]).read_text())
+        pts = [[numero(x),numero(y)] for x,y in dados["pontos"]]
+        if not pts:
+            raise ValueError("Inclua os valores medidos ou calculados.")
+        if dados["stl_sha256"]!=assinatura(entrada(ensaio["stl"])) or not any(
+                c["stl"]==ensaio["stl"] for c in casos):
+            raise ValueError("Ensaio de outra revisão.")
+        caso = next(c for c in casos if c["stl"]==ensaio["stl"])
+        if "dominio" in ensaio and "limites" not in ensaio:
+            raise ValueError("Informe os limites da resposta ao longo do domínio.")
+        if "limites" in ensaio:
+            caso["itens"].append(controle_ensaio(ensaio,pts))
+        series.append((ensaio,pts,caso))
+    referencias = set(inventario) - {c["stl"] for c in casos}
+    montagem = fontes or referencias or cfg.get("fontes_uso")
+    for caso in casos:
+        itens = caso["itens"]
+        if montagem and all(i["tipo"]=="dimensao" for i in itens):
+            itens.append(dict(nome="Função na montagem",tipo="ensaio",ok=False,
+                              resultado="Confira a interface ou o ensaio de uso além das dimensões."))
     linhas = []
     controles = []
     perfis = []
@@ -217,15 +268,7 @@ def gerar(arquivo):
     if len(set(perfis))>1:
         pendencias.append("Perfis diferentes. Isole o efeito do perfil ao comparar os modelos.")
     extras = ""
-    for ensaio in cfg.get("ensaios",[]):
-        from PIL import Image
-        dados = json.loads(entrada(ensaio["dados"]).read_text())
-        pts = [[numero(x),numero(y)] for x,y in dados["pontos"]]
-        if not pts:
-            raise ValueError("Inclua os valores medidos ou calculados.")
-        if dados["stl_sha256"]!=assinatura(entrada(ensaio["stl"])) or not any(
-                c["stl"]==ensaio["stl"] for c in casos):
-            raise ValueError("Ensaio de outra revisão.")
+    for ensaio,pts,caso in series:
         desenho = entrada(ensaio["ilustracao"])
         with Image.open(desenho) as im:
             if im.format!="PNG":
@@ -233,15 +276,11 @@ def gerar(arquivo):
             im.verify()
         extras += "<h2>"+escape(ensaio["nome"])+"</h2>"+img(desenho.read_bytes(),ensaio["metodo"])
         if len(pts)>1:
-            extras += img(figura([next(c for c in casos if c["stl"]==ensaio["stl"])],cfg,
+            extras += img(figura([caso],cfg,
                                  dict(ensaio,pontos=pts)),ensaio["efeito"])
         else:
             extras += "<p>"+escape(ensaio["efeito"])+"</p>"
         extras += tabela([ensaio["x"],ensaio["y"]],[[fmt(x),fmt(y)] for x,y in pts])
-        if "limites" in ensaio:
-            lo,hi = map(numero,ensaio["limites"])
-            if ensaio["stl"]==candidato and not all(lo<=y<=hi for _,y in pts):
-                pendencias.append(ensaio["nome"]+" fora da faixa de uso.")
     png = figura(casos,cfg)
     status = "Diagnóstico • revisar antes de fabricar" if pendencias else "Revisão conferida nos critérios declarados"
     html = """<!doctype html><html lang="pt-BR"><meta charset="utf-8">
@@ -260,7 +299,11 @@ th{background:#103f50;color:white}.scroll{overflow:auto}details{overflow-wrap:an
     html += "<h1>"+escape(cfg["titulo"])+"</h1><strong>"+escape(status)+"</strong>"
     html += "<p>"+escape(cfg["objetivo"])+"</p><h2>O que mudou</h2><p>"+escape(cfg["conclusao"])+"</p>"
     if alvos:
-        html += "<p>Revisão em análise · "+escape(alvos[0]["nome"])+"</p>"
+        rotulo = "Revisão em análise"
+        if any(not i["ok"] for i in alvos[0]["itens"]):
+            rotulo = "Revisão incompatível com os critérios ou sem verificação suficiente"
+            candidato = None
+        html += "<p>"+rotulo+" · "+escape(alvos[0]["nome"])+"</p>"
     html += "<p>"+escape(cfg["acao"])+"</p>"+"".join("<p>• "+escape(x)+"</p>" for x in pendencias)
     html += img(png,"Vistas do STL e cortes em escala geométrica. O gráfico usa dados digitais da peça.")
     html += "<h2>Comparação por versão</h2>"+tabela(
@@ -279,7 +322,8 @@ th{background:#103f50;color:white}.scroll{overflow:auto}details{overflow-wrap:an
     pasta.mkdir(parents=True,exist_ok=True)
     if any(assinatura(p)!=s for p,s in entradas.items()):
         raise ValueError("As entradas mudaram durante a revisão.")
-    inventario = modelos()
+    if fontes != fontes_uso() or inventario != modelos():
+        raise ValueError("Os dados de uso ou modelos mudaram durante a revisão.")
     for p in inventario:
         if p not in entradas:
             entrada(p)
@@ -289,7 +333,8 @@ th{background:#103f50;color:white}.scroll{overflow:auto}details{overflow-wrap:an
             tmp.write_bytes(dados)
             tmp.replace(pasta/nome)
             entrada(pasta/nome)
-        controle = dict(config=str(arquivo),candidato=candidato,pendencias=pendencias,arquivos=entradas,modelos=inventario)
+        controle = dict(config=str(arquivo),candidato=candidato,pendencias=pendencias,
+                        arquivos=entradas,modelos=inventario,uso_sha256=resumo_uso(fontes))
         tmp = Path(d)/"controle.json"
         tmp.write_text(json.dumps(controle,ensure_ascii=False,indent=2))
         tmp.replace(pasta/tmp.name)
