@@ -119,3 +119,27 @@ O estudo confronta cálculos com dados de referência e varia a turbulência inc
 - [MIT, transferência de calor por condução](https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/87d9f4544b7fd64a77201382500d057c_10_part3.pdf#page=12). Referência para resistências em série e condução unidimensional. Consulte a condutividade da fabricação específica.
 
 Aplicação e limites em [estruturas impressas](../../estruturas-fem/references/pecas-fdm.md).
+
+## Seleção de métodos e ferramentas
+
+Estas fichas orientam a investigação. [Comparação das skills e dos motores](../../planejar-ensaios/references/ferramentas.md). Os guias de software documentam operações. Use os artigos e controles aplicáveis para as conclusões físicas.
+
+### M01 • OpenSCAD paramétrico e interfaces de montagem
+
+Fixe a face de referência, o centro do furo e a direção de montagem que precisam permanecer invariantes. Associe os demais parâmetros a essas referências. Gere a dimensão pedida e os extremos de uso. Confira encaixe, interferência e limites em cada exportação. Uma vista pode esconder um furo fechado. Inspecione também o corte e o percurso de montagem. Consulte F4. Documentação de [âncoras do BOSL2](https://github.com/BelfrySCAD/BOSL2/wiki/Tutorial-Attachment-Basic-Positioning) e [restrições de montagem do CadQuery](https://cadquery.readthedocs.io/en/stable/assy.html), trechos consultados.
+
+### M02 • Silhueta, escala e fidelidade da reprodução
+
+Alinhe uma vista do modelo com a referência usando uma dimensão conhecida no mesmo plano. Compare o contorno em alturas de uso, furos e eixos funcionais. Se duas formas coincidirem de frente, use uma vista lateral ou seção para distinguir a profundidade. Preserve em separado a dimensão medida, a deduzida e a escolhida. A comparação de vistas em [print3d-designer](https://github.com/gjaloyan/print3d-designer) é um método de inspeção visual. Para encaixes, complete com medição dimensional e F4.
+
+### M03 • Fechamento de aberturas camada por camada
+
+Localize a primeira camada que cobre a abertura e a camada imediatamente anterior. Nas linhas de ponte confira ambos os apoios e o maior trecho livre. Verifique também contornos internos, suportes e linhas sem rótulo de ponte. Compare orientações ou um teto inclinado sob o mesmo perfil. Reavalie a folga e a seção útil. Consulte F3 para a flecha e F6 para consumo. [Guia de projeto FDM da Prusa](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135), seção sobre suportes. A capacidade de vencer o vão depende da deposição real.
+
+### M04 • Singularidade, concentração de tensão e contato
+
+Compare o pico local, uma grandeza em posição física fixa fora do ponto idealizado e a resposta global ao refinar a mesma região. Se apenas o pico cresce, confira o raio modelado e a área real de transferência de carga. Compare um contato distribuído equivalente em força e momento. Um pico crescente sozinho pede investigação. Para decidir sobre a peça, localize a seção crítica e confira orientação das camadas, reações e deslocamento. Consulte F1, F8 e N1. [Exemplos de singularidades em elementos finitos da COMSOL](https://www.comsol.com/blogs/singularities-in-finite-element-models-dealing-with-red-spots), texto técnico consultado.
+
+### M05 • Referência de momento e convergência aerodinâmica
+
+Registre eixos, sentido positivo, origem do momento, área, comprimento e condições de escoamento. Reexpresse momentos na mesma origem para isolar o efeito da forma. Use o CG de cada variante para avaliar sua dinâmica. Confira forças e momentos ao longo das iterações e entre malhas para cada condição que altera a escolha. Consulte N1, N3 e A8. [OpenFOAM forces](https://doc.openfoam.com/2306/tools/post-processing/function-objects/forces/forces/) e [forceCoeffs](https://doc.openfoam.com/2212/tools/post-processing/function-objects/forces/forceCoeffs/), documentação de outras versões para conceitos. Confira a sintaxe no motor instalado.

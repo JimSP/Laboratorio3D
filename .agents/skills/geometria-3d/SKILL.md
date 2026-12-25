@@ -5,6 +5,8 @@ description: Criar ou modificar CAD paramétrico, conferir STL e 3MF, operaçõe
 
 # Geometria 3D
 
+Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M01, M02 e M03 da biblioteca local.
+
 Para selecionar uma forma por função, consulte a [biblioteca de formas](references/formas.md). Use a busca de validar-engenharia com o mecanismo ou código. Confronte a proposta com a seção de referência. Mostre como a orientação da impressão, os limites do material e os caminhos efetivos afetam o resultado.
 
 Ao projetar ou otimizar uma peça funcional, consulte [da perda de função à alteração de geometria](../geometria-3d/references/mecanica.md). Relacione o campo mecânico à seção crítica, à orientação do material e à trajetória real antes de recomendar o redesenho.

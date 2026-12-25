@@ -8,6 +8,12 @@ from lxml import etree
 
 BASE = Path(__file__).resolve().parents[1] / "references"
 TEMAS = {
+    "M01": "parametrico openscad bosl2 cadquery build123d step articulacao referencias montagem",
+    "M02": "silhueta contorno vista fotografia foto escala reproducao imagem",
+    "M03": "fechamento aberturas apoio pontas camada cobertura teto canal ancoragem",
+    "M04": "singularidade pico concentracao tensao contato vinculo reacao",
+    "M05": "cofr momento coeficientes referencia aerodinamico openfoam arrasto",
+
     "G01":"barra retangular maciça eixo fraco seção orientação",
     "G02":"nervura longitudinal raiz reforço engaste ponta cede apoio",
     "G03":"perfil i mesas viga alma flambagem",

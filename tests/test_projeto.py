@@ -389,6 +389,11 @@ def test_biblioteca_no_projeto(lab):
                             ("turbulência de entrada","A9"), ("malha convergência","N1")]:
         r = executar_local(pasta, script, termos)
         assert r.returncode == 0 and r.stdout.startswith(codigo+" "), r
+    for termos, codigo in [("OpenSCAD paramétrico", "M01"), ("silhueta foto", "M02"),
+                            ("fechamento abertura camada", "M03"), ("pico de tensão", "M04"),
+                            ("CofR momento", "M05")]:
+        r = executar_local(pasta, script, termos)
+        assert r.returncode == 0 and r.stdout.startswith(codigo+" "), r
     for codigo in ("F2", "F4", "F6", "F7", "A9"):
         r = executar_local(pasta, script, codigo, "--secao", "2")
         assert r.returncode == 0 and "doi.org/10.3390/" in r.stdout and len(r.stdout)>200, r

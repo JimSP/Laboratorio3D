@@ -5,6 +5,8 @@ description: Simular escoamento interno ou externo, pressão, vazão e forças a
 
 # Dinâmica dos fluidos
 
+Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M05 da biblioteca local.
+
 Para localizar limites, falhas e causas e testar correções, aplique o [ciclo de análise e redesenho](../planejar-ensaios/references/investigacao.md#funcao). Compare todas as alternativas com seus efeitos no uso e na fabricação. Aproveite os casos existentes e execute apenas as comparações que faltarem para fundamentar a proposta. Para aeronaves completas, use o [fluxo tridimensional](references/aeronave.md) com geometria, forças, momento, propriedades da peça e trajetória.
 
 Parta de um caso local com geometria em metros, fluido, regime, eixos, área e comprimento de referência declarados. Estime os números adimensionais pertinentes. Justifique o solver, o tratamento de parede, a transição e as condições de contorno para a faixa investigada.
