@@ -1,4 +1,4 @@
 interface:
   display_name: "Conduzir investigação 3D"
-  short_description: "Retomar ensaios e transformar evidências em uma decisão"
-  default_prompt: "Use $conduzir-laboratorio para localizar a etapa ativa, investigar a causa e recomendar a alteração mais útil para esta peça."
+  short_description: "Descobrir efeitos e coordenar decisões de engenharia"
+  default_prompt: "Use $conduzir-laboratorio para partir da função, investigar as causas e comparar uma correção nas condições de uso."

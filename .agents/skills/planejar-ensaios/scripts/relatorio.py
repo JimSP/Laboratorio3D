@@ -324,6 +324,48 @@ def comparacoes(casos,base,alvo,series,fluxo):
     return "".join(partes)
 
 
+def descobertas(fluxo, casos):
+    """Indique onde consultar os quatro pontos sem atribuir causalidade."""
+    nomes = {c["stl"]:c["nome"] for c in casos}
+    campos = {"max_mm":"Deslocamento (mm)", "normal_MPa":"Tensão normal (MPa)",
+              "cisalhamento_MPa":"Cisalhamento (MPa)", "condutancia_referencia_W_K":"Condutância (W/K)",
+              "lateral":"Deslocamento lateral (mm)", "frente":"Deslocamento frontal (mm)",
+              "sobe":"Elevação (mm)", "abre":"Abertura (mm)", "tracao":"Tração (MPa)"}
+    def rotulo(x):
+        return nomes.get(str(x),str(x)).replace("_"," ")
+    partes = []
+    for nivel, dados in fluxo.get("descobertas",{}).items():
+        controles = [g["controle"] for g in dados["grupos"] if "controle" in g]
+        if controles:
+            mesmos, mudam, faltam = (sum(c[k] for c in controles) for k in ("coincidem","mudam","ausentes"))
+            partes.append(f"<p>Dos {mesmos+mudam+faltam} cruzamentos com inversão na malha refinada, "
+                          f"{mesmos} repetem o sentido na inicial, {mudam} diferem e {faltam} estão sem par. "
+                          "Esses contrastes podem compartilhar pontos. A concordância entre malhas é um controle "
+                          "de sensibilidade, não uma medição independente.</p>")
+        linhas = []
+        for g in dados["grupos"]:
+            xy = " × ".join(k.split(".",1)[1] for k in g["eixos"])
+            for tipo,ex in g["exemplos"].items():
+                niveis = " / ".join(" → ".join(map(rotulo,par)) for par in ex["niveis"])
+                fixos = ", ".join(k.split(".",1)[1]+" = "+rotulo(v) for k,v in ex["fixos"].items())
+                eixo = int(bool(ex["sinais_invertidos"]) and g["eixos"][0] not in ex["sinais_invertidos"])
+                efeito = " e ".join(f"{x:+.5g}".replace(".",",") for x in ex["efeitos"][eixo])
+                controle = {"coincidem":"mesmo sentido nas duas malhas", "mudam":"mudou entre malhas",
+                            "ausentes":"sem par na malha inicial"}.get(ex.get("comparacao"),"")
+                sinal = "Inversão" if tipo=="inversao" else "Variação"
+                linhas.append([sinal+(" • "+controle if controle else ""),xy,campos.get(g["medida"],g["medida"]),
+                    niveis + (" • "+fixos if fixos else ""),g["eixos"][eixo].split(".",1)[1],efeito])
+        if linhas:
+            partes.append("<details><summary>"+escape(nivel.capitalize())+" • contrastes locais</summary>"+
+                tabela(["Sinal","Fatores","Medida","Níveis e condições fixas","Efeito de","Diferenças"],linhas)+"</details>")
+    if not partes:
+        return ""
+    return ("<h2>Onde o efeito mudou?</h2><p>Cada linha compara a mesma mudança em duas condições. "
+            "Uma inversão indica que a diferença mudou de sinal. Mostramos o maior contraste absoluto de cada tipo "
+            "por par e medida. Confira os níveis, a precisão e a repetição nas duas malhas antes de interpretar "
+            "a causa. A troca de modelo inclui todas as alterações daquela versão.</p>"+"".join(partes))
+
+
 def painel_fisico(caso,peca):
     """Mostre as seis fixações e os pulsos aplicados na mesma direção da curva 1."""
     from matplotlib.figure import Figure
@@ -573,6 +615,7 @@ th{background:#103f50;color:white}.scroll{overflow:auto}details{overflow-wrap:an
     html += comparacao_uso(casos,auto["solidos"])
     html += comparacoes(casos,base,alvo,series,auto)
     html += resultados_fisicos(casos,auto["solidos"])
+    html += descobertas(auto,casos)
     if alvos:
         rotulo = "Revisão em análise"
         if any(not i["ok"] for i in alvos[0]["itens"]):

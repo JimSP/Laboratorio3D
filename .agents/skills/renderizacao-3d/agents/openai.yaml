@@ -1,4 +1,4 @@
 interface:
   display_name: "Renderização 3D"
-  short_description: "Gerar vistas de peças e montagens com Mitsuba"
-  default_prompt: "Use $renderizacao-3d e gere uma perspectiva e uma vista frontal do STL."
+  short_description: "Mostrar a relação entre forma, ensaio e resultado"
+  default_prompt: "Use $renderizacao-3d para mostrar a região determinante e comparar as alternativas na mesma escala."

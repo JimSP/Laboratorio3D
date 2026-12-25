@@ -1,9 +1,11 @@
 ---
 name: renderizacao-3d
-description: Produzir imagens PNG de peças e montagens STL ou 3MF com Mitsuba, cenas Blender editáveis, vistas ortográficas e HTML interativo para girar o modelo localmente.
+description: Tornar visíveis montagem, funcionamento, região crítica, diferenças entre versões e resultados de ensaios. Gerar PNG, vistas ortográficas, cenas Blender editáveis e modelo giratório de STL ou 3MF.
 ---
 
 # Renderização 3D
+
+Escolha a vista pelo que a pessoa precisa perceber. Para uma passagem interna, abra um corte numa cópia. Para movimento, mostre a pose crítica e as vizinhas. Para distribuição de uma grandeza, sobreponha apenas campos calculados com unidade e legenda. Para mudança de forma, fixe câmera, escala e origem das versões. Una **imagem do modelo → região ou condição ensaiada → curva ou tabela → efeito no uso** com $planejar-ensaios.
 
 Confirme unidades e posicionamento com $geometria-3d. Trabalhe na pasta do projeto. Preserve a geometria original.
 

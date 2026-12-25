@@ -1,4 +1,4 @@
 interface:
   display_name: "Fatiamento FDM"
-  short_description: "Fatiar no Bambu Studio e auditar trajetórias e consumo"
-  default_prompt: "Use $fatiamento-fdm e estime o tempo e o consumo deste STL com os perfis especificados."
+  short_description: "Relacionar deposição, distribuição de massa e desempenho"
+  default_prompt: "Use $fatiamento-fdm para comparar o caminho previsto do bico e suas consequências para a função e o consumo."

@@ -77,7 +77,7 @@ TOOLS = {
     "consultar_material": "Ficha do PLA Basic com orientação, unidades e fonte no laboratório.",
     "consultar_tarefas": "Estado observado dos ensaios do projeto, inclusive interrupção do supervisor.",
     "consultar_fatiamento": "Objetivo, limites, casos, tempos, consumo, melhores e falhas do comparativo.",
-    "consultar_campanha": "Progresso, respostas e decisão por cenário de uma campanha do projeto.",
+    "consultar_campanha": "Respostas, inversões e contrastes entre fatores observados, progresso e decisão por cenário.",
 }
 
 
@@ -115,10 +115,14 @@ def consultar(projeto, nome, args):
         dados["casos"] = {nome: {k: caso[k] for k in ("estado", "valor", "motivo", "reutilizado") if k in caso}
                           for nome, caso in linha.get("casos", {}).items()}
         saida["cenarios"][c] = dados
+    if "descobertas" in resumo:
+        saida["descobertas"] = resumo["descobertas"]
     if (base/"decisao.json").exists():
         decisao = ler(base/"decisao.json")
         if decisao["estado"] == "executando" and not travada(base/".execucao"):
             decisao = dict(estado="interrompido")
+        if "execucao" in resumo and decisao.get("execucao") != resumo["execucao"] and decisao.get("estado") in ("concluido","parcial"):
+            decisao = dict(estado="desatualizada")
         saida["decisao"] = decisao
     return saida
 
@@ -130,7 +134,7 @@ def responder(req):
         if version not in ("2025-06-18", "2025-11-25"):
             version = "2025-06-18"
         return dict(protocolVersion=version, capabilities={"tools": {}},
-                    serverInfo=dict(name="laboratorio3d", version="1.1.0"))
+                    serverInfo=dict(name="laboratorio3d", version="1.5.0"))
     if metodo == "ping":
         return {}
     if metodo == "tools/list":
@@ -237,7 +241,9 @@ def contexto():
             print("{}")
         return
     if tipo == "UserPromptSubmit":
-        print("Para entregas em etapas use gerir-projetos, registre antes da execução, "
+        print("Em investigações, use planejar-ensaios para explorar os resultados antes de formular causas. "
+              "Consulte descobertas da campanha e teste as explicações que possam mudar a decisão. "
+              "Para entregas em etapas use gerir-projetos, registre antes da execução, "
               "retome a prioridade após dúvidas e confira a cobertura ao concluir. "
               "Ao entregar uma peça ou ensaio use o guia visual de planejar-ensaios, "
               "confira as interfaces e apresente painel, curvas, tabela e relatório. "

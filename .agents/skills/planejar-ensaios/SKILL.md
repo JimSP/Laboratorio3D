@@ -1,9 +1,13 @@
 ---
 name: planejar-ensaios
-description: Conduzir pedidos abertos de criação, diagnóstico ou otimização desde a pesquisa até a decisão. Comparar hipóteses, variantes e cenários e retomar trabalhos.
+description: Conduzir criação, diagnóstico e otimização por função, fenômeno e condição de uso. Descobrir efeitos cruzados, escolher métodos, investigar limites e comparar alternativas mesmo quando o pedido só descreve um sintoma.
 ---
 
 # Planejamento de ensaios
+
+Comece pela [descoberta a partir dos resultados](references/descoberta.md). Consulte `./python-lab .agents/skills/planejar-ensaios/scripts/explorar.py` para localizar operações. Faça a varredura comum e use a faixa e os fatores efetivamente disponíveis no projeto para os ensaios especializados. Leia `descobertas` antes de formular causas. Use os dados individuais para verificar as diferenças relevantes e só então aprofunde as áreas que possam explicá-las.
+
+Devolva **decisão por condição → mudança medida → causa sustentada → solução conferida**. Para um mecanismo novo ligue fonte, controle independente e comparação no projeto ativo.
 
 Em toda entrega de peça ou teste siga o [guia de entrega visual e verificação de interfaces](references/visual.md). Gere a imagem e o HTML, mostre o painel ao usuário e confira a revisão específica antes de recomendar impressão.
 
@@ -12,8 +16,6 @@ Execute a [varredura completa](references/visual.md#varredura) de todos os sóli
 Use as diferenças calculadas pelo fluxo como fonte do parecer. Para cada efeito indique as condições comparadas, a grandeza e o intervalo observado. Teste a explicação variando um fator por vez e procure a condição que muda a escolha.
 
 Primeiro, use o [mapa de funções do conjunto](references/investigacao.md#cobertura). Faça o inventário das condições de uso em dados, peças vizinhas e desenhos. Para cada função registre a fonte, a falha possível, a grandeza e o limite. Teste as alternativas nas mesmas condições e procure um contraexemplo à opção preferida. Confirme o resultado na tabela e no painel. Ao retomar uma aprovação, reconstrua esses requisitos a partir da montagem e confira a cobertura do relatório.
-
-Quando a economia altera paredes, fundo, seção, orientação ou linhas de impressão, investigue por iniciativa própria o efeito mecânico. Recupere material, apoios, contatos e direção do esforço. Use $estruturas-fem e $materiais-fdm. Se a força é desconhecida, varie a carga, compare os limites e identifique a faixa que muda a decisão. Teste uma correção localizada e confira a fabricação. Apresente lado a lado função, deformação, tempo e consumo. Vincule o ensaio mecânico de cada versão conforme o guia visual.
 
 Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M01 a M05 da biblioteca local.
 
@@ -27,7 +29,7 @@ Para decisões, aplique o [método de investigação](references/investigacao.md
 
 Defina a pergunta, o objetivo, as restrições declaradas e a comparação que mudaria a decisão. Trate variáveis observadas separadamente das que o usuário deseja otimizar. Se faltar um limite, informe a curva ou a sensibilidade que os dados permitem.
 
-Selecione apenas as etapas necessárias. Use geometria para fixar unidades e orientação, fatiamento para quantificar a fabricação, materiais para caracterizar a peça e o método estrutural ou de fluidos conforme a física envolvida. Consulte validar-engenharia se houver divergências ou uma decisão depender da incerteza.
+O catálogo indica operações disponíveis. O conjunto das respostas observadas indica onde aprofundar a investigação. Preserve as condições obrigatórias e as margens de uso mesmo que a diferença inicial seja pequena.
 
 Para uma campanha, salve em ensaios/ a matriz variante × cenário. Identifique cada caso pelo conjunto de entradas, incluindo versões dos perfis, arquivos de geometria, materiais, método e condições de contorno. Registre hashes dos arquivos com hashlib e guarde os parâmetros úteis à reprodução. Antes de ampliar uma varredura, execute um controle e confirme que o parâmetro alterado alcançou o motor.
 

@@ -1,9 +1,16 @@
 ---
 name: estruturas-fem
-description: Analisar rigidez, tensões, deformações, torção, pressão, cisalhamento, pulsos, condução térmica e condições de falha por elementos finitos ou mecânica dos sólidos em peças impressas. Inclui verificar vínculos e equilíbrio.
+description: Investigar perda de função por carga, flexão, tração, pressão, torção, cisalhamento, deformação, instabilidade, pulso ou isolamento térmico. Calcular estruturas, condução e efeitos da deposição.
 ---
 
-# Análise estrutural
+# Estruturas e condução de calor
+
+Comece pela grandeza que compromete a função. Escolha as operações em `laboratorio3d.estrutura`.
+
+- **Rigidez e resistência.** Reconstitua o caminho entre carga e apoio. Use `distribuir`, `binario`, `cascas` e `tensoes`. Confronte deslocamento com a folga e tensão com a propriedade aplicável.
+- **Carga variável.** Compare histórico, pico e resposta após retirada com `cascas(..., pulso=...)`. Se houver impacto com contato, instabilidade, fadiga ou fluência, desenvolva e verifique a análise específica com $validar-engenharia.
+- **Isolamento.** Para camadas em série use `conducao(camadas, area_mm2, delta_C)`. Cada par contém espessura em mm e condutividade em W/(m·K). Confira a soma das quedas e a potência em W.
+- **Redistribuição de material.** Confira a seção depositada com `paineis_depositados`. Leve a região crítica a $geometria-3d e repita os cenários após o redesenho.
 
 Comece pela [bateria tridimensional](references/pecas-fdm.md#varredura) para todas as geometrias, [acrescente os casos de uso](../planejar-ensaios/references/visual.md#varredura) e confronte as respostas com material, orientação, deposição, montagem e fontes de cada projeto.
 

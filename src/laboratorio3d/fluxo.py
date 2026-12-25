@@ -86,6 +86,29 @@ def explorar(formas,condicoes,medidas):
     return dict(guia=guia,retencao=retencao)
 
 
+def descobrir_solidos(solidos):
+    """Cada resolução é uma verificação separada do mesmo experimento."""
+    variantes = {p:{"modelo":p} for p in solidos["pecas"]}
+    condicoes = {f"{a}/{e}":{"apoio":a, "solicitacao":e}
+                 for a,e in product(bateria.FACES,bateria.FAMILIAS)}
+    mapas = {}
+    anterior = None
+    for nivel in bateria.MALHAS:
+        valores = {}
+        for p,peca in solidos["pecas"].items():
+            faces = peca.get("niveis",{}).get(nivel,{}).get("respostas",{})
+            for chave,c in condicoes.items():
+                resposta = faces.get(c["apoio"],{}).get(c["solicitacao"],{})
+                # Exclua coordenadas, vetores, séries, passo de tempo e indicadores de controle.
+                medidas = {k:v for k,v in resposta.items()
+                           if k in ("max_mm","normal_MPa","cisalhamento_MPa","condutancia_referencia_W_K")}
+                if medidas:
+                    valores.setdefault(chave,{})[p] = medidas
+        mapas[nivel] = campanha.descobrir(condicoes,variantes,valores,controle=anterior)
+        anterior = valores
+    return mapas
+
+
 def executar(casos,entrada,*,raiz=RAIZ):
     """A lista de ensaios é construída a partir de cada sólido, antes do cálculo."""
     import fcntl
@@ -112,6 +135,7 @@ def executar(casos,entrada,*,raiz=RAIZ):
         campanha.gravar(estado,dict(etapa="varredura dos sólidos"))
         solidos = bateria.executar(raiz,casos,FICHA,entrada)
         saida["solidos"] = solidos
+        saida["descobertas"] = descobrir_solidos(solidos)
         saida["erros"].extend(solidos["erros"])
         if formas:
             campanha.gravar(estado,dict(etapa="cálculo",previstos=saida["previstos"]))
@@ -136,6 +160,7 @@ def executar(casos,entrada,*,raiz=RAIZ):
             if not saida["erros"]:
                 campanha.gravar(estado,dict(etapa="limites"))
                 saida["contrastes"] = campanha.contrastes(condicoes,formas,medidas)
+                saida["descobertas"]["paredes"] = campanha.descobrir(condicoes,formas,medidas)
                 limites = explorar(formas,condicoes,medidas)
                 for k,v in limites.items():
                     for linha in v["linhas"]:

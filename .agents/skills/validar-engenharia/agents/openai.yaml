@@ -1,4 +1,4 @@
 interface:
   display_name: "Verificação e validação"
-  short_description: "Avaliar evidência, incerteza e ensaios físicos"
-  default_prompt: "Use $validar-engenharia e avalie se a diferença entre as variantes supera a incerteza dos testes."
+  short_description: "Confrontar hipóteses com fontes e controles independentes"
+  default_prompt: "Use $validar-engenharia para identificar o controle que distingue as causas e conferir se a decisão se sustenta."

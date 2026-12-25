@@ -1,5 +1,7 @@
 # Da necessidade à escolha
 
+Use a [descoberta por resultados](descoberta.md) para identificar efeitos e comparar explicações. Os exemplos a seguir ilustram operações que podem ser combinadas conforme as observações.
+
 ## Entender a decisão
 
 Leia as instruções, artefatos e histórico do projeto ativo. Formule a necessidade em termos observáveis. Por exemplo, “cabe com a tampa no lugar?”, “reduz o tempo por kit mantendo o encaixe?” ou “em que condições uma alternativa deixa de ser estável?”. Identifique a referência real. Registre objetivos, unidades e restrições confirmadas separadamente de diagnósticos. Use as prioridades da pessoa para interpretar tempo, massa e rigidez. Se faltar um parâmetro, verifique se uma faixa justificada permite decidir com os dados disponíveis.
@@ -74,7 +76,7 @@ Investigue espontaneamente onde funciona, onde deixa de funcionar, qual mecanism
 
 ## Cruzar os resultados entre disciplinas
 
-Escolha pelo mecanismo, inclusive quando a pessoa pedir só “melhore”. Use os mesmos identificadores de peça e condição desde a previsão até a proposta. Adapte os exemplos ao mecanismo que governa a decisão.
+A tabela reúne referências para aprofundar sinais observados. Use as condições e as diferenças medidas para descobrir quais hipóteses merecem teste.
 
 | Mecanismo e fonte inicial | Como localizar o limite e isolar a causa | Correção a experimentar e efeitos cruzados |
 |---|---|---|

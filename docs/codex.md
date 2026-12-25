@@ -24,6 +24,12 @@ Abra uma nova sessão em `projetos/suporte`. Revise o projeto antes de confiar n
 - O preparo gera no projeto uma configuração local de MCP com o caminho absoluto do servidor. Isso também funciona na CLI em que a variável do diretório do plugin permanece literal nos argumentos. Reprepare a peça depois de mover o clone. A configuração personalizada permanece sob gestão do dono.
 - A integração GitHub consulta arquivos e revisões. Para Projects use as operações disponíveis na sessão ou a CLI autenticada. A alternativa local mantém o andamento no diretório de resultados da peça. O clone público usa o quadro e as credenciais do próprio usuário.
 
+## Descoberta a partir dos resultados
+
+O catálogo reúne operações das especialidades compartilhadas e a coordenação do plugin. O assistente consulta o índice compacto no projeto e abre as referências pertinentes. A bateria comum e as campanhas registram comparações locais em `descobertas`. A rotina encontra variações e inversões a partir das entradas e saídas dos ensaios, sem uma lista de pares de fenômenos predefinidos. Uma diferença calculada motiva uma investigação. Para estabelecer a causa, o assistente pesquisa o mecanismo, executa o controle e compara a correção na condição observada.
+
+[Como a descoberta funciona](../.agents/skills/planejar-ensaios/references/descoberta.md) · [Catálogo de operações](../src/laboratorio3d/capacidades.py) · [Comparação dos quatro pontos](../src/laboratorio3d/descoberta.py)
+
 ## Consultas e execução
 
 O [servidor MCP](../plugins/laboratorio3d/laboratorio.py) usa entrada e saída padrão. As quatro consultas leem arquivos locais. Abra a sessão na pasta da peça para dar acesso aos dados correspondentes.
@@ -33,7 +39,7 @@ O [servidor MCP](../plugins/laboratorio3d/laboratorio.py) usa entrada e saída p
 | Qual ficha usamos? | consultar_material | PLA Basic, direção, propriedades, versão e fonte |
 | Em que ponto parou? | consultar_tarefas | Estado registrado e trava do processo |
 | Compare as opções do lote | consultar_fatiamento | Objetivo, limites, casos, tempos, consumo e falhas |
-| Quais cenários faltam? | consultar_campanha | Cobertura e diferenças, decisão quando disponível |
+| Quais cenários faltam? | consultar_campanha | Cobertura, diferenças, inversões e decisão quando disponível |
 
 O [supervisor](../.agents/skills/planejar-ensaios/scripts/supervisionar.py) mantém uma trava por ensaio e gera a nota de conclusão automaticamente. A ação acompanhar espera a liberação dessa trava. O hook entrega contagens de tarefas na abertura ou retomada do projeto. Para avisos agendados use o modelo de acompanhamento dos fluxos quando houver pedido de horário ou frequência. O cálculo local precisa da estação em funcionamento.
 

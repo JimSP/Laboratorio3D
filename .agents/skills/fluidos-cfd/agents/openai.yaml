@@ -1,4 +1,4 @@
 interface:
   display_name: "Dinâmica dos fluidos"
-  short_description: "Verificar malha e simular escoamento no OpenFOAM"
-  default_prompt: "Use $fluidos-cfd e verifique a malha e simule a perda de pressão no duto."
+  short_description: "Relacionar viscosidade, vazão, pressão, forças e movimento"
+  default_prompt: "Use $fluidos-cfd para identificar a condição imposta, investigar o escoamento e comparar correções."

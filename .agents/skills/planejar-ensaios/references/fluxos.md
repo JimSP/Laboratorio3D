@@ -1,5 +1,7 @@
 # Operação das integrações pelo assistente
 
+Use a [descoberta por resultados](descoberta.md) para identificar efeitos e comparar explicações. Os exemplos a seguir ilustram operações que podem ser combinadas conforme as observações.
+
 Conduza o trabalho no projeto ativo. Reutilize dados e resultados pertinentes. Em scripts de `ensaios/` use `./python-lab ensaios/nome.py`. Os módulos `laboratorio3d` já estão disponíveis. Para importar um script de uma skill, acrescente só a pasta scripts correspondente ao caminho de importação, como no [exemplo integrado](../scripts/integrar.py). Confira a versão e use os valores da máquina identificada no projeto.
 
 ## Do pedido à entrega

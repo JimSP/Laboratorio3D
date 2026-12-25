@@ -1,5 +1,7 @@
 # Entrega visual de uma peça ou ensaio
 
+Use a [descoberta por resultados](descoberta.md) para identificar efeitos e comparar explicações. Os exemplos a seguir ilustram operações que podem ser combinadas conforme as observações.
+
 Assuma a preparação do relatório e mostre a imagem diretamente na conversa junto com o link do HTML. Use linguagem cotidiana. A pessoa recebe a conclusão, a comparação e a imagem. O assistente prepara as entradas técnicas.
 
 ## Como o ambiente confere uma conclusão

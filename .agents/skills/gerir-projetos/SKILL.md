@@ -1,9 +1,11 @@
 ---
 name: gerir-projetos
-description: Organizar por iniciativa própria uma entrega em várias etapas no Laboratório 3D, manter tarefas locais e GitHub Projects em sincronia, registrar descobertas, retomar e verificar a entrega.
+description: Organizar entregas em etapas, recuperar prioridade, controlar versões, dependências, hipóteses e evidências por projeto e sincronizar o quadro autorizado do GitHub Projects.
 ---
 
 # Gestão de entregas
+
+Registre o resultado esperado e o critério observável. Em estudos de engenharia, transforme diferenças que podem mudar a decisão no [fluxo de descoberta](../planejar-ensaios/references/descoberta.md) em critérios do cartão ativo. Agrupe os que compartilham o mesmo ensaio. Na retomada recupere o primeiro efeito decisivo ainda sem prova. Em cada avanço salve **decisão → evidência da revisão → próxima verificação**. Separe ideias futuras da entrega em andamento.
 
 Assuma o planejamento e a manutenção dos cartões. Para perguntas pontuais responda diretamente. Para um trabalho em etapas, use o registro assim que identificar a entrega. A pessoa descreve o resultado esperado. Você determina as dependências e a sequência.
 

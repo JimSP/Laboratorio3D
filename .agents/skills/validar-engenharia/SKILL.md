@@ -1,9 +1,11 @@
 ---
 name: validar-engenharia
-description: Investigar divergências de métodos, confrontar previsões com literatura ou medições, projetar ensaios de bancada e avaliar incerteza e validade de conclusões de engenharia.
+description: Pesquisar fontes técnicas e científicas a partir do mecanismo, conferir hipóteses, aplicabilidade, convergência e incerteza, projetar ensaios e solucionar divergências entre cálculo, simulação e medição.
 ---
 
 # Verificação e validação
+
+Procure primeiro a propriedade ou grandeza capaz de inverter a recomendação. Traduza-a em termos técnicos e sinônimos em inglês e use [buscar.py](scripts/buscar.py) na biblioteca. Para fenômeno novo, monte uma referência independente com unidades, limite conhecido e tendência prevista. Execute o controle, investigue discrepâncias e devolva a $planejar-ensaios **fonte e condição → previsão → observação → intervalo em que a escolha se mantém**.
 
 Ao iniciar ou retomar uma entrega, identifique o objetivo ativo e o critério que falta verificar. Use os [modelos de decisão, andamento e resposta](../planejar-ensaios/references/respostas.md) para manter o foco e apresentar a solução. Uma pergunta ou exemplo no meio do trabalho orienta a entrega atual. Registre uma frente independente na fila quando solicitada.
 
@@ -15,7 +17,7 @@ Quando a decisão depender de literatura, busque a fonte primária e registre DO
 
 Para ensaios físicos, registre peça, lote, processo, instrumento, resolução, montagem, sequência de carga e repetições. Preserve dados brutos e rastreie transformações. Mantenha separados dados de ajuste e validação. Para resultados numéricos, descreva o efeito previsto e o regime aplicável. Converta margens estreitas em uma análise de sensibilidade executada pelo assistente. Compare o ponto de mudança entre alternativas e a dispersão disponível. Quando o usuário pede uma decisão digital, conclua no domínio do modelo com a indicação aplicável. Preserve os requisitos de segurança e de autorização.
 
-Para usar uma publicação ou julgar uma diferença pequena, consulte [Fontes, incerteza e evidência](references/evidencia.md).
+Para distinguir estudo determinístico de medições replicadas, avaliar contrastes, usar uma publicação ou julgar uma diferença pequena, consulte [Fontes, incerteza e evidência](references/evidencia.md).
 
 Para embasar uma decisão técnica, consulte só as fichas pertinentes da [biblioteca científica](references/biblioteca.md) (F1 a F8, N1 a N4 e A1 a A9). Confira o nível de leitura antes de atribuir uma conclusão ao artigo.
 

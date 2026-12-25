@@ -1,4 +1,4 @@
 interface:
   display_name: "Contexto técnico"
-  short_description: "Localizar código, conferir APIs e resumir evidências"
-  default_prompt: "Use $contexto-tecnico para localizar a implementação e verificar a API na versão instalada."
+  short_description: "Conferir operações, versões e evidências com pouco contexto"
+  default_prompt: "Use $contexto-tecnico para localizar a operação que mede o efeito relevante e verificar seu contrato instalado."

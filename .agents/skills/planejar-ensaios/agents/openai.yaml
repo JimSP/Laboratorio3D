@@ -1,4 +1,4 @@
 interface:
   display_name: "Planejamento de ensaios"
-  short_description: "Organizar experimentos e comparar variantes por cenário"
-  default_prompt: "Use $planejar-ensaios e compare duas orientações de impressão considerando o consumo e a rigidez solicitada."
+  short_description: "Descobrir mecanismos, cruzar hipóteses e localizar limites"
+  default_prompt: "Use $planejar-ensaios para identificar funções e efeitos cruzados, investigar causas e comparar as alternativas por condição."

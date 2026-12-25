@@ -13,6 +13,7 @@ LAB = Path(__file__).resolve().parents[1]
 
 # Modelos oficiais anteriores. Qualquer edição local preserva o arquivo inteiro.
 MODELOS = {
+    "421f9f41593fbe51a3fa63b3ca9ed3989baa621568ff2c39caaf82b2c90f491c",
     "16ada4afceba44cf65dabfb03e9f789de03da64b6a7c3a053285d8be1a7e8d75",
     "de4a3621e21a47aa81c536b98fc118d8e2864f7b04043bd9fff7de4c9f3c38e2",
     "f53b0182bbb84b948285447b2aa28027ad1af4618be31ce5e6cbc20f36faebff",

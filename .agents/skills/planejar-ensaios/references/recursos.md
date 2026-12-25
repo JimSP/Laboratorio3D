@@ -1,5 +1,7 @@
 # Da queixa à solução
 
+Use a [descoberta por resultados](descoberta.md) para identificar efeitos e comparar explicações. Os exemplos a seguir ilustram operações que podem ser combinadas conforme as observações.
+
 Comece pelo efeito observado e pela decisão de uso. Reaproveite dados do projeto ativo. Faça você mesmo a seleção de ferramentas. Diante de “demora e gasta demais”, identifique o que domina o tempo e o material no fatiamento atual, compare alternativas que preservem a função e entregue a melhor combinação viável com os efeitos colaterais. Conduza as etapas necessárias por iniciativa própria. Se a pessoa pede apenas uma explicação, preserve o projeto.
 
 ## Escolher uma investigação

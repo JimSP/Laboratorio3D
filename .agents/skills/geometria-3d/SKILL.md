@@ -1,9 +1,13 @@
 ---
 name: geometria-3d
-description: Criar ou modificar CAD paramétrico, conferir STL e 3MF, operações booleanas, dimensões, encaixes e orientação. Para gerar vistas use renderizacao-3d. O consumo real de trajetória cabe ao fatiamento.
+description: Criar ou adaptar CAD paramétrico, STL, 3MF e relevos. Investigar mudanças de forma, escala, encaixe, espessura, folga, contato, interferência e trajetória de montagem ou retirada.
 ---
 
 # Geometria 3D
+
+Fixe um referencial de montagem. Separe superfícies funcionais, volume livre e regiões que podem variar. Meça a seção crítica e procure a posição de menor folga no percurso com `geometria.interferencia` e `interfaces.conferir`. Verifique o sólido exportado e os extremos dimensionais. Para cada alteração, acompanhe a região afetada até a função que ela sustenta.
+
+Registre **seção e pose crítica → medida nominal e margem → versão exportada**. Use os resultados da montagem e da fabricação para localizar a primeira etapa em que a diferença aparece.
 
 Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M01, M02 e M03 da biblioteca local.
 

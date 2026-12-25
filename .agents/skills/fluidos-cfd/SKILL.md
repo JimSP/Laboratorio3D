@@ -1,9 +1,19 @@
 ---
 name: fluidos-cfd
-description: Simular escoamento interno ou externo, pressão, vazão e forças aerodinâmicas, investigar malha, domínio e convergência no OpenFOAM.
+description: Investigar escoamento de líquidos ou gases, atraso no enchimento, pressão, vazão, viscosidade, recirculação, turbulência e forças internas ou externas. Preparar e conferir malhas e análises OpenFOAM permanentes ou transientes.
 ---
 
 # Dinâmica dos fluidos
+
+Parta do que é imposto e do que responde. Identifique o fluido, densidade, temperatura, lei de viscosidade e fronteiras. Para fluido newtoniano, converta viscosidade dinâmica em cinemática por ν = μ/ρ. Separe perda de carga, obstrução geométrica, atrito, recirculação e aceleração.
+
+| Evidência de uso | Comparação decisiva |
+|---|---|
+| Enche devagar, distribui mal ou exige muita pressão | Com pressão fixa, compare vazão e tempo por volume. Com vazão fixa, compare pressão requerida. Para tubo circular reto em regime laminar desenvolvido, confira Poiseuille e Reynolds antes de ampliar a simulação. |
+| O efeito muda com o tempo ou a velocidade | Compare regime permanente e evolução temporal quando pertinentes. Confira balanço de massa, extremos, sensibilidade à malha e ao passo. Valide o tratamento de turbulência ou transição para o regime investigado. |
+| Uma superfície recebe carga ou tende a girar | Integre pressão e tração viscosa. Transfira o campo a $estruturas-fem ou os momentos ao eixo real usando a massa de $fatiamento-fdm. |
+
+Inspecione a seção fabricável quando a passagem for impressa. Use `fluidos.rodar` para casos preparados. Os geradores de perfil e aeronave são laminares e atendem a uma aplicação particular. Para outra geometria configure o domínio e as condições em cópia do projeto. Entregue **grandeza imposta → resposta e unidade → perda localizada → alteração comparada**.
 
 Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M05 da biblioteca local.
 

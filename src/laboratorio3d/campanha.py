@@ -1,5 +1,6 @@
 """Campanha local. O motor recebe parâmetros e pasta exclusiva, devolve uma medida finita."""
 from hashlib import sha256
+from .descoberta import descobrir
 from pathlib import Path
 import json
 import math
@@ -93,6 +94,11 @@ def executar(destino, cenarios, variantes, referencia, versao, motor):
             except Exception as e:
                 estado.update(estado="falha", motivo=str(e))
             salvar()
+    respostas = {c:{v:{"valor": item["valor"]} for v,item in linha["casos"].items()
+                   if item["estado"] == "ok"} for c,linha in resumo["cenarios"].items()}
+    resumo["execucao"] = sha256(serializar(resumo).encode()).hexdigest()
+    resumo["descobertas"] = descobrir(cenarios, variantes, respostas)
+    salvar()
     return resumo
 
 
@@ -159,6 +165,10 @@ def decidir(destino, cenarios, variantes, referencia, versao, motor, objetivo, l
             r = dict(estado="parcial" if any(v["ausentes"] for v in comparacao.values()) else "concluido",
                      objetivo=objetivo,limites=limites,maior=maior,cenarios=comparacao)
             r["contrastes"] = contrastes(cenarios,variantes,
+                {k:l["respostas"] for k,l in comparacao.items()},
+                {k:l["ausentes"] for k,l in comparacao.items()})
+            r["execucao"] = resumo["execucao"]
+            r["descobertas"] = descobrir(cenarios, variantes,
                 {k:l["respostas"] for k,l in comparacao.items()},
                 {k:l["ausentes"] for k,l in comparacao.items()})
             gravar(alvo,r)

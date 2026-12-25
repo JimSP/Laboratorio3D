@@ -1,4 +1,4 @@
 interface:
   display_name: "Gestão de entregas"
-  short_description: "Organizar e retomar tarefas locais e do GitHub Projects"
-  default_prompt: "Use $gerir-projetos para recuperar a entrega ativa e concluir o próximo critério pendente."
+  short_description: "Vincular cada decisão à tarefa e à evidência da revisão"
+  default_prompt: "Use $gerir-projetos para retomar o objetivo, registrar lacunas de cobertura e fechar a entrega com as provas atuais."

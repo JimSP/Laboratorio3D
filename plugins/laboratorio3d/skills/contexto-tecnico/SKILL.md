@@ -1,9 +1,11 @@
 ---
 name: contexto-tecnico
-description: Localizar implementação e dependências, conferir APIs e resumir evidências de engenharia ao investigar falhas, alterar scripts ou retomar uma campanha no Laboratório 3D.
+description: Descobrir operações e documentação técnica sob demanda, localizar implementação, dependências e versões ou investigar resultado inesperado, API ausente ou volume excessivo de contexto.
 ---
 
 # Contexto técnico sob demanda
+
+Traduza a grandeza necessária em operação. Na pasta da peça, o catálogo de $planejar-ensaios indica módulo ou script. Confira assinatura, conversões, formato de saída e um teste que percorra esse caminho. Diferencie recurso instalado, rotina já integrada e modelo a configurar. Se faltar uma operação, pesquise a documentação e verifique um caso mínimo isolado antes de incorporá-la ao projeto. Devolva **operação e versão → entradas e unidades → saída verificada → efeito na decisão**.
 
 Comece pelo resultado que precisa verificar. Recupere a entrega pelo resumo de $gerir-projetos. Na raiz do clone carregue `source ferramentas/ambiente.sh && caminhos_lab "$PWD"`. Na pasta da peça use `source ../../ferramentas/ambiente.sh && caminhos_lab "$(cd ../.. && pwd -P)"`. Localize as ferramentas com `command -v rg rtk graphify`.
 

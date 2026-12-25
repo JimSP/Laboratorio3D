@@ -1,9 +1,13 @@
 ---
 name: fatiamento-fdm
-description: Fatiar localmente, comparar perfis e G-code, estimar tempo, consumo e distribuição de massa ou verificar pontes, suportes, purga e trajetórias de extrusão.
+description: Comparar processos, fabricação, suportes, canais, massa, equilíbrio, inércia, custo de tempo e consumo. Examinar trajetórias G-code, G-code 3MF e lotes no Bambu Studio.
 ---
 
 # Fatiamento FDM
+
+Identifique a consequência do caminho do bico. Em `scripts/deposito.py`, use `ler` e `propriedades` para extrusão de um material, confira o referencial e separe suportes e demais auxiliares. Para equilíbrio e aceleração, leve o centro de gravidade e o tensor em g·mm² ao eixo de uso, inclua as outras massas e compare sob a mesma ação. Em movimento, confira também o percurso com $geometria-3d.
+
+Para vãos e canais use `pontes` e `passagem`. Para rigidez leve a seção efetiva a $estruturas-fem. Para lotes confira a mesa e leve os totais de produção e unidades vendáveis a $precificacao-3d. Registre **revisão → trecho e camada → função afetada → diferença medida**.
 
 Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M03 da biblioteca local.
 

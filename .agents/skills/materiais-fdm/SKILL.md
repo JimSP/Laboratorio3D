@@ -1,9 +1,11 @@
 ---
 name: materiais-fdm
-description: Selecionar, cadastrar ou interpretar dados de material para impressão 3D, incluindo fichas técnicas, orientação XY/Z, temperatura e condições dos corpos de prova.
+description: Investigar variação com material, direção de impressão, temperatura, tempo, lote ou ambiente. Selecionar e cadastrar fichas técnicas, conferir propriedades térmicas e mecânicas e reconciliar densidade com o fatiamento.
 ---
 
 # Materiais FDM
+
+Separe o que controla massa, rigidez, resistência, isolamento, estabilidade dimensional e duração. Para cada cálculo registre **propriedade → unidade → direção e condição → intervalo e fonte**. Relacione a orientação de fabricação aos eixos de uso. Se faltar uma propriedade, consulte $validar-engenharia e compare o intervalo fundamentado antes de solicitar uma medição.
 
 Ao projetar ou otimizar uma peça funcional, consulte [da perda de função à alteração de geometria](../geometria-3d/references/mecanica.md). Relacione o campo mecânico à seção crítica, à orientação do material e à trajetória real antes de recomendar o redesenho.
 

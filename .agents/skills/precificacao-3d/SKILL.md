@@ -1,9 +1,11 @@
 ---
 name: precificacao-3d
-description: Estimar custo por kit e por pedido, margem em reais, preço de equilíbrio e preço para um lucro por canal a partir do consumo e tempo de fatiamento ou dados manuais.
+description: Investigar custo de fabricação, desperdício, prazo de máquina, preço por pedido ou lote, margem, frete, taxas, lucro e conciliação de repasses. Comparar alternativas e canais de venda.
 ---
 
 # Precificação de impressão 3D
+
+Comece pela unidade vendável e pela decisão econômica. Reaproveite consumo, duração e rendimento da revisão correta de $fatiamento-fdm. Compare custo incremental e total. Varie o fator que domina a diferença e os degraus de tarifa, quantidade ou frete que possam inverter a escolha. Quando a economia alterar a peça, retorne a $planejar-ensaios com a mudança funcional a verificar. Entregue **parcela determinante → valor por unidade e pedido → ponto de mudança → proposta**.
 
 Monte a entrada para o usuário. Aproveite registros locais, recibos e estimativas compatíveis. Pergunte pelo que falta em termos de compra ou venda, um dado por vez. Se só conhece o valor do rolo e a quantidade usada, apresente o custo parcial do plástico e explique o que falta. Converta centavos para reais na resposta e mantenha o JSON interno. Para custos reais use os preços e as condições do pedido.
 
