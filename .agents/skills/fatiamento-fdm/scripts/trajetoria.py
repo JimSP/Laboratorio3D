@@ -18,7 +18,11 @@ def arco(campos, dx, dy):
     return raio * (angulo + max(0, voltas-1)*math.tau)
 
 
-def medir(linhas):
+def medir(linhas, registrar=None):
+    # O modo de deposição é restrito ao G-code anotado de um único material.
+    largura = altura = None
+    divida = 0.
+    fisico = [0., 0., 0.]
     pos = dict.fromkeys("XYZE", 0.)
     relativo = e_relativo = limpeza = ativo = False
     opcional = 0
@@ -45,10 +49,16 @@ def medir(linhas):
             ativo = bool(medidas["camadas"] and funcao != "Custom")
         elif texto.startswith("; WIPE_"):
             limpeza = texto == "; WIPE_START"
+        if registrar and texto.startswith("; LINE_WIDTH:"):
+            largura = float(texto.split(":")[1])
+        if registrar and texto.startswith("; LAYER_HEIGHT:"):
+            altura = float(texto.split(":")[1])
         tokens = texto.partition(";")[0].split()
         if not tokens:
             continue
         cmd = tokens[0]
+        if registrar and ativo and (cmd.startswith("T") or cmd in ("M200","M221","M600")):
+            raise ValueError("Troca ou alteração de fluxo durante a deposição.")
         if cmd in ("G90", "G91"):
             relativo = cmd == "G91"
         elif cmd in ("M82", "M83"):
@@ -63,6 +73,12 @@ def medir(linhas):
                 rel = e_relativo if k == "E" else relativo
                 delta[k] = dados.get(k, 0) if rel else dados.get(k, pos[k])-pos[k]
                 pos[k] += delta[k]
+            if registrar:
+                inicio = fisico
+                fisico = [v+delta[k] for k,v in zip("XYZ",inicio)]
+                if medidas["camadas"]:
+                    saldo = delta["E"] - divida
+                    divida = max(-saldo, 0.)
             if not ativo:
                 continue
             x, y, z, e = (delta[k] for k in "XYZE")
@@ -76,6 +92,29 @@ def medir(linhas):
             else:
                 xy = math.hypot(x, y)
             mm = math.hypot(xy, z)
+            if registrar and not limpeza and mm and saldo > 1e-9:
+                if not all(math.isfinite(v) for v in [*inicio,*fisico,saldo]):
+                    raise ValueError("Movimento inválido.")
+                fracao = max(0., 1-saldo/e)
+                if cmd in ("G2", "G3"):
+                    i = dados.get("I",0.)
+                    j = dados.get("J",0.) * (-1 if cmd == "G2" else 1)
+                    raio = math.hypot(i,j)
+                    ang = xy / raio * (-1 if cmd == "G2" else 1)
+                    passos = math.ceil(abs(ang)*(1-fracao)/math.radians(2))
+                    if passos > 36000:
+                        raise ValueError("Arco extenso demais.")
+                    def ponto(t):
+                        a = math.atan2(-j,-i)+ang*t
+                        return [inicio[0]+i+raio*math.cos(a), inicio[1]+j+raio*math.sin(a), inicio[2]+t*z]
+                    p = ponto(fracao)
+                    for k in range(1, passos+1):
+                        q = fisico if k == passos else ponto(fracao+(1-fracao)*k/passos)
+                        registrar(p,q,saldo/passos,funcao,medidas["camadas"],largura,altura)
+                        p = q
+                else:
+                    p = [v+fracao*(w-v) for v,w in zip(inicio,fisico)]
+                    registrar(p,fisico,saldo,funcao,medidas["camadas"],largura,altura)
             if limpeza:
                 medidas["limpeza_mm"] += mm
             elif e > 0 and mm:

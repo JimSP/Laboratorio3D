@@ -1,0 +1,1700 @@
+<artigo doi="10.3390/machines11100950" origem="https://mdpi-res.com/d_attachment/machines/machines-11-00950/article_deploy/machines-11-00950.xml"><autores>Mahmoud Moradi, Mohammad Rezayat, Fakhir Aziz Rasul Rozhbiany, Saleh Meiabadi, Giuseppe Casalino, Mahmoud Shamsborhan, Amar Bijoy, Sidharth Chakkingal, Mathews Lawrence, Nasli Mohammed, Mojtaba Karamimoghadam</autores><titulo>Correlation between Infill Percentages, Layer Width, and Mechanical Properties in Fused Deposition Modelling of Poly-Lactic Acid 3D Printing</titulo><adaptacao>Extrato XML para consulta. Metadados reduzidos. Sem arquivos externos.</adaptacao><permissions xmlns:xlink="http://www.w3.org/1999/xlink">
+        <copyright-statement>© 2023 by the authors.</copyright-statement>
+        <copyright-year>2023</copyright-year>
+        <license license-type="open-access">
+          <license-p>Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (<ext-link ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</ext-link>).</license-p>
+        </license>
+      </permissions>
+      <abstract>
+        <p>The field of additive manufacturing (AM) has seen a transformation in the production of intricate and complex parts for various applications. Fused Deposition Modelling (FDM), among AM techniques, has garnered significant attention, particularly in fields like fibre-reinforced composites (FRC). In this study, the world of FDM-printed Polylactic Acid (PLA) components is explored, with a focus on how mechanical properties are influenced by infill percentages and layer widths. Through the utilisation of Response Surface Methodology (RSM), the optimisation of FDM-PLA 3D printing for a wide range of biomaterial applications is achieved, along with the unveiling of the potential for remarkable improvements in mechanical performance. Notably, a remarkable 91% reduction in surface roughness for PLA composites was achieved, accompanied by an impressive 25.6% and 34.1% enhancement in the tensile strength and Young’s modulus of fibre-reinforced PLA composites, respectively. This work, positioned at the crossroads of FDM, lays the groundwork for substantial advancements in the realm of additive manufacturing.</p>
+      </abstract>
+      <body>
+    <sec id="sec1-machines-11-00950" sec-type="intro">
+      <title>1. Introduction</title>
+      <p>Fused Deposition Modelling (FDM) has emerged as a transformative force in the realm of 3D printing, offering an economically viable and versatile means to craft intricate objects using thermoplastic polymers [<xref ref-type="bibr" rid="B1-machines-11-00950">1</xref>,<xref ref-type="bibr" rid="B2-machines-11-00950">2</xref>,<xref ref-type="bibr" rid="B3-machines-11-00950">3</xref>,<xref ref-type="bibr" rid="B4-machines-11-00950">4</xref>]. Among these polymers, Polylactic Acid (PLA) has surged in popularity as a renewable resource-derived, biodegradable thermoplastic ideally suited for FDM-based 3D printing [<xref ref-type="bibr" rid="B5-machines-11-00950">5</xref>,<xref ref-type="bibr" rid="B6-machines-11-00950">6</xref>,<xref ref-type="bibr" rid="B7-machines-11-00950">7</xref>]. The appeal of PLA lies in its user-friendly nature, low toxicity, and minimal susceptibility to warping, rendering it a premier choice across diverse applications. Over the years, FDM technology has experienced remarkable advancement, ushering in an era where the creation of complex and functional objects has become effortless [<xref ref-type="bibr" rid="B8-machines-11-00950">8</xref>,<xref ref-type="bibr" rid="B9-machines-11-00950">9</xref>,<xref ref-type="bibr" rid="B10-machines-11-00950">10</xref>]. This innovation, underpinned by the layer-by-layer construction of 3D objects from digital blueprints [<xref ref-type="bibr" rid="B11-machines-11-00950">11</xref>,<xref ref-type="bibr" rid="B12-machines-11-00950">12</xref>,<xref ref-type="bibr" rid="B13-machines-11-00950">13</xref>], has unlocked new horizons spanning aerospace, automotive, medical, and consumer goods sectors [<xref ref-type="bibr" rid="B14-machines-11-00950">14</xref>,<xref ref-type="bibr" rid="B15-machines-11-00950">15</xref>,<xref ref-type="bibr" rid="B16-machines-11-00950">16</xref>].</p>
+      <p>Particularly noteworthy is PLA’s prominence, attributable to its lower melting point that aligns seamlessly with a wide array of FDM machines [<xref ref-type="bibr" rid="B17-machines-11-00950">17</xref>,<xref ref-type="bibr" rid="B18-machines-11-00950">18</xref>]. The mechanical attributes of FDM-printed PLA components assume pivotal significance, dictating their functional efficacy across engineering and manufacturing landscapes. A nuanced comprehension of the influence wielded by pivotal process parameters on these attributes is indispensable for optimizing the printing process and realizing superior print quality [<xref ref-type="bibr" rid="B19-machines-11-00950">19</xref>]. Prior research endeavors have meticulously explored the intricate interplay between infill percentages [<xref ref-type="bibr" rid="B20-machines-11-00950">20</xref>] and layer widths, unraveling their impact on mechanical characteristics of elastic modulus, tensile strength, elongation at break, tensile extension at the point of tensile strength, and tensile strain at yield [<xref ref-type="bibr" rid="B21-machines-11-00950">21</xref>,<xref ref-type="bibr" rid="B22-machines-11-00950">22</xref>,<xref ref-type="bibr" rid="B23-machines-11-00950">23</xref>]. Integral to these investigations is the employment of Response Surface Methodology (RSM), a statistical approach adept at deciphering multifaceted interactions between variables and their influence on mechanical behavior [<xref ref-type="bibr" rid="B24-machines-11-00950">24</xref>].</p>
+      <p>Furthermore, researchers have delved into post-processing treatments aimed at elevating the quality of FDM-printed PLA components. Treatments such as annealing and acetone vapor immersion have surfaced as potent techniques, yielding favorable outcomes in domains spanning surface attributes, dimensional fidelity, ductility, and tensile strength [<xref ref-type="bibr" rid="B25-machines-11-00950">25</xref>]. The correction of defects, notably voids, warping, and suboptimal interlayer adhesion, assumes pivotal importance, given their potential to jeopardize the mechanical competence of printed objects [<xref ref-type="bibr" rid="B26-machines-11-00950">26</xref>]. As depicted in <xref ref-type="fig" rid="machines-11-00950-f001">Figure 1</xref>, the FDM-PLA 3D printing process involves a series of steps that culminate in the creation of innovative designs endowed with improved mechanical properties [<xref ref-type="bibr" rid="B27-machines-11-00950">27</xref>,<xref ref-type="bibr" rid="B28-machines-11-00950">28</xref>].</p>
+      <p>Enhancements in the mechanical attributes, surface characteristics, and dimensional accuracy of FDM-printed components are attainable through the judicious application of techniques such as laser or acetone vapor treatments [<xref ref-type="bibr" rid="B30-machines-11-00950">30</xref>]. The choice of FDM printing parameters, encompassing layer thickness, infill percentage, and print speed, exert a discernible influence on the mechanical integrity and strength of PLA-fabricated specimens [<xref ref-type="bibr" rid="B31-machines-11-00950">31</xref>]. Optimisation of these parameters has the potential to confer superior tensile strength and toughness. Concomitantly, measures to rectify FDM printing anomalies, including voids, warping, and inadequate interlayer bonding, have been under scrutiny. This endeavor has led to the development of post-processing techniques and the refinement of numerical models, all intended to ameliorate defects and augment the functional properties of printed parts [<xref ref-type="bibr" rid="B32-machines-11-00950">32</xref>]. While Fused Deposition Modelling (FDM) has rapidly ascended as a formidable additive manufacturing technique for fabricating fibre-reinforced composites (FRC), the performance of resultant components often falls short of conventional manufacturing methods, marred by inherent defects [<xref ref-type="bibr" rid="B33-machines-11-00950">33</xref>]. Consequently, concerted efforts have been marshaled to devise treatment methodologies capable of mitigating these shortcomings. This study is rooted in the comprehensive evaluation of the repercussions of these defects on the mechanical competence of FRC and the exploration of remedies to minimize or eradicate these issues, consequently enhancing the functional prowess of printed components. Encompassing both thermoplastic polymers and FRCs actualised via FDM technology, this review encompasses a meticulous analysis of the effects of printing parameters, ranging from layer thickness to infill pattern, raster angle, and fibre orientation. Salient among the defects under scrutiny are void formation, surface irregularities, and suboptimal fibre-matrix bonding. A thoroughgoing discourse ensues on the efficacy of chemical, heat, and ultrasound treatments in ameliorating these issues, culminating in a comprehensive exploration of this treatment landscape [<xref ref-type="bibr" rid="B30-machines-11-00950">30</xref>].</p>
+      <p>In recent years, the intersection of additive manufacturing and biomaterials has attracted significant attention within the research community. Fused Deposition Modelling (FDM), a popular additive manufacturing technique, has been explored extensively for the fabrication of biomaterial-based structures. Moncayo-Matute et al. [<xref ref-type="bibr" rid="B34-machines-11-00950">34</xref>] conducted a study on the use of FDM to produce patient-specific implants for cranial reconstruction, demonstrating its potential in the medical field. Furthermore, Chalgham et al. [<xref ref-type="bibr" rid="B35-machines-11-00950">35</xref>] investigated the mechanical properties of FDM-printed Polylactic Acid (PLA) composites, highlighting their suitability for orthopedic applications. Building on this foundation, the current study employs Response Surface Methodology (RSM) to optimize FDM-PLA 3D printing, echoing the findings of Portoacă et al. [<xref ref-type="bibr" rid="B36-machines-11-00950">36</xref>] who used similar techniques to enhance the mechanical performance of FDM-printed PLA components. Additionally, Pepelnjak [<xref ref-type="bibr" rid="B37-machines-11-00950">37</xref>] explored the impact of infill percentages and layer widths on FDM-printed parts, providing valuable insights into these critical parameters. As additive manufacturing continues to evolve, the fusion of FDM and biomaterials holds immense promise for advancing personalised medicine and tissue engineering.</p>
+      <p>In summation, an exhaustive examination of the mechanical attributes intrinsic to biodegradable FDM-PLA 3D printing is undertaken in this article, with a dedicated emphasis on the pivotal roles played by infill percentages and layer widths. The potency of Response Surface Methodology (RSM) is leveraged for a holistic analysis of the intricate interdependence between these variables, thereby illuminating their collective impact. Existing knowledge gaps are bridged with the aim of identifying optimal configurations that bestow heightened mechanical performance upon FDM-printed PLA components. With an in-depth understanding of these decisive parameters, well-informed choices can be made by engineers and designers, thus ensuring the production of high-caliber, dependable FDM-printed PLA components amenable to a multitude of applications.</p>
+    </sec>
+    <sec id="sec2-machines-11-00950" sec-type="methods">
+      <title>2. Experimental Design and Methodology</title>
+      <sec id="sec2dot1-machines-11-00950" sec-type="methods">
+        <title>2.1. Response Surface Methodology (RSM)</title>
+        <p>Response Surface Methodology (RSM) is a statistical approach used to examine the relationship between independent variables and their impact on output variables [<xref ref-type="bibr" rid="B38-machines-11-00950">38</xref>,<xref ref-type="bibr" rid="B39-machines-11-00950">39</xref>]. It allows researchers to manipulate input variables in experiments to understand their influence on the response variable. RSM involves developing a mathematical model based on the experimental data to predict future outcomes [<xref ref-type="bibr" rid="B40-machines-11-00950">40</xref>]. For this study, RSM was chosen due to its capability to handle multiple independent variables and its adaptability to different parameter types. The study focused on infill percentages and layer width as input variables (<xref ref-type="table" rid="machines-11-00950-t001">Table 1</xref>) and identified the most effective parameters as output variables. In this study, Design-Expert v11 was used for modelling. Design-Expert offers a guideline to select a correct power law transformation. It is useful to determine the most appropriate power transformation to apply to response data.</p>
+        <p>By utilizing RSM, valuable insights were obtained to make informed decisions about the variables and their impact on the overall results. Modulus (GPa), which represents the material’s resistance to deformation, is influenced by the infill percentage and width of the layer. Higher infill percentages result in a denser structure, increasing the modulus. Conversely, a thinner layer width enhances flexibility, leading to a lower modulus. Similarly, % Elongation Tensile Strength at Non-proportional Elongation (Standard) is affected by infill percentage and layer width. Increased infill percentages reduce tensile strength as denser structures are less deformable, while thinner layer widths improve tensile strength by enhancing rigidity. Elongation at Break at Non-proportional Elongation (Standard) follows a similar pattern, with higher infill percentages decreasing elongation due to increased resistance to deformation, while thinner layer widths increase elongation by promoting flexibility. Tensile extension at Tensile Strength and Tensile strain at Yield also demonstrate similar trends, where higher infill percentages reduce extension and strain at yield, while thinner layer widths enhance these properties through increased flexibility. <xref ref-type="table" rid="machines-11-00950-t002">Table 2</xref> shows all input/output variables for this study.</p>
+      </sec>
+      <sec id="sec2dot2-machines-11-00950">
+        <title>2.2. Material and Dimensional Design Drafting</title>
+        <p>Polylactic acid (PLA), the material utilised in this study, serves as the initial component and the properties of this material are provided in <xref ref-type="table" rid="machines-11-00950-t003">Table 3</xref>. The PLA was manufactured by 3D FilaPrint (Essex, UK).</p>
+        <p>The desired shape and dimensions of the specimen are created using computer-aided design (CAD) software SOLIDWORKS. To minimize the impact of stress concentrations caused by loading grips, dog-bone-shaped specimens are recommended for uniaxial tension testing, following the guidelines of ASTM D638 2003 [<xref ref-type="bibr" rid="B43-machines-11-00950">43</xref>].</p>
+        <p>Once the component design was finalised, the next step involved the selection of constant and variable parameters for the experiment. In order to achieve a comprehensive and statistically significant research project, the principles of the response surface method and the design of experiments (DOE) were employed. The DOE approach permitted the systematic variation of input variables, and data on the response variable of interest were collected correspondingly. A mathematical model in the form of a response surface was created by fitting a polynomial equation to this data.</p>
+      </sec>
+      <sec id="sec2dot3-machines-11-00950">
+        <title>2.3. 3D Printing of the Model</title>
+        <p>The Ultimaker 3, the 3D printer utilised in this study, features a twin extrusion print head, an auto-nozzle lifting system, swappable print cores, and a filament diameter of 2.85 mm. The printing process is illustrated in <xref ref-type="fig" rid="machines-11-00950-f002">Figure 2</xref>. The 3D printing process utilised in this study involves a printing apparatus with degrees of freedom in the XYZ direction. This means that the printer is capable of precise movement along three axes: X (horizontal), Y (horizontal), and Z (vertical). This degree of freedom allows for the precise deposition of material layer by layer to create complex three-dimensional objects. On average, the printing process took approximately 45 min to complete a single specimen. This duration includes the time required for material extrusion, layer-by-layer deposition, and any additional processes or settings specific to the experiment. The efficiency and accuracy of the 3D printing apparatus in controlling these movements and parameters were critical to the success of our experiments and the production of high-quality specimens for testing and analysis. In this study, the XY orientation was chosen due to its relevance to the specific objectives of our research. This orientation is commonly used in FDM 3D printing and enables the systematic investigation of the effects of infill percentages and layer widths on mechanical properties. The XY orientation offers a consistent and controlled setup for our experiments, facilitating the comparison of results across different parameter combinations.</p>
+        <p>A total of 11 specimens were 3D printed, each using specific infill patterns and percentages as specified in the input. All samples were successfully printed, and measurements were obtained. The samples used in this study had dimensions of 170 mm in length, 4 mm in thickness, and a width of 20 mm according to ASTM D638 2003.</p>
+      </sec>
+      <sec id="sec2dot4-machines-11-00950">
+        <title>2.4. Tensile Testing</title>
+        <p>The tensile test experiment was performed to analyze the strength of the specimen. After the printing process, the edges of the specimen were carefully chipped off during post-processing to ensure a consistent and uniform shape for testing. The mechanical properties of the product, including its ultimate tensile strength, elongation at break, and stress-strain behavior, were revealed through the conducted tensile tests. The tensile testing was conducted using a Universal Testing Machine (UTM) equipped with a 5 kN load cell, and the tests were performed at a constant load speed of 1 mm/min (ASTM D638). The test specimen was securely clamped into a Universal Testing Machine (UTM), and a controlled force was gradually applied to stretch the specimen until it reached its breaking point. Throughout the test, continuous measurements and recordings were made of the corresponding elongation and stress values. This data provided insights into the specimen’s mechanical behavior under tension, including its ability to withstand applied forces before failure [<xref ref-type="bibr" rid="B44-machines-11-00950">44</xref>,<xref ref-type="bibr" rid="B45-machines-11-00950">45</xref>]. Additionally, other parameters such as weight and production time were also taken into consideration to evaluate the overall performance of the printed specimens. These factors contributed to the assessment of the specimen’s suitability for specific applications and the efficiency of the 3D printing process. By conducting the tensile test experiment and analyzing the data collected, a deeper understanding of the mechanical properties and performance of the printed PLA specimens can be gained [<xref ref-type="bibr" rid="B46-machines-11-00950">46</xref>,<xref ref-type="bibr" rid="B47-machines-11-00950">47</xref>]. This information is crucial for optimizing the design, material selection, and manufacturing parameters in FDM-PLA 3D printing processes. <xref ref-type="fig" rid="machines-11-00950-f003">Figure 3</xref> shows the geometrical dimensions of tensile test samples.</p>
+      </sec>
+    </sec>
+    <sec id="sec3-machines-11-00950" sec-type="results">
+      <title>3. Results and Discussion</title>
+      <p><xref ref-type="table" rid="machines-11-00950-t002">Table 2</xref> presents the experimental layout and multi-performance results obtained from the conducted experiments. The input variables include infill percentages (%) and the width of the layer (mm), while the output variables comprise various performance indicators. Experiment No. 1 utilised an infill percentage of 30%, and a layer width of 1.2 mm, resulting in a weight of 10.09 g. The corresponding performance results include a modulus (automatic) of 1.436 GPa, a % elongation of 2.85 at non-proportional elongation, an elongation at break of 5.27 mm at non-proportional elongation, a tensile extension of 4.70 mm at the tensile strength, and a tensile strain of 0.02 mm/mm at yield. Similar analyses were carried out for the remaining experiments, with different combinations of infill percentages and layer widths. The corresponding performance results for each experiment provide insights into the mechanical behavior and characteristics of the printed specimens, including modulus, elongation, tensile strength, and strain at various points. <xref ref-type="fig" rid="machines-11-00950-f004">Figure 4</xref> shows the 3D-printed specimens before and after the tensile test.</p>
+      <sec id="sec3dot1-machines-11-00950">
+        <title>3.1. Tensile Test Result</title>
+        <p>The experimental results obtained from the tensile tests are presented in <xref ref-type="table" rid="machines-11-00950-t004">Table 4</xref>. The table includes the input variables, which are the infill percentages and width of the layer, and the corresponding output variables, which consist of various mechanical properties. Upon analyzing the data, several observations can be made.</p>
+        <p>First, the infill percentage seems to have an impact on the mechanical properties of the samples. For example, as the infill percentage increases from 10% to 50%, there is a general trend of increased modulus, indicating greater stiffness and resistance to deformation. However, it is noteworthy that in Experiment 10 and Experiment 11, where the infill percentage is fixed at 30% and 40%, the tensile strength and elongation values drop to zero, suggesting a limitation or other factors affecting the properties in these specific cases. Second, the width of the layer also plays a role in determining the mechanical behavior of the samples. Generally, a thinner width of the layer results in higher values for tensile strength, elongation at break, and tensile extension. This suggests that a thinner layer provides increased rigidity and strength to the material, allowing it to withstand higher loads before failure. It is important to note that some of the experiments have negative values for tensile extension and tensile strain at yield, namely Experiment 10 and Experiment 11. These negative values as shown in <xref ref-type="fig" rid="machines-11-00950-f005">Figure 5</xref> indicate a deviation from the expected behavior and might be attributed to experimental limitations or measurement errors.</p>
+      </sec>
+      <sec id="sec3dot2-machines-11-00950">
+        <title>3.2. Weight</title>
+        <p>The analysis of variance (ANOVA) <xref ref-type="table" rid="machines-11-00950-t005">Table 5</xref> for the Response Surface Reduced Quadratic model provides insights into the significance of the model and its individual factors. The table displays the sums of squares, degrees of freedom, mean squares, F-values, and <italic>p</italic>-values for each source. The model as a whole shows a significant effect on the response variable, as indicated by the <italic>p</italic>-value of 0.0017. This suggests that the model is a good fit for the data and can explain a significant portion of the variation in the response variable. Breaking down the individual factors, the factor A-IP (infill percentages) demonstrates a highly significant effect with a <italic>p</italic>-value of 0.0007. This suggests that infill percentages have a significant impact on the response variable. The factor B-LW (layer width) also shows a significant effect with a <italic>p</italic>-value of 0.02. This indicates that layer width plays a role in influencing the response variable. The factor B2, representing the squared term for layer width, is also significant with a <italic>p</italic>-value of 0.03. This suggests that the relationship between layer width and the response variable is not linear, but rather has a quadratic effect. The residual sum of squares represents the variation in the response variable that is not accounted for by the model. The lack of fit sum of squares, which compares the model’s fit to the replicated data, is not significant with a <italic>p</italic>-value of 0.05. This indicates that the model adequately fits the data, and the remaining variation can be attributed to random error. The adj R-Squared value of 0.81 indicates that the model explains approximately 81.79% of the total variation in the response variable. This indicates a good fit of the model to the data.</p>
+        <p>Equation (1) provided relates the response variable (weight) to the factors A-IP (infill percentages), B-LW (layer width), and B<sup>2</sup> (squared layer width). The coefficients accompanying each factor indicate the magnitude and direction of their impact on the response variable. For example, a positive coefficient suggests a positive effect on the response variable, while a negative coefficient indicates a negative effect.
+        <disp-formula>(Weight)<sup>−3</sup> = +1.80863 × 10<sup>−3</sup> − 3.23027 × 10<sup>−5</sup> × IP + 3.44918 × 10<sup>−3</sup> × LW − 2.64042 × 10<sup>−3</sup> × LW<sup>2</sup> <label>(1)</label></disp-formula></p>
+        <p>The normal plots of residuals are used to assess the normality of the residuals, which are the differences between the observed and predicted values of the response variable. When A and B have a relationship and intersect, it can affect the distribution of residuals. The normal plots of residuals provide a graphical representation of how well the residuals follow a normal distribution. Departures from normality in the plots may indicate the presence of interactions between A and B. Analyzing the perturbation plot and normal plots of residuals when A and B intersect allows researchers to understand the complex relationship between these variables and their impact on the response variable. It helps in identifying the regions where A and B have significant effects on the response, as well as regions where their interaction is more pronounced (<xref ref-type="fig" rid="machines-11-00950-f006">Figure 6</xref>).</p>
+      </sec>
+      <sec id="sec3dot3-machines-11-00950">
+        <title>3.3. Modulus</title>
+        <p>The ANOVA <xref ref-type="table" rid="machines-11-00950-t006">Table 6</xref> for the Response Surface Linear model provides insights into the significance of the model and its individual factors. The table displays the sums of squares, degrees of freedom, mean squares, F-values, and <italic>p</italic>-values for each source. The model as a whole shows a significant effect on the response variable, as indicated by the <italic>p</italic>-value of 0.0006. This suggests that the linear model is a good fit for the data and can explain a significant portion of the variation in the response variable. Analyzing the individual factors, both factor A-IP (infill percentages) and factor B-LW (layer width) demonstrate significant effects on the response variable, with <italic>p</italic>-values of 0.0023 and 0.0012, respectively. This suggests that both infill percentages and layer width have a significant impact on the response variable. The residual sum of squares represents the variation in the response variable that is not accounted for by the model. The lack of fit sum of squares compares the model’s fit to the replicated data. In this case, the lack of fit is significant with a <italic>p</italic>-value of 0.0170. This indicates that the linear model does not adequately capture all the variation in the data, and there is additional unexplained variability present. The Adj R-Squared value of 0.8046 indicates that the model explains approximately 80.46% of the total variation in the response variable. This suggests a reasonably good fit of the linear model to the data.</p>
+        <p>The Equation (2) provided relates the response variable (modulus) to the factors A-IP (infill percentages) and B-LW (layer width). The coefficients accompanying each factor indicate the magnitude and direction of their impact on the response variable. A positive coefficient suggests a positive effect on the response variable, while a negative coefficient indicates a negative effect.
+        <disp-formula>(Modulus)<sup>−1.32</sup> = +0.055579 − 2.51305 × 10<sup>4</sup> × IP − 0.14005 × LW <label>(2)</label></disp-formula></p>
+        <p>The Box-Cox plot in <xref ref-type="fig" rid="machines-11-00950-f007">Figure 7</xref> is a powerful tool for analyzing the relationship between input variables A and B and their effects on the responses. It specifically focuses on examining the transformation of the response variable using different values of the lambda parameter. In this analysis, when the lambda value is set to −1.34, this suggests that there is a nonlinear relationship between A and B and the response variable. The transformation helps to improve the linearity of the relationship and can potentially lead to better model fit and interpretation. The increase in the natural logarithm of the residuals indicates that the original response variable may have been skewed or heteroscedastic, meaning the variability of the response changes with the level of A and B. By applying the Box-Cox transformation with lambda equal to −1.34, we are able to address these issues and obtain more reliable and accurate results. It is important to note that selecting the appropriate value of lambda is crucial to achieving the desired transformation. The value of −1.34 was determined to be the optimal choice based on the observed increase in the Ln (residuals). However, it is essential to consider other diagnostic tools, such as residual plots and statistical tests, to validate the adequacy of the chosen transformation and ensure its appropriateness for the specific data set.</p>
+      </sec>
+      <sec id="sec3dot4-machines-11-00950">
+        <title>3.4. Elongation Tensile Strength at Non-Proportional Elongation</title>
+        <p>The ANOVA <xref ref-type="table" rid="machines-11-00950-t007">Table 7</xref> for the Response Surface Reduced Linear model provides insights into the significance of the model and its individual factors. The table displays the sums of squares, degrees of freedom, mean squares, F-values, and <italic>p</italic>-values for each source. In this case, the model as a whole does not show a significant effect on the response variable, as indicated by the <italic>p</italic>-value of 0.0962. This suggests that the reduced linear model may not be a good fit for the data, and it does not explain a significant portion of the variation in the response variable. Analyzing the individual factor, B-LW (layer width), it also does not show a significant effect on the response variable, as indicated by the <italic>p</italic>-value of 0.0962. This suggests that the layer width may not have a significant impact on the response variable based on this model. The residual sum of squares represents the variation in the response variable that is not accounted for by the model. The lack of fit sum of squares compares the model’s fit to the replicated data. In this case, the lack of fit is not significant with a <italic>p</italic>-value of 0.7820. This indicates that the reduced linear model adequately captures the variation in the data, and the remaining variation can be attributed to random error. The R-squared value of 0.1968 indicates that the model explains approximately 19.68% of the total variation in the response variable. This suggests that the reduced linear model has a limited ability to explain the variation in the data.</p>
+        <p>Equation (3) relates the response variable (elongation tensile strength at non-proportional elongation) to the factor B-LW (layer width). The coefficient accompanying the factor indicates the magnitude and direction of its impact on the response variable. A positive coefficient suggests a positive effect on the response variable, while a negative coefficient indicates a negative effect.
+        <disp-formula>(Elongation Tensile Strength at Non-proportional Elongation)<sup>0.81</sup> = + 5.69899 − 3.62634 × LW<label>(3)</label></disp-formula></p>
+        <p>In the Box-Cox plot (<xref ref-type="fig" rid="machines-11-00950-f008">Figure 8</xref>a), the response variable is transformed for different lambda values. Optimal lambda value selection aims to maximize linearity and normality in the relationship. The analysis shows that as B:LW is increased, there is a reduction in the Elongation Tensile Strength at Non-proportional Elongation. By examining the Box-Cox plot, the most appropriate lambda value can be determined to achieve a more linear relationship and enhance the model’s fit.</p>
+        <p>The surface plot (<xref ref-type="fig" rid="machines-11-00950-f008">Figure 8</xref>b) presents a visual representation of how the Elongation Tensile Strength at Non-proportional Elongation changes as B:LW increases. It illustrates the variation in the response across different levels of B:LW. The surface plot allows observation of the direction and magnitude of the response’s change with increasing B:LW, indicating that an increase in B:LW is associated with a decrease in the Elongation Tensile Strength at Non-proportional Elongation. The combined insights from the Box-Cox plot and surface plot indicate that the Elongation Tensile Strength at Non-proportional Elongation is affected by the increase in B:LW. If necessary, applying the Box-Cox transformation can further improve linearity and normality, enhancing the accuracy and reliability of the model.</p>
+      </sec>
+      <sec id="sec3dot5-machines-11-00950">
+        <title>3.5. Elongation at Break at Non-Proportional Elongation</title>
+        <p>The ANOVA <xref ref-type="table" rid="machines-11-00950-t008">Table 8</xref> for the Response Surface 2FI model provides insights into the significance of the model and its individual factors. The table displays the sums of squares, degrees of freedom, mean squares, F-values, and <italic>p</italic>-values for each source. In this case, the model as a whole does not show a significant effect on the response variable, as indicated by the <italic>p</italic>-value of 0.2429. This suggests that the 2FI model may not be a good fit for the data, and it does not explain a significant portion of the variation in the response variable. Analyzing the individual factors, A-IP (infill percentages), B-LW (layer width), and AB (interaction between infill percentages and layer width) do not show significant effects on the response variable, as indicated by their respective <italic>p</italic>-values of 0.4257, 0.1417, and 0.2207. This suggests that these factors may not have a significant impact on the response variable based on this model. The residual sum of squares represents the variation in the response variable that is not accounted for by the model. The lack of fit sum of squares compares the model’s fit to the replicated data. In this case, the lack of fit is not significant with a <italic>p</italic>-value of 0.7909. This indicates that the 2FI model adequately captures the variation in the data, and the remaining variation can be attributed to random error. The R-squared value of 0.1847 indicates that the model explains approximately 18.47% of the total variation in the response variable. This suggests that the 2FI model has a moderate ability to explain the variation in the data and the previous research studies also confirmed [<xref ref-type="bibr" rid="B48-machines-11-00950">48</xref>].</p>
+        <p>The equation provided relates the response variable (elongation at break at non-proportional elongation) to the factors A-IP (infill percentages), B-LW (layer width), and their interaction term AB. The coefficients accompanying each factor indicate the magnitude and direction of their impact on the response variable. Positive coefficients suggest a positive effect on the response variable, while negative coefficients indicate a negative effect (Equation (4)).
+        <disp-formula>(Elongation at Break at Non-proportional Elongation)<sup>0.8</sup> = −7.14477 + 0.52254 × IP + 16.44353 × LW − 0.71840 × IP × LW <label>(4)</label></disp-formula></p>
+        <p>The perturbation analysis was conducted to investigate the effects of varying the input variables A:IP and B:WL on the response variable Elongation at Break at Non-proportional Elongation (<xref ref-type="fig" rid="machines-11-00950-f009">Figure 9</xref>a). By systematically perturbing the levels of A:IP and B:WL while keeping other factors constant, the sensitivity of the response to changes in these variables was assessed. The analysis reveals that increasing A:IP and decreasing B:WL have a significant impact on reducing the Elongation at Break at Non-proportional Elongation. As A:IP increases, and B:WL decreases, the response variable shows a consistent decrease. This indicates that higher levels of A:IP and lower levels of B:WL result in a decreased ability of the material to elongate before reaching the point of breakage.</p>
+        <p>The surface plot provides a visual representation of how the Elongation at Break at Non-proportional Elongation changes with varying levels of A:IP and B:WL. The plot shows a downward trend as A:IP increases and B:WL decreases, indicating a decrease in the Elongation at Break at Non-proportional Elongation. The surface plot displays a contoured surface that represents the response variable as a function of the two input variables. It allows us to observe the combined effects of A:IP and B:WL on the Elongation at Break at Non-proportional Elongation. The plot demonstrates that higher A:IP and lower B:WL values lead to a reduced Elongation at Break at Non-proportional Elongation (<xref ref-type="fig" rid="machines-11-00950-f009">Figure 9</xref>b).</p>
+      </sec>
+      <sec id="sec3dot6-machines-11-00950">
+        <title>3.6. Tensile Extension at Tensile Strength</title>
+        <p>The ANOVA <xref ref-type="table" rid="machines-11-00950-t009">Table 9</xref> for the Response Surface 2FI model provides insights into the significance of the model and its individual factors. The table displays the sums of squares, degrees of freedom, mean squares, F-values, and <italic>p</italic>-values for each source. In this case, the model as a whole does not show a significant effect on the response variable, as indicated by the <italic>p</italic>-value of 0.0889. This suggests that the 2FI model may not be a good fit for the data, and it does not explain a significant portion of the variation in the response variable. Analyzing the individual factors, A-IP (infill percentages) and AB (interaction between infill percentages and layer width) do not show significant effects on the response variable, as indicated by their respective <italic>p</italic>-values of 0.5409 and 0.3357. This suggests that these factors may not have a significant impact on the response variable based on this model. However, the factor B-LW (layer width) does show a significant effect on the response variable, as indicated by its <italic>p</italic>-value of 0.0234. This suggests that layer width may have a significant impact on the response variable based on this model. The residual sum of squares represents the variation in the response variable that is not accounted for by the model. The lack of fit sum of squares compares the model’s fit to the replicated data. In this case, the lack of fit is not significant with a <italic>p</italic>-value of 0.4656. This indicates that the 2FI model adequately captures the variation in the data, and the remaining variation can be attributed to random error. The R-squared value of 0.4055 indicates that the model explains approximately 40.55% of the total variation in the response variable.</p>
+        <p>Equation (5) provided relates the response variable (tensile extension at tensile strength + 5.11) to the factors A-IP, B-LW, and their interaction term AB. The coefficients accompanying each factor indicate the magnitude and direction of their impact on the response variable. Positive coefficients suggest a positive effect on the response variable, while negative coefficients indicate a negative effect.
+        <disp-formula>(Tensile extension at Tensile Strength + 5.11)<sup>3</sup> = −473.17680 + 182.21420 × IP + 3470.22079 × LW − 250.22556 × IP × LW <label>(5)</label></disp-formula></p>
+        <p><xref ref-type="fig" rid="machines-11-00950-f010">Figure 10</xref> illustrates the relationship between the input variables B:LW and A:IP and their impact on the response variable Tensile extension at Tensile Strength. The contour plot showcases the contours of Tensile extension at Tensile Strength with varying levels of B:LW and A:IP. The contour lines connect points of equal Tensile extension at Tensile Strength, allowing us to visualize the interaction between the two input variables and the resulting response [<xref ref-type="bibr" rid="B49-machines-11-00950">49</xref>].</p>
+        <p>From the contour plot, it can be observed that increasing both B:LW and A:IP leads to a reduction in Tensile extension at Tensile Strength. The contour lines are more closely spaced and exhibit a downward trend as the levels of B:LW and A:IP increase. This indicates that higher values of B:LW and A:IP result in a decrease in the Tensile extension at Tensile Strength. The surface plot provides a three-dimensional representation of the relationship between B:LW, A:IP, and Tensile extension at Tensile Strength. It allows us to visualize the response variable as a function of the two input variables in a more detailed manner. The surface plot reveals a clear downward trend as both B:LW and A:IP increase. As B:LW increases along the <italic>x</italic>-axis and A:IP increases along the <italic>y</italic>-axis, the surface plot demonstrates a decreasing trend in Tensile extension at Tensile Strength. The surface becomes progressively lower as the values of B:LW and A:IP increase, indicating a reduction in Tensile extension at Tensile Strength.</p>
+      </sec>
+      <sec id="sec3dot7-machines-11-00950">
+        <title>3.7. Tensile Strain at Yield</title>
+        <p>The ANOVA <xref ref-type="table" rid="machines-11-00950-t010">Table 10</xref> for the Response Surface 2FI model provides insights into the significance of the model and its individual factors. The table displays the sums of squares, degrees of freedom, mean squares, F-values, and <italic>p</italic>-values for each source. In this case, the model as a whole does not show a significant effect on the response variable, as indicated by the <italic>p</italic>-value of 0.1259. This suggests that the 2FI model may not be a good fit for the data, and it does not explain a significant portion of the variation in the response variable [<xref ref-type="bibr" rid="B50-machines-11-00950">50</xref>]. Analyzing the individual factors, A-IP (infill percentages) and AB (interaction between infill percentages and layer width) do not show significant effects on the response variable, as indicated by their respective <italic>p</italic>-values of 0.4786 and 0.2570. This suggests that these factors may not have a significant impact on the response variable based on this model. However, the factor B-LW (layer width) does show a significant effect on the response variable, as indicated by its <italic>p</italic>-value of 0.0439. This suggests that layer width may have a significant impact on the response variable based on this model. The residual sum of squares represents the variation in the response variable that is not accounted for by the model. The lack of fit sum of squares compares the model’s fit to the replicated data. In this case, the lack of fit is not significant with a <italic>p</italic>-value of 0.6611. This indicates that the 2FI model adequately captures the variation in the data, and the remaining variation can be attributed to random error. The adj R-Squared value of 0.3379 indicates that the model explains approximately 33.79% of the total variation in the response variable. This suggests that the 2FI model has a moderate ability to explain the variation in the data.</p>
+        <p>Equation (6) provided relates the response variable (tensile strain at yield + 0.10) to the factors A-IP, B-LW, and their interaction term AB. The coefficients accompanying each factor indicate the magnitude and direction of their impact on the response variable. Positive coefficients suggest a positive effect on the response variable, while negative coefficients indicate a negative effect.
+        <disp-formula>(Tensile strain at Yield + 0.10)<sup>3</sup> = −1.10376 × 10<sup>−3</sup> + 2.19006 × 10<sup>−4</sup> × IP+5.55662 × 10<sup>−3</sup> × LW − 3.00017 × 10<sup>−4</sup> × IP × LW <label>(6)</label></disp-formula></p>
+        <p><xref ref-type="fig" rid="machines-11-00950-f011">Figure 11</xref> presents a detailed analysis of the relationship between the input variables B:LW and A:IP and their impact on the response variable Tensile strain at Yield. The figure consists of both a contour plot (a) and a surface plot (b), providing insights into the relationship between the variables. The contour plot displays lines of equal Tensile strain at Yield, connecting regions with similar values of the response variable. By examining the contour lines, Tensile strain at Yield can be influenced by changes in B:LW and A:IP. From the contour plot, it is evident that increasing both B:LW and A:IP leads to a decrease in Tensile strain at Yield. The contour lines are more closely spaced and exhibit a downward trend as B:LW and A:IP values increase. This implies that higher values of B:LW and A:IP result in reduced Tensile strain at Yield.</p>
+        <p>The surface plot provides a three-dimensional representation of the relationship between B:LW, A:IP, and Tensile strain at Yield. It allows us to visualize the response variable as a function of the two input variables more comprehensively. The surface plot demonstrates a clear downward trend as B:LW and A:IP increase. As B:LW increases along the <italic>x</italic>-axis and A:IP increases along the <italic>y</italic>-axis, the surface plot reveals a decreasing pattern in Tensile strain at Yield. The surface becomes progressively lower as the values of B:LW and A:IP increase, indicating a reduction in Tensile strain at Yield.</p>
+      </sec>
+    </sec>
+    <sec id="sec4-machines-11-00950">
+      <title>4. Optimisation</title>
+      <p>The provided <xref ref-type="table" rid="machines-11-00950-t011">Table 11</xref> presents the optimisation results for the previous parameters based on given constraints. Each row represents a different solution with specific values for the factors: IP (infill percentages), LW (layer width), Weight, Modulus, Elongation Tensile Strength at Non-proportional Elongation, Elongation at Break at Non-proportional Elongation, Tensile extension at Tensile Strength, and Tensile strain at Yield. The “Goal” column specifies the optimisation goal for each factor, whether it is to minimize or maximize its value. The “Limit” columns define the lower and upper limits within which each factor must fall. The “Weight” columns assign weights to each factor to reflect their relative importance in the optimisation process. The “Importance” column indicates the overall importance of each factor on a scale of 1 to 3. The “Desirability” column represents the desirability of each solution based on the optimisation criteria and constraints. The values range from 0 to 1, where higher values indicate more desirable solutions. The “Selected” label denotes the solution that has been chosen as the optimal solution based on the given criteria.</p>
+      <p>The “Desirability” column represents the desirability of each solution based on the optimisation criteria and constraints (<xref ref-type="table" rid="machines-11-00950-t012">Table 12</xref>). The values range from 0 to 1, where higher values indicate more desirable solutions. The “Selected” label denotes the solution that has been chosen as the optimal solution based on the given criteria.</p>
+      <p>Analyzing the solutions, Solution 1 is selected as the optimal solution with an infill percentage (IP) of 40, a layer width (LW) of 0.6, a weight of 8.514, a tensile extension at a tensile strength of 8.960, and a tensile strain at a yield of 0.055 (<xref ref-type="fig" rid="machines-11-00950-f012">Figure 12</xref>).</p>
+    </sec>
+    <sec id="sec5-machines-11-00950" sec-type="conclusions">
+      <title>5. Conclusions</title>
+      <p>Response Surface Methodology (RSM) effectively uncovers complex relationships between variables. It employs perturbation plots, surface plots, and Box-Cox plots to reveal variable sensitivity. This analysis identifies critical factors, optimizes material properties, and informs decisions for improved system performance. The study combines experimental data and statistical analysis to create predictive models for future optimisations and design enhancements. In summary, our findings lead to these conclusions:</p>
+      <list list-type="order">
+        <list-item>
+          <p>Higher infill percentages lead to increased modulus and stiffness, while thinner layer widths enhance tensile strength and rigidity.</p>
+        </list-item>
+        <list-item>
+          <p>Response Surface Methodology (RSM) and Box-Cox transformation improved model accuracy and linearity.</p>
+        </list-item>
+        <list-item>
+          <p>Elongation Tensile Strength at Non-proportional Elongation decreased with higher B-LW and lower A-IP.</p>
+        </list-item>
+        <list-item>
+          <p>The layer width decreases and the infill percentage increases, the material’s ability to elongate before reaching the point of breakage decreases.</p>
+        </list-item>
+        <list-item>
+          <p>Increasing B:LW and A:IP led to a reduction in the corresponding responses. This observation implies that higher values of layer width and infill percentage contribute to a decrease in the tensile extension at the point of tensile strength and the material’s strain at yield.</p>
+        </list-item>
+        <list-item>
+          <p>Featuring a 40% infill percentage and 0.6 mm layer width, emerged as the optimal choice based on the given optimisation criteria and constraints. This particular combination of A:IP and B:LW resulted in a favourable balance of mechanical properties, including modulus, tensile strength, and elongation.</p>
+        </list-item>
+      </list>
+    </sec>
+  </body>
+  <ref-list>
+      <title>References</title>
+      <ref id="B1-machines-11-00950">
+        <label>1.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mazzanti</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Malagutti</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Mollica</surname>
+              <given-names>F.</given-names>
+            </name>
+          </person-group>
+          <article-title>FDM 3D Printing of Polymers Containing Natural Fillers: A Review of their Mechanical Properties</article-title>
+          <source>Polymers</source>
+          <year>2019</year>
+          <volume>11</volume>
+          <elocation-id>1094</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym11071094</pub-id>
+          <pub-id pub-id-type="pmid">31261607</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B2-machines-11-00950">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cano-Vicent</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Tambuwala</surname>
+              <given-names>M.M.</given-names>
+            </name>
+            <name>
+              <surname>Hassan</surname>
+              <given-names>S.S.</given-names>
+            </name>
+            <name>
+              <surname>Barh</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Aljabali</surname>
+              <given-names>A.A.A.</given-names>
+            </name>
+            <name>
+              <surname>Birkett</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Arjunan</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Serrano-Aroca</surname>
+              <given-names>Á.</given-names>
+            </name>
+          </person-group>
+          <article-title>Fused deposition modelling: Current status, methodology, applications and future prospects</article-title>
+          <source>Addit. Manuf.</source>
+          <year>2021</year>
+          <volume>47</volume>
+          <fpage>102378</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.addma.2021.102378</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B3-machines-11-00950">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ahmad</surname>
+              <given-names>M.N.</given-names>
+            </name>
+            <name>
+              <surname>Ishak</surname>
+              <given-names>M.R.</given-names>
+            </name>
+            <name>
+              <surname>Taha</surname>
+              <given-names>M.M.</given-names>
+            </name>
+            <name>
+              <surname>Mustapha</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Leman</surname>
+              <given-names>Z.</given-names>
+            </name>
+          </person-group>
+          <article-title>A Review of Natural Fiber-Based Filaments for 3D Printing: Filament Fabrication and Characterization</article-title>
+          <source>Materials</source>
+          <year>2023</year>
+          <volume>16</volume>
+          <elocation-id>4052</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/ma16114052</pub-id>
+          <pub-id pub-id-type="pmid">37297184</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B4-machines-11-00950">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Radzuan</surname>
+              <given-names>N.A.M.</given-names>
+            </name>
+            <name>
+              <surname>Khalid</surname>
+              <given-names>N.N.</given-names>
+            </name>
+            <name>
+              <surname>Foudzi</surname>
+              <given-names>F.M.</given-names>
+            </name>
+            <name>
+              <surname>Royan</surname>
+              <given-names>N.R.R.</given-names>
+            </name>
+            <name>
+              <surname>Sulong</surname>
+              <given-names>A.B.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mechanical Analysis of 3D Printed Polyamide Composites under Different Filler Loadings</article-title>
+          <source>Polymers</source>
+          <year>2023</year>
+          <volume>15</volume>
+          <elocation-id>1846</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym15081846</pub-id>
+          <pub-id pub-id-type="pmid">37111993</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B5-machines-11-00950">
+        <label>5.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ehrmann</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Ehrmann</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Investigation of the Shape-Memory Properties of 3D Printed PLA Structures with Different Infills</article-title>
+          <source>Polymers</source>
+          <year>2021</year>
+          <volume>13</volume>
+          <elocation-id>164</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym13010164</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B6-machines-11-00950">
+        <label>6.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Sandanamsamy</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Harun</surname>
+              <given-names>W.S.W.</given-names>
+            </name>
+            <name>
+              <surname>Ishak</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Romlay</surname>
+              <given-names>F.R.M.</given-names>
+            </name>
+            <name>
+              <surname>Kadirgama</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Ramasamy</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Idris</surname>
+              <given-names>S.R.A.</given-names>
+            </name>
+            <name>
+              <surname>Tsumori</surname>
+              <given-names>F.</given-names>
+            </name>
+          </person-group>
+          <article-title>A comprehensive review on fused deposition modelling of polylactic acid</article-title>
+          <source>Progress in Additive Manufacturing</source>
+          <publisher-name>Springer</publisher-name>
+          <publisher-loc>Berlin/Heidelberg, Germany</publisher-loc>
+          <year>2022</year>
+          <pub-id pub-id-type="doi">10.1007/s40964-022-00356-w</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B7-machines-11-00950">
+        <label>7.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lyu</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Guo</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Ji</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Shi</surname>
+              <given-names>X.</given-names>
+            </name>
+          </person-group>
+          <article-title>Flexibility of Diels-Alder reversible covalent bonds in fused deposition modeling 3D printing: Bonding and de-bonding</article-title>
+          <source>Polymer</source>
+          <year>2023</year>
+          <volume>266</volume>
+          <fpage>125637</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.polymer.2022.125637</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B8-machines-11-00950">
+        <label>8.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Sharma</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Rai</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Fused deposition modelling (FDM) based 3D &amp; 4D Printing: A state of art review</article-title>
+          <source>Mater. Today Proc.</source>
+          <year>2022</year>
+          <volume>62</volume>
+          <fpage>367</fpage>
+          <lpage>372</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.matpr.2022.03.679</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B9-machines-11-00950">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mishra</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Negi</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Kar</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>FDM-based additive manufacturing of recycled thermoplastics and associated composites</article-title>
+          <source>J. Mater. Cycles Waste Manag.</source>
+          <year>2023</year>
+          <volume>25</volume>
+          <fpage>758</fpage>
+          <lpage>784</lpage>
+          <pub-id pub-id-type="doi">10.1007/s10163-022-01588-2</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B10-machines-11-00950">
+        <label>10.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rajendran</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Palani</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Kanakaraj</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Shanmugam</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Veerasimman</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Gądek</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Korniejenko</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Marimuthu</surname>
+              <given-names>U.</given-names>
+            </name>
+          </person-group>
+          <article-title>Metal and Polymer Based Composites Manufactured Using Additive Manufacturing—A Brief Review</article-title>
+          <source>Polymers</source>
+          <year>2023</year>
+          <volume>15</volume>
+          <elocation-id>2564</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym15112564</pub-id>
+          <pub-id pub-id-type="pmid">37299364</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B11-machines-11-00950">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gibson</surname>
+              <given-names>I.J.</given-names>
+            </name>
+            <name>
+              <surname>Ashby</surname>
+              <given-names>F.</given-names>
+            </name>
+          </person-group>
+          <article-title>The mechanics of three-dimensional cellular materials</article-title>
+          <source>Proc. R. Soc. Lond. A Math. Phys. Sci.</source>
+          <year>1982</year>
+          <volume>382</volume>
+          <fpage>43</fpage>
+          <lpage>59</lpage>
+          <pub-id pub-id-type="doi">10.1098/rspa.1982.0088</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B12-machines-11-00950">
+        <label>12.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Kalita</surname>
+              <given-names>S.J.</given-names>
+            </name>
+            <name>
+              <surname>Bose</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Hosick</surname>
+              <given-names>H.L.</given-names>
+            </name>
+            <name>
+              <surname>Bandyopadhyay</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Development of controlled porosity polymer-ceramic composite scaffolds via fused deposition modeling</article-title>
+          <source>Mater. Sci. Eng. C</source>
+          <year>2003</year>
+          <volume>23</volume>
+          <fpage>611</fpage>
+          <lpage>620</lpage>
+          <pub-id pub-id-type="doi">10.1016/S0928-4931(03)00052-3</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B13-machines-11-00950">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Drummer</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Cifuentes-Cuéllar</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Rietzel</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <article-title>Suitability of PLA/TCP for fused deposition modeling</article-title>
+          <source>Rapid Prototyp. J.</source>
+          <year>2012</year>
+          <volume>18</volume>
+          <fpage>500</fpage>
+          <lpage>507</lpage>
+          <pub-id pub-id-type="doi">10.1108/13552541211272045</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B14-machines-11-00950">
+        <label>14.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Suzdaltsev</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Rakhmanova</surname>
+              <given-names>O.</given-names>
+            </name>
+          </person-group>
+          <article-title>Special Issue on Metal-Based Composite Materials: Preparation, Structure, Properties and Applications</article-title>
+          <source>Appl. Sci.</source>
+          <year>2023</year>
+          <volume>13</volume>
+          <elocation-id>4799</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/app13084799</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B15-machines-11-00950">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mierzwiński</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Łach</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Gądek</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Lin</surname>
+              <given-names>W.-T.</given-names>
+            </name>
+            <name>
+              <surname>Tran</surname>
+              <given-names>D.H.</given-names>
+            </name>
+            <name>
+              <surname>Korniejenko</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <article-title>A brief overview of the use of additive manufacturing of con-create materials in construction</article-title>
+          <source>Acta Innov.</source>
+          <year>2023</year>
+          <volume>48</volume>
+          <fpage>22</fpage>
+          <lpage>37</lpage>
+          <pub-id pub-id-type="doi">10.32933/ActaInnovations.48.2</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B16-machines-11-00950">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Monaldo</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Ricci</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Marfia</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mechanical properties of 3D printed polylactic acid elements: Experimental and numerical insights</article-title>
+          <source>Mech. Mater.</source>
+          <year>2023</year>
+          <volume>177</volume>
+          <fpage>104551</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.mechmat.2022.104551</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B17-machines-11-00950">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Suteja</surname>
+              <given-names>T.J.</given-names>
+            </name>
+            <name>
+              <surname>Soesanti</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mechanical Properties of 3D Printed Polylactic Acid Product for Various Infill Design Parameters: A Review</article-title>
+          <source>J. Phys. Conf. Ser.</source>
+          <year>2020</year>
+          <volume>1569</volume>
+          <fpage>042010</fpage>
+          <pub-id pub-id-type="doi">10.1088/1742-6596/1569/4/042010</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B18-machines-11-00950">
+        <label>18.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Scaffaro</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Citarrella</surname>
+              <given-names>M.C.</given-names>
+            </name>
+            <name>
+              <surname>Gulino</surname>
+              <given-names>E.F.</given-names>
+            </name>
+          </person-group>
+          <article-title>Opuntia Ficus Indica based green composites for NPK fertilizer controlled release produced by compression molding and fused deposition modeling</article-title>
+          <source>Compos. Part A Appl. Sci. Manuf.</source>
+          <year>2022</year>
+          <volume>159</volume>
+          <fpage>107030</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.compositesa.2022.107030</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B19-machines-11-00950">
+        <label>19.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Turner</surname>
+              <given-names>B.N.</given-names>
+            </name>
+            <name>
+              <surname>Strong</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Gold</surname>
+              <given-names>S.A.</given-names>
+            </name>
+          </person-group>
+          <article-title>A review of melt extrusion additive manufacturing processes: I. Process design and modeling</article-title>
+          <source>Rapid Prototyp. J.</source>
+          <year>2014</year>
+          <volume>20</volume>
+          <fpage>192</fpage>
+          <lpage>204</lpage>
+          <pub-id pub-id-type="doi">10.1108/RPJ-01-2013-0012</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B20-machines-11-00950">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Afsharkohan</surname>
+              <given-names>M.S.</given-names>
+            </name>
+            <name>
+              <surname>Dehrooyeh</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Sohrabian</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Vaseghi</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Influence of processing parameters tuning and rheological characterization on improvement of mechanical properties and fabrication accuracy of 3D printed models</article-title>
+          <source>Rapid Prototyp. J.</source>
+          <year>2023</year>
+          <volume>29</volume>
+          <fpage>867</fpage>
+          <lpage>881</lpage>
+          <pub-id pub-id-type="doi">10.1108/RPJ-03-2022-0087</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B21-machines-11-00950">
+        <label>21.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Nakajima</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Fayazbakhsh</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Teshima</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <article-title>Experimental study on tensile properties of 3D printed flexible kirigami specimens</article-title>
+          <source>Addit. Manuf.</source>
+          <year>2020</year>
+          <volume>32</volume>
+          <fpage>101100</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.addma.2020.101100</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B22-machines-11-00950">
+        <label>22.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wang</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Xie</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhao</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Peng</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Rao</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effects of infill characteristics and strain rate on the deformation and failure properties of additively manufactured polyamide-based composite structures</article-title>
+          <source>Results Phys.</source>
+          <year>2020</year>
+          <volume>18</volume>
+          <fpage>103346</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.rinp.2020.103346</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B23-machines-11-00950">
+        <label>23.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Moradi</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Karamimoghadam</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Meiabadi</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Casalino</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Ghaleeh</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Baby</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Ganapathi</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Jose</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Abdulla</surname>
+              <given-names>M.S.</given-names>
+            </name>
+            <name>
+              <surname>Tallon</surname>
+              <given-names>P.</given-names>
+            </name>
+            <etal/>
+          </person-group>
+          <article-title>Mathematical Modelling of Fused Deposition Modeling (FDM) 3D Printing of Poly Vinyl Alcohol Parts through Statistical Design of Experiments Approach</article-title>
+          <source>Mathematics</source>
+          <year>2023</year>
+          <volume>11</volume>
+          <elocation-id>3022</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/math11133022</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B24-machines-11-00950">
+        <label>24.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rezayat</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Karamimoghadam</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Yazdi</surname>
+              <given-names>M.S.</given-names>
+            </name>
+            <name>
+              <surname>Moradi</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Bodaghi</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Statistical analysis of experimental factors for synthesis of copper oxide and tin oxide for antibacterial applications</article-title>
+          <source>Int. J. Adv. Manuf. Technol.</source>
+          <year>2023</year>
+          <volume>127</volume>
+          <fpage>3017</fpage>
+          <lpage>3030</lpage>
+          <pub-id pub-id-type="doi">10.1007/s00170-023-11728-z</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B25-machines-11-00950">
+        <label>25.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Heidari-Rarani</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Ezati</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Sadeghi</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Badrossamay</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Optimization of FDM process parameters for tensile properties of polylactic acid specimens using Taguchi design of experiment method</article-title>
+          <source>J. Thermoplast. Compos. Mater.</source>
+          <year>2022</year>
+          <volume>35</volume>
+          <fpage>2435</fpage>
+          <lpage>2452</lpage>
+          <pub-id pub-id-type="doi">10.1177/0892705720964560</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B26-machines-11-00950">
+        <label>26.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Jin</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Neuber</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Schmidt</surname>
+              <given-names>H.-W.</given-names>
+            </name>
+          </person-group>
+          <article-title>Tailoring polypropylene for extrusion-based additive manufacturing</article-title>
+          <source>Addit. Manuf.</source>
+          <year>2020</year>
+          <volume>33</volume>
+          <fpage>101101</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.addma.2020.101101</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B27-machines-11-00950">
+        <label>27.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Equbal</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Sood</surname>
+              <given-names>A.K.</given-names>
+            </name>
+            <name>
+              <surname>Equbal</surname>
+              <given-names>M.I.</given-names>
+            </name>
+            <name>
+              <surname>Badruddin</surname>
+              <given-names>I.A.</given-names>
+            </name>
+            <name>
+              <surname>Khan</surname>
+              <given-names>Z.A.</given-names>
+            </name>
+          </person-group>
+          <article-title>RSM based investigation of compressive properties of FDM fabricated part</article-title>
+          <source>CIRP J. Manuf. Sci. Technol.</source>
+          <year>2021</year>
+          <volume>35</volume>
+          <fpage>701</fpage>
+          <lpage>714</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.cirpj.2021.08.004</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B28-machines-11-00950">
+        <label>28.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>El Magri</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>El Mabrouk</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Vaudreuil</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Touhami</surname>
+              <given-names>M.E.</given-names>
+            </name>
+          </person-group>
+          <article-title>Experimental investigation and optimization of printing parameters of 3D printed polyphenylene sulfide through response surface methodology</article-title>
+          <source>J. Appl. Polym. Sci.</source>
+          <year>2021</year>
+          <volume>138</volume>
+          <fpage>49625</fpage>
+          <pub-id pub-id-type="doi">10.1002/app.49625</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B29-machines-11-00950">
+        <label>29.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wickramasinghe</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Do</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Tran</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <article-title>FDM-Based 3D Printing of Polymer and Associated Composite: A Review on Mechanical Properties, Defects and Treatments</article-title>
+          <source>Polymers</source>
+          <year>2020</year>
+          <volume>12</volume>
+          <elocation-id>1529</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym12071529</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B30-machines-11-00950">
+        <label>30.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Tanveer</surname>
+              <given-names>M.Q.</given-names>
+            </name>
+            <name>
+              <surname>Mishra</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Mishra</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Sharma</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effect of infill pattern and infill density on mechanical behaviour of FDM 3D printed Parts—A current review</article-title>
+          <source>Mater. Today Proc.</source>
+          <year>2022</year>
+          <volume>62</volume>
+          <fpage>100</fpage>
+          <lpage>108</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.matpr.2022.02.310</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B31-machines-11-00950">
+        <label>31.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Moradi</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Karamimoghadam</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Meiabadi</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Rasool</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Casalino</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Shamsborhan</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Sebastian</surname>
+              <given-names>P.K.</given-names>
+            </name>
+            <name>
+              <surname>Poulose</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Shaiju</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Rezayat</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Optimizing Layer Thickness and Width for Fused Filament Fabrication of Polyvinyl Alcohol in Three-Dimensional Printing and Support Structures</article-title>
+          <source>Machines</source>
+          <year>2023</year>
+          <volume>11</volume>
+          <fpage>829</fpage>
+          <lpage>844</lpage>
+          <pub-id pub-id-type="doi">10.3390/machines11080844</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B32-machines-11-00950">
+        <label>32.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Patel</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Taufik</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Extrusion-Based Technology in Additive Manufacturing: A Comprehensive Review</article-title>
+          <source>Arab. J. Sci. Eng.</source>
+          <year>2022</year>
+          <volume>140</volume>
+          <fpage>2044</fpage>
+          <lpage>2056</lpage>
+          <pub-id pub-id-type="doi">10.1007/s13369-022-07539-1</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B33-machines-11-00950">
+        <label>33.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Krajangsawasdi</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Blok</surname>
+              <given-names>L.G.</given-names>
+            </name>
+            <name>
+              <surname>Hamerton</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Longana</surname>
+              <given-names>M.L.</given-names>
+            </name>
+            <name>
+              <surname>Woods</surname>
+              <given-names>B.K.S.</given-names>
+            </name>
+            <name>
+              <surname>Ivanov</surname>
+              <given-names>D.S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Fused Deposition Modelling of Fibre Reinforced Polymer Composites: A Parametric Review</article-title>
+          <source>J. Compos. Sci.</source>
+          <year>2021</year>
+          <volume>5</volume>
+          <elocation-id>29</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/jcs5010029</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B34-machines-11-00950">
+        <label>34.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Moncayo-Matute</surname>
+              <given-names>F.P.</given-names>
+            </name>
+            <name>
+              <surname>Vázquez-Silva</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Peña-Tapia</surname>
+              <given-names>P.G.</given-names>
+            </name>
+            <name>
+              <surname>Torres-Jara</surname>
+              <given-names>P.B.</given-names>
+            </name>
+            <name>
+              <surname>Moya-Loaiza</surname>
+              <given-names>D.P.</given-names>
+            </name>
+            <name>
+              <surname>Viloria-Ávila</surname>
+              <given-names>T.J.</given-names>
+            </name>
+          </person-group>
+          <article-title>Finite Element Analysis of Patient-Specific 3D-Printed Cranial Implant Manufactured with PMMA and PEEK: A Mechanical Comparative Study</article-title>
+          <source>Polymers</source>
+          <year>2023</year>
+          <volume>15</volume>
+          <elocation-id>3620</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym15173620</pub-id>
+          <pub-id pub-id-type="pmid">37688247</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B35-machines-11-00950">
+        <label>35.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Chalgham</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Ehrmann</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Wickenkamp</surname>
+              <given-names>I.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mechanical Properties of FDM Printed PLA Parts before and after Thermal Treatment</article-title>
+          <source>Polymers</source>
+          <year>2021</year>
+          <volume>13</volume>
+          <elocation-id>1239</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym13081239</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B36-machines-11-00950">
+        <label>36.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Portoacă</surname>
+              <given-names>A.I.</given-names>
+            </name>
+            <name>
+              <surname>Ripeanu</surname>
+              <given-names>R.G.</given-names>
+            </name>
+            <name>
+              <surname>Dini</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Tănase</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Optimization of 3D Printing Parameters for Enhanced Surface Quality and Wear Resistance</article-title>
+          <source>Polymers</source>
+          <year>2023</year>
+          <volume>15</volume>
+          <elocation-id>3419</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym15163419</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B37-machines-11-00950">
+        <label>37.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Pepelnjak</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Stojšić</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Sevšek</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Movrin</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Milutinović</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Influence of Process Parameters on the Characteristics of Additively Manufactured Parts Made from Advanced Biopolymers</article-title>
+          <source>Polymers</source>
+          <year>2023</year>
+          <volume>15</volume>
+          <elocation-id>716</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym15030716</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B38-machines-11-00950">
+        <label>38.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Susmel</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Berto</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Hu</surname>
+              <given-names>Z.</given-names>
+            </name>
+          </person-group>
+          <article-title>The Strain energy density to estimate lifetime of notched components subjected to variable amplitude fatigue loading</article-title>
+          <source>Frat. Integrità Strutt.</source>
+          <year>2018</year>
+          <volume>13</volume>
+          <fpage>383</fpage>
+          <lpage>393</lpage>
+          <pub-id pub-id-type="doi">10.3221/IGF-ESIS.47.28</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B39-machines-11-00950">
+        <label>39.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Pertuz-Comas</surname>
+              <given-names>A.D.</given-names>
+            </name>
+            <name>
+              <surname>Díaz</surname>
+              <given-names>J.G.</given-names>
+            </name>
+            <name>
+              <surname>Meneses-Duran</surname>
+              <given-names>O.J.</given-names>
+            </name>
+            <name>
+              <surname>Niño-Álvarez</surname>
+              <given-names>N.Y.</given-names>
+            </name>
+            <name>
+              <surname>León-Becerra</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <article-title>Flexural Fatigue in a Polymer Matrix Composite Material Reinforced with Continuous Kevlar Fibers Fabricated by Additive Manufacturing</article-title>
+          <source>Polymers</source>
+          <year>2022</year>
+          <volume>14</volume>
+          <elocation-id>3586</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym14173586</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B40-machines-11-00950">
+        <label>40.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rezayat</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Moradi</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Mateo</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Nanosecond pulsed laser surface processing of AISI 301LN steel: Effect on surface topography and mechanical properties</article-title>
+          <source>Int. J. Adv. Manuf. Technol.</source>
+          <year>2023</year>
+          <volume>128</volume>
+          <fpage>3025</fpage>
+          <lpage>3040</lpage>
+          <pub-id pub-id-type="doi">10.1007/s00170-023-12120-7</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B41-machines-11-00950">
+        <label>41.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Raj</surname>
+              <given-names>S.A.</given-names>
+            </name>
+            <name>
+              <surname>Muthukumaran</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Jayakrishna</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <article-title>A Case Study of 3D Printed PLA and Its Mechanical Properties</article-title>
+          <source>Mater. Today Proc.</source>
+          <year>2018</year>
+          <volume>5</volume>
+          <fpage>11219</fpage>
+          <lpage>11226</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.matpr.2018.01.146</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B42-machines-11-00950">
+        <label>42.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Travieso-Rodriguez</surname>
+              <given-names>J.A.</given-names>
+            </name>
+            <name>
+              <surname>Jerez-Mesa</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Llumà</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Traver-Ramos</surname>
+              <given-names>O.</given-names>
+            </name>
+            <name>
+              <surname>Gomez-Gras</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Rovira</surname>
+              <given-names>J.J.R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mechanical Properties of 3D-Printing Polylactic Acid Parts subjected to Bending Stress and Fatigue Testing</article-title>
+          <source>Materials</source>
+          <year>2019</year>
+          <volume>12</volume>
+          <elocation-id>3859</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/ma12233859</pub-id>
+          <pub-id pub-id-type="pmid">31766653</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B43-machines-11-00950">
+        <label>43.</label>
+        <element-citation publication-type="web">
+          <article-title>ASTM Standards, Standard Test Method for Tensile Properties of Plastics, ASTM International, PA, USA</article-title>
+          <year>2012</year>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.astm.org/d0638-03.html" ext-link-type="uri">https://www.astm.org/d0638-03.html</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2023-08-21">(accessed on 21 August 2023)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B44-machines-11-00950">
+        <label>44.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Woigk</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Fuentes</surname>
+              <given-names>C.A.</given-names>
+            </name>
+            <name>
+              <surname>Rion</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Hegemann</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>van Vuure</surname>
+              <given-names>A.W.</given-names>
+            </name>
+            <name>
+              <surname>Dransfeld</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Masania</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <article-title>Interface properties and their effect on the mechanical performance of flax fibre thermoplastic composites</article-title>
+          <source>Compos. Part A Appl. Sci. Manuf.</source>
+          <year>2019</year>
+          <volume>122</volume>
+          <fpage>8</fpage>
+          <lpage>17</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.compositesa.2019.04.015</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B45-machines-11-00950">
+        <label>45.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Nelson</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Kelly</surname>
+              <given-names>C.N.</given-names>
+            </name>
+            <name>
+              <surname>Gall</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effect of stress state on the mechanical behavior of 3D printed porous Ti6Al4V scaffolds produced by laser powder bed fusion</article-title>
+          <source>Mater. Sci. Eng. B</source>
+          <year>2022</year>
+          <volume>286</volume>
+          <fpage>116013</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.mseb.2022.116013</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B46-machines-11-00950">
+        <label>46.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Shanmugam</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Rajendran</surname>
+              <given-names>D.J.J.</given-names>
+            </name>
+            <name>
+              <surname>Babu</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Rajendran</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Veerasimman</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Marimuthu</surname>
+              <given-names>U.</given-names>
+            </name>
+            <name>
+              <surname>Singh</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Das</surname>
+              <given-names>O.</given-names>
+            </name>
+            <name>
+              <surname>Neisiany</surname>
+              <given-names>R.E.</given-names>
+            </name>
+            <name>
+              <surname>Hedenqvist</surname>
+              <given-names>M.S.</given-names>
+            </name>
+            <etal/>
+          </person-group>
+          <article-title>The mechanical testing and performance analysis of polymer-fibre composites prepared through the additive manufacturing</article-title>
+          <source>Polym. Test</source>
+          <year>2021</year>
+          <volume>93</volume>
+          <fpage>106925</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.polymertesting.2020.106925</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B47-machines-11-00950">
+        <label>47.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Vamshinath</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Kumar</surname>
+              <given-names>N.N.</given-names>
+            </name>
+            <name>
+              <surname>Kumar</surname>
+              <given-names>R.T.</given-names>
+            </name>
+            <name>
+              <surname>Nagaraju</surname>
+              <given-names>D.S.</given-names>
+            </name>
+            <name>
+              <surname>Sateesh</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Subbaiah</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Analysis of the effect of the process parameters on the mechanical strength of 3D printed and adhesively bonded PETG single lap joint</article-title>
+          <source>Mater. Today Proc.</source>
+          <year>2022</year>
+          <volume>62</volume>
+          <fpage>4509</fpage>
+          <lpage>4514</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.matpr.2022.04.950</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B48-machines-11-00950">
+        <label>48.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Dutra</surname>
+              <given-names>T.A.</given-names>
+            </name>
+            <name>
+              <surname>Ferreira</surname>
+              <given-names>R.T.L.</given-names>
+            </name>
+            <name>
+              <surname>Resende</surname>
+              <given-names>H.B.</given-names>
+            </name>
+            <name>
+              <surname>Blinzler</surname>
+              <given-names>B.J.</given-names>
+            </name>
+            <name>
+              <surname>Larsson</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Expanding Puck and Schürmann Inter Fiber Fracture Criterion for Fiber Reinforced Thermoplastic 3D-Printed Composite Materials</article-title>
+          <source>Materials</source>
+          <year>2020</year>
+          <volume>13</volume>
+          <elocation-id>1653</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/ma13071653</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B49-machines-11-00950">
+        <label>49.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Sheoran</surname>
+              <given-names>A.J.</given-names>
+            </name>
+            <name>
+              <surname>Kumar</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <article-title>Fused Deposition modeling process parameters optimization and effect on mechanical properties and part quality: Review and reflection on present research</article-title>
+          <source>Mater. Today Proc.</source>
+          <year>2020</year>
+          <volume>21</volume>
+          <fpage>1659</fpage>
+          <lpage>1672</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.matpr.2019.11.296</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B50-machines-11-00950">
+        <label>50.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Melenka</surname>
+              <given-names>G.W.</given-names>
+            </name>
+            <name>
+              <surname>Cheung</surname>
+              <given-names>B.K.O.</given-names>
+            </name>
+            <name>
+              <surname>Schofield</surname>
+              <given-names>J.S.</given-names>
+            </name>
+            <name>
+              <surname>Dawson</surname>
+              <given-names>M.R.</given-names>
+            </name>
+            <name>
+              <surname>Carey</surname>
+              <given-names>J.P.</given-names>
+            </name>
+          </person-group>
+          <article-title>Evaluation and prediction of the tensile properties of continuous fiber-reinforced 3D printed structures</article-title>
+          <source>Compos. Struct.</source>
+          <year>2016</year>
+          <volume>153</volume>
+          <fpage>866</fpage>
+          <lpage>875</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.compstruct.2016.07.018</pub-id>
+        </element-citation>
+      </ref>
+    </ref-list>
+    </artigo>

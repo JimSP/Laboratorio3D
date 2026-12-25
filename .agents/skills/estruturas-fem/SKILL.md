@@ -16,3 +16,5 @@ Confira o retorno de analyze, resíduos, equilíbrio de forças e momentos e um 
 Para paredes, reforços e peças carregadas em uso, consulte [Estrutura e fabricação](references/pecas-fdm.md).
 
 Para embasar uma decisão técnica, consulte só as fichas pertinentes da [biblioteca científica](../validar-engenharia/references/biblioteca.md) (F1, F2 e F5). Confira o nível de leitura antes de atribuir uma conclusão ao artigo.
+
+Para paredes finas use `laboratorio3d.estrutura.cascas(nos, paineis, apoios, forcas, materiais, passos=10)` em [script do projeto](../planejar-ensaios/references/recursos.md). Use mm, MPa e N, nós desde zero, painéis com quatro índices em ordem, espessura e chave de material. O eixo local segue a primeira aresta. Passe dicionários por nó com seis restrições e três componentes de força, respectivamente. Use E e Poisson no caso isotrópico ou as nove constantes de ElasticOrthotropic na convenção do OpenSees com fonte. Não invente constantes ausentes. Confira equilíbrio, refinamento, orientação das camadas e validade da hipótese elástica. A resposta de casca não determina sozinha a carga de ruptura.

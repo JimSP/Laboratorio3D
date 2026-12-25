@@ -11,7 +11,7 @@ Você precisa de Git, Bash e acesso à internet para baixar as dependências aus
 | macOS 15 ou superior, Apple Silicon | Tenha o Docker funcionando ou o Homebrew disponível para instalar o Docker Desktop. |
 | Ubuntu 24.04, x86-64 | Tenha acesso ao APT e ao `sudo` se faltarem pacotes. O usuário precisa ter permissão para executar o Docker. |
 
-A instalação completa desta versão foi testada em macOS com Apple Silicon. O instalador também contempla o Ubuntu indicado. Windows nativo e Macs Intel ficam fora das plataformas previstas.
+A instalação completa desta versão foi testada em macOS com Apple Silicon. A [verificação da instalação em Ubuntu](https://github.com/JimSP/Laboratorio3D/actions/runs/51828790080) cobriu a instalação e repetição da base. As verificações adicionais de engenharia e atendimento desta revisão foram feitas no Mac. Windows nativo e Macs Intel ficam fora das plataformas previstas.
 
 ```bash
 git clone https://github.com/JimSP/Laboratorio3D.git
@@ -92,3 +92,9 @@ Execute na raiz do repositório.
 | Uma skill nova não aparece | Execute o gerador de projeto novamente para o mesmo nome e confira os vínculos em `projetos/meu-projeto/.agents/skills/`. |
 
 O [arquivo de exclusões do Git](../.gitignore) mantém os projetos locais fora do versionamento da infraestrutura. Guarde cópias de segurança dos seus modelos e ensaios separadamente.
+
+## Investigação orientada pelo problema
+
+O [mapa de recursos](../.agents/skills/planejar-ensaios/references/recursos.md) conecta a necessidade, as ferramentas e os limites de cada método. A [biblioteca local](../.agents/skills/validar-engenharia/references/artigos.md) traz textos científicos de acesso aberto, [fichas de engenharia](../.agents/skills/validar-engenharia/references/biblioteca.md) e um [índice de fontes complementares](../.agents/skills/validar-engenharia/references/indice.md). O assistente consulta apenas as seções pertinentes, confere a aplicabilidade e investiga lacunas em fontes originais. Confira os [controles numéricos](../.agents/skills/validar-engenharia/references/controles.md) e os [exemplos de atendimento](atendimento.md).
+
+A preparação de um projeto existente preserva instruções personalizadas. As skills vinculadas recebem as mudanças do laboratório. Ao atualizar uma instalação, compare as instruções locais com o [modelo atual](../ferramentas/projeto.md) e incorpore as orientações ausentes sem substituir regras do projeto.

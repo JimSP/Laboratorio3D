@@ -1,6 +1,6 @@
 # Biblioteca técnica de engenharia
 
-As fichas abaixo são sínteses locais para orientar decisões, inclusive offline. Os títulos dão acesso às publicações. O nível de leitura indica o material conferido, sem presumir acesso ao texto integral. Para extrair coeficientes consulte a seção e as condições da publicação original. O catálogo não redistribui os PDFs.
+As fichas abaixo são sínteses locais para orientar decisões, inclusive offline. Os títulos dão acesso às publicações. O nível de leitura indica o material conferido, sem presumir acesso ao texto integral. Para extrair coeficientes consulte a seção e as condições da publicação original. Veja os [artigos com texto local e licenças](artigos.md). Outras fontes estão no [índice de pesquisa](indice.md).
 
 ## Fabricação, tolerâncias e comportamento do PLA
 
@@ -31,6 +31,18 @@ A montagem estudada relaciona fabricação, ajuste dimensional e força de desli
 ### F5 • Dados do fabricante e método estrutural
 
 [Bambu Lab, PLA Basic, TDS V3.0](https://store.bblcdn.com/s1/default/58b85d0f3db94878854a28fdb8a0006e/Bambu_PLA_Basic_Technical_Data_Sheet.pdf), páginas 2 a 4 verificadas. [Dados e limites de uso](../../materiais-fdm/references/pla-basic.md) e [ensaio estrutural](../../estruturas-fem/references/pecas-fdm.md). A ficha descreve propriedades típicas e o preparo das amostras. Preserve em cada cálculo a distinção entre condições do ensaio, processo fatiado e dados medidos da peça.
+
+### F6 • Tempo, peso e preenchimento
+
+M. Moradi et al., 2023. [Correlation between Infill Percentages, Layer Width, and Mechanical Properties in Fused Deposition Modelling of Poly-Lactic Acid 3D Printing](https://doi.org/10.3390/machines11100950). *Machines*. Método consultado, seção 2. [Texto local](artigos/F6.xml).
+
+Os autores investigaram preenchimento e largura de camada em corpos de tração de PLA numa Ultimaker 3. Verifique como o artigo define largura antes de comparar com altura de camada. Para economizar tempo ou massa, separe a contribuição de trajetórias internas e externas. Meça tempo e quantidade em cada fatiamento e avalie a função mecânica separadamente. Este trabalho não fornece o ajuste ótimo para a máquina do projeto.
+
+### F7 • Padrão de preenchimento e tração
+
+T. D. Harpool et al., 2021. [Evaluation of the Infill Design on the Tensile Response of 3D Printed Polylactic Acid Polymer](https://doi.org/10.3390/ma14092195). *Materials*. Método consultado, seção 2. [Texto local](artigos/F7.xml).
+
+Compare o desenho interno, a massa efetiva e a orientação em relação ao esforço. O ensaio de tração de corpos ASTM D638 não reproduz a flexão de uma tampa ou a concentração de tensão numa abertura. Verifique o caminho da carga e as seções críticas da própria peça.
 
 ## Métodos numéricos, experimentos e incerteza
 
@@ -85,3 +97,9 @@ J. McArthur, 2008. [Aerodynamics of Wings at Low Reynolds Numbers: Boundary Laye
 ### A8 • Equilíbrio e estabilidade
 
 [Cornell, Static Longitudinal Stability and Control](https://courses.cit.cornell.edu/mae5070/StaticLongitudinal.pdf), [MIT, Controls and Stability](https://web.mit.edu/16.00/www/Stability_control.pdf) e [NASA, balanço de forças](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/vector-balance-of-forces-glider/). Notas e material didático consultados. Decida separadamente equilíbrio, tendência restauradora, amortecimento e alcance. [Aplicação à dinâmica](../../fluidos-cfd/references/voo.md).
+
+### A9 • Turbulência de entrada em baixo Reynolds
+
+Zhang et al., 2020. [Aerodynamic Characteristics of Different Airfoils under Varied Turbulence Intensities at Low Reynolds Numbers](https://doi.org/10.3390/app10051706). *Applied Sciences*. Método e comparação numérica consultados, seções 2 a 4. [Texto local](artigos/A9.xml).
+
+O estudo confronta cálculos com dados de referência e varia a turbulência incidente. Se o desempenho mudar com a velocidade, confira Reynolds, transição, intensidade turbulenta e condições do experimento. A análise de perfil não inclui automaticamente rugosidade da impressão ou efeitos de ponta.

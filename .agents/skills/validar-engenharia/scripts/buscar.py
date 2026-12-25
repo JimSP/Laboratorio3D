@@ -1,0 +1,81 @@
+"""Pesquisa local em fichas e textos científicos do laboratório, sem enviar a consulta."""
+import argparse
+from pathlib import Path
+import re
+import unicodedata
+
+from lxml import etree
+
+BASE = Path(__file__).resolve().parents[1] / "references"
+TEMAS = {
+    "F1": "quebra quebrar descola delaminacao interface fratura camadas",
+    "F2": "relaxacao deformacao fluencia tempo carga calor temperatura mola pressao",
+    "F3": "ponte pontes teto canal duto vao cair suporte alca flecha",
+    "F4": "encaixe encaixa folga atrito montagem trava apertado tampa deslizar",
+    "F5": "bambu basic modulo densidade propriedade fabricante",
+    "F6": "demora demorado rapido economizar reduzir tempo leve massa gasto gramas filamento preenchimento velocidade infill fatiamento",
+    "F7": "tracao resistencia resistente padrao preenchimento infill aguenta peso carga",
+    "A9": "turbulencia turbulento escoamento arrasto sustentacao vento transicao reynolds",
+    "A8": "equilibrio centro gravidade voo planador estabilidade estavel cg",
+    "N1": "malha convergencia gci refinamento",
+    "N4": "experimento variaveis interacao fatores incerteza",
+}
+
+
+def termos(texto):
+    s = unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()
+    return set(re.findall(r"[a-z0-9]{2,}", s)) - set(
+        "um com da do de no na em por ao as os que para uma ou como quero este sem minha mais isso".split())
+
+
+def artigos():
+    for arquivo in sorted((BASE/"artigos").glob("*.xml")):
+        raiz = etree.parse(arquivo, etree.XMLParser(no_network=True, resolve_entities=False))
+        yield arquivo.stem, raiz.getroot()
+
+
+def secoes(raiz):
+    for n, sec in enumerate(raiz.findall("body/sec"), 1):
+        yield n, sec.findtext("title"), " ".join("".join(sec.itertext()).split())
+
+
+def buscar(consulta):
+    palavras = termos(consulta)
+    fichas = {}
+    for ficha in (BASE/"biblioteca.md").read_text().split("\n### ")[1:]:
+        codigo = ficha.split()[0]
+        fichas[codigo] = ficha.split("\n## ")[0].strip()
+    locais = dict(artigos())
+    resultados = []
+    for codigo, ficha in fichas.items():
+        pontos = 5*len(palavras & termos(TEMAS.get(codigo, "")))
+        pontos += 3*len(palavras & termos(ficha.splitlines()[0])) + len(palavras & termos(ficha))
+        acesso = "Ficha e links. Verifique o nível de leitura."
+        if codigo in locais:
+            hits = [(len(palavras & termos(t)), n, nome) for n, nome, t in secoes(locais[codigo])]
+            pontos += max(h[0] for h in hits)
+            acesso = "Texto local " + codigo + " | " + " | ".join(f"{n} — {nome.split('. ', 1)[-1]}" for _, n, nome in hits)
+        if pontos:
+            resultados.append((pontos, ficha, acesso))
+    return [f"{f}\n{a}" for _, f, a in sorted(resultados, reverse=True)[:4]]
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("consulta", nargs="+")
+    p.add_argument("--secao", type=int, help="Número da seção de um artigo local")
+    p.add_argument("--inicio", type=int, default=0, help="Posição no texto da seção")
+    a = p.parse_args()
+    if a.secao is None:
+        print("\n\n".join(buscar(" ".join(a.consulta))) or
+              "Sem ficha correspondente. Pesquise uma fonte primária externa.")
+    else:
+        codigo = " ".join(a.consulta).upper()
+        raiz = dict(artigos()).get(codigo)
+        if raiz is None or a.inicio < 0 or not 1 <= a.secao <= len(raiz.findall("body/sec")):
+            p.error("Confira o ID local, a seção e o início.")
+        _, nome, texto = list(secoes(raiz))[a.secao-1]
+        print(raiz.findtext("titulo"), "https://doi.org/"+raiz.get("doi"), nome, sep="\n")
+        print(texto[a.inicio:a.inicio+4000])
+        if len(texto) > a.inicio+4000:
+            print("Continua com --inicio", a.inicio+4000)

@@ -1,0 +1,1025 @@
+<artigo doi="10.3390/app10051706" origem="https://mdpi-res.com/d_attachment/applsci/applsci-10-01706/article_deploy/applsci-10-01706.xml"><autores>Yang Zhang, Zhou Zhou, Kelei Wang, Xu Li</autores><titulo>Aerodynamic Characteristics of Different Airfoils under Varied Turbulence Intensities at Low Reynolds Numbers</titulo><adaptacao>Extrato XML para consulta. Metadados reduzidos. Sem arquivos externos.</adaptacao><permissions xmlns:xlink="http://www.w3.org/1999/xlink">
+        <copyright-statement>© 2020 by the authors.</copyright-statement>
+        <copyright-year>2020</copyright-year>
+        <license license-type="open-access">
+          <license-p>Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (<ext-link ext-link-type="uri" xlink:href="http://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</ext-link>).</license-p>
+        </license>
+      </permissions>
+      <abstract xmlns:mml="http://www.w3.org/1998/Math/MathML">
+        <sec>
+          <title>Featured Application</title>
+          <p>
+            <bold>The study of airfoil affected by the unsteady jet flow of turboelectric distributed propulsion aircraft was conducted, which lays a good foundation for future design of turboelectric distributed propulsion (TeDP) unmanned aerial vehicles (UAVs).</bold>
+          </p>
+        </sec>
+        <sec>
+          <title>Abstract</title>
+          <p>A numerical study was conducted on the influence of turbulence intensity and Reynolds number on the mean topology and transition characteristics of flow separation to provide better understanding of the unsteady jet flow of turboelectric distributed propulsion (TeDP) aircraft. By solving unsteady Reynolds averaged Navier-Stokes (URANS) equation based on C-type structural mesh and <inline-formula><mml:math display="block" id="mm1"><mml:semantics><mml:mrow><mml:mi>γ</mml:mi><mml:mo>-</mml:mo><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula> transition model, the aerodynamic characteristics of the NACA0012 airfoil at different turbulence intensities was calculated and compared with the experimental results, which verifies the reliability of the numerical method. Then, the effects of varied low Reynolds numbers and turbulence intensities on the aerodynamic performance of NACA0012 and SD7037 were investigated. The results show that higher turbulence intensity or Reynolds number leads to more stable airfoil aerodynamic performance, larger stalling angle, and earlier transition with a different mechanism. The generation and evolution of the laminar separation bubble (LSB) are closely related to Reynolds number, and it would change the effective shape of the airfoil, having a big influence on the airfoil’s aerodynamic characteristics. Compared with the symmetrical airfoil, the low-Reynolds-number airfoil can delay the occurrence of flow separation and produce more lift in the same conditions, which provides guidance for further airfoil design under TeDP jet flow.</p>
+        </sec>
+      </abstract>
+      <body xmlns:mml="http://www.w3.org/1998/Math/MathML">
+    <sec id="sec1-applsci-10-01706" sec-type="intro">
+      <title>1. Introduction</title>
+      <p>The research over the last several years on the fixed-wing unmanned aerial vehicles (UAVs) with turboelectric distributed propulsion (TeDP) has attracted much attention. The most representative ones are X-57, ESAero, GL-10, N3-X, E-airbus, and many other models [<xref ref-type="bibr" rid="B1-applsci-10-01706">1</xref>,<xref ref-type="bibr" rid="B2-applsci-10-01706">2</xref>]. The TeDP system is used to provide lift when UAVs take off. Due to the driving of the distributed propulsion to the air, the flow behind the propulsion system grows extremely complex, which is not only accelerated, but also with strong turbulence. Meanwhile, the characteristic Reynolds number of the wing becomes ultra low because the freestream velocity is almost zero. Owing to the influence of the turbulence and low Reynolds number, the three-dimensional effect of the wing becomes more complicated, which means the wing would encounter the coupling of up and down wash flow, flow separation, laminar separation bubble, spanwise vortex and other phenomena [<xref ref-type="bibr" rid="B3-applsci-10-01706">3</xref>,<xref ref-type="bibr" rid="B4-applsci-10-01706">4</xref>,<xref ref-type="bibr" rid="B5-applsci-10-01706">5</xref>,<xref ref-type="bibr" rid="B6-applsci-10-01706">6</xref>].</p>
+      <p>Different from the laminar flow in which the fluid elements keep parallel to each other, the turbulent flow makes the fluid elements in the irregular vortex motion, and the mixing of different size eddies causes strong exchange and transmission of energy and heat, rapid dissipation of mechanical energy [<xref ref-type="bibr" rid="B7-applsci-10-01706">7</xref>,<xref ref-type="bibr" rid="B8-applsci-10-01706">8</xref>]. Turbulent flow is three-dimensional, rotational, intermittent, highly disordered, diffusive and dissipative. The actual modes of turbulence are eddies and high-vorticity regions, so that turbulence is often described by eddy viscosity as a local property of the fluid [<xref ref-type="bibr" rid="B9-applsci-10-01706">9</xref>]. Generally, it is considered that the turbulence intensity less than or equal to 1% is low-intensity turbulence, and the turbulence intensity greater than 10% is high-intensity turbulence. In the wind tunnel experiment, the turbulence intensity of the inflow is usually within 3%, but in the practical application, the turbulence intensity near the propulsion system is often more than 5%. When the flow is affected by a small fan’s wake and atmospheric turbulence, the turbulence intensity could usually be greater than 10% [<xref ref-type="bibr" rid="B10-applsci-10-01706">10</xref>]. Due to the existence of a large number of mixed jets in the combustion chamber and complex cooling structure in the combustor liner, the turbulence intensity at the outlet of the aeroengine could be 15%–20% [<xref ref-type="bibr" rid="B11-applsci-10-01706">11</xref>]. Therefore, in the face of the complex jet flow behind the UAV with TeDP, it is very important to study the aerodynamic characteristics of the two-dimensional airfoil under varied turbulence intensities and low Reynolds numbers (<italic>Re</italic> &lt; 5 × 10<sup>5</sup>).</p>
+      <p>Under a low Reynolds number, the current study of turbulence intensity mainly focuses on the flow near a flat plate. Gramespacher [<xref ref-type="bibr" rid="B12-applsci-10-01706">12</xref>] carried out experiments to study the influence of flow homogeneity and isotropy, decay of turbulent kinetic energy, energy spectra, and length scales. Grzelak [<xref ref-type="bibr" rid="B13-applsci-10-01706">13</xref>] investigated the isotropy and homogeneity of turbulence through skewness and kurtosis of the flow velocity distribution function and transverse variation. He also studied the impact of turbulence intensity on bypass laminar–turbulent transition parameters on a flat plate through experiments. Hancock [<xref ref-type="bibr" rid="B14-applsci-10-01706">14</xref>] confirmed an appreciably nonlinear dependence of the skin-friction coefficient and other boundary layer parameters on RMS freestream turbulence intensity. Hiller [<xref ref-type="bibr" rid="B15-applsci-10-01706">15</xref>] found that the mean flow-field responds strongly to turbulence intensity but with little effect of integral scale, and fluctuating pressures depend strongly upon both intensity and scale. Fransson [<xref ref-type="bibr" rid="B16-applsci-10-01706">16</xref>] and Jacobs [<xref ref-type="bibr" rid="B17-applsci-10-01706">17</xref>] observed the formation of streamwise oriented streaks in the separated shear layer, which significantly altered the flat plate boundary-layer transition under high levels of turbulence intensity. Marxen [<xref ref-type="bibr" rid="B18-applsci-10-01706">18</xref>] analyzed the transition mechanism by observing the development of small disturbances and their role in the final breakdown to turbulence through direct numerical simulation (DNS). McAuliffe [<xref ref-type="bibr" rid="B19-applsci-10-01706">19</xref>] conducted a numerical simulation of transition under low and high disturbance. The study examines the role of the velocity profile shape on the instability characteristics and the nature of the large-scale vortical structures shed downstream of the bubble and enables identification of the structure of the instability mechanism and the characteristic structure of the resultant turbulent spots.</p>
+      <p>The research on the effect of turbulence intensity on airfoil is mostly concentrated on the turbine blade and low-speed airfoil. Lengani [<xref ref-type="bibr" rid="B10-applsci-10-01706">10</xref>] found that the free-stream turbulence intensity modify the transition and separation processes of the suction side boundary layer of a highly loaded low pressure turbine blade through experiment. The stall characteristics of airfoil S1223 has been investigated by Cao [<xref ref-type="bibr" rid="B20-applsci-10-01706">20</xref>] at low Reynolds numbers, implying that the smaller integral length under 4.1% turbulence intensity delays the boundary layer separation on the suction surface. Mistf [<xref ref-type="bibr" rid="B21-applsci-10-01706">21</xref>] conducted an experiment of NACA0015 immersed in two grid generated homogenous flows. Istvan [<xref ref-type="bibr" rid="B22-applsci-10-01706">22</xref>,<xref ref-type="bibr" rid="B23-applsci-10-01706">23</xref>] investigated NACA0018 under varied Reynolds numbers and turbulence intensities to find that increasing freestream turbulence intensity results in earlier transition and reattachment, contributing to an overall decrease in separation bubble length. Bryan [<xref ref-type="bibr" rid="B24-applsci-10-01706">24</xref>] established an extensive database of surface oil flow measurements of seven airfoils that represents a wide range in behavior at low Reynolds numbers. Wang and Li [<xref ref-type="bibr" rid="B25-applsci-10-01706">25</xref>,<xref ref-type="bibr" rid="B26-applsci-10-01706">26</xref>] carried out an experiment on NACA0012 under varied turbulence intensities at Re =5,300 to validate their numerical simulation. Arunvinthan [<xref ref-type="bibr" rid="B27-applsci-10-01706">27</xref>] studied the aerodynamic characteristics of unsymmetrical airfoil at various turbulence intensities through experiments and found that the lift coefficient increases with the increase of turbulence intensity. The results also reveal that the flow featuring turbulence can effectively delay the stall characteristics of an airfoil by attaching the flow over the airfoil for an ex-tended region. The influence of freestream turbulence intensity (FSTI) level on the structure and dynamic properties of a laminar separation bubble has been experimentally studied by Simoni [<xref ref-type="bibr" rid="B28-applsci-10-01706">28</xref>]. He concluded that the bubble length and height reduction at a high FSTI level with a fixed Reynolds number are due to the higher amplitude of velocity fluctuations penetrating into the separating boundary layer. Conversely, the Reynolds number significantly influences the time-mean boundary layer structure at separation.</p>
+      <p>The existing research on the influence of the turbulence intensity on airfoils have been conducted with Reynolds numbers between 100,000 and 1200,000, but the work under 100,000 Reynolds number is lacking. Meanwhile the TeDP UAV is a new topic, which brings about new problems in airfoil design. It is necessary to carry out further research on aerodynamic performance of airfoil in the flow with great changes of Reynolds number and turbulence intensity. Therefore, facing the unsteady jet flow generated by the TeDP system during taking off, the aerodynamic performance of airfoil under varied Reynolds numbers and turbulence intensities is studied by using the commercial software FLUENT based on the computational fluid dynamics (CFD) method. The numerical method applied in this paper is verified by comparing the pressure distribution, the lift and drag coefficient of the NACA0012 airfoil with different turbulence intensities and Reynolds numbers. The effects of turbulence intensity and Reynolds number on the aerodynamic performance of airfoil and flow field characteristics are studied. The mechanisms of earlier transition in the boundary layer, the relationship between the evolution of laminar separation bubble and Reynolds number are presented.</p>
+    </sec>
+    <sec id="sec2-applsci-10-01706">
+      <title>2. Numerical Approach</title>
+      <sec id="sec2dot1-applsci-10-01706">
+        <title>2.1. Estimation Method of Turbulence Intensity</title>
+        <p>Turbulence intensity (<italic>Tu</italic>) is a physical quantity to measure the degree of irregular motion of fluid element. Turbulence intensity is defined as the ratio of the rms of fluctuating velocity <italic>u’</italic> to average velocity <inline-formula><mml:math display="block" id="mm2"><mml:semantics><mml:mover accent="true"><mml:mi>U</mml:mi><mml:mo>¯</mml:mo></mml:mover></mml:semantics></mml:math></inline-formula>(Equation (1))
+        <disp-formula id="FD1-applsci-10-01706"><label>(1)</label><mml:math display="block" id="mm3"><mml:semantics><mml:mrow><mml:mi mathvariant="italic">Tu</mml:mi><mml:mo>=</mml:mo><mml:mfrac><mml:mrow><mml:msqrt><mml:mrow><mml:mover accent="true"><mml:mrow><mml:msup><mml:msup><mml:mi>u</mml:mi><mml:mo>′</mml:mo></mml:msup><mml:mn>2</mml:mn></mml:msup></mml:mrow><mml:mo stretchy="true">¯</mml:mo></mml:mover></mml:mrow></mml:msqrt></mml:mrow><mml:mover accent="true"><mml:mi>U</mml:mi><mml:mo>¯</mml:mo></mml:mover></mml:mfrac></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>In turbulent flow, the mean values of velocity and pressure are easy to observe, while the fluctuating velocity can be measured by precise hot wire anemometer, laser velocimeter and particle image velocimetry. The turbulence energy is mainly concentrated in the large-scale eddy structure, which is related to the turbulence length scale <italic>l</italic>. The characteristic length of turbulence depends on the geometric length and has a decisive influence on the development of turbulence. If the flow at the entrance is restricted by the wall and has a turbulent boundary layer, the turbulent length scale can be calculated by <italic>l = 0.4δ<sub>99%</sub></italic>, where the <italic>δ<sub>99%</sub></italic> is the thickness of boundary layer. As for the flow affected by the inlet grid, the turbulence length scale is approximately equal to the grid aperture, namely <italic>l ≈ d</italic>. [<xref ref-type="bibr" rid="B6-applsci-10-01706">6</xref>,<xref ref-type="bibr" rid="B21-applsci-10-01706">21</xref>].</p>
+        <p><italic>R<sub>T</sub></italic> is the ratio of turbulence viscosity to laminar viscosity, which is directly proportional to the turbulent Reynolds number. In the high-Reynolds-number boundary layer, shear layer and fully developed pipe flow, the turbulence viscosity ratio is large, about 100–1000. However, in most free flow boundary layers, the turbulence viscosity ratio is quite small, usually 1–10.</p>
+        <p>It is observed in a relative static wind tunnel that the turbulent flow behind the grid of the wind tunnel is steady, and its intensity is continuously attenuated along the flow direction from the inlet of the experimental section. According to the reference [<xref ref-type="bibr" rid="B29-applsci-10-01706">29</xref>], the relationship between the turbulence attenuation and the increase of flow direction distance can be described as follows:<disp-formula id="FD2-applsci-10-01706"><label>(2)</label><mml:math display="block" id="mm4"><mml:semantics><mml:mrow><mml:mi>T</mml:mi><mml:mi>u</mml:mi><mml:mo>=</mml:mo><mml:mi>T</mml:mi><mml:msub><mml:mi>u</mml:mi><mml:mrow><mml:mi>i</mml:mi><mml:mi>n</mml:mi><mml:mi>l</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub><mml:msup><mml:mrow><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mn>1</mml:mn><mml:mo>+</mml:mo><mml:mi>R</mml:mi><mml:msub><mml:mi>e</mml:mi><mml:mi>x</mml:mi></mml:msub><mml:mn>1.5</mml:mn><mml:mi>β</mml:mi><mml:mfrac><mml:mrow><mml:mi>T</mml:mi><mml:msub><mml:mi>u</mml:mi><mml:mrow><mml:mi>i</mml:mi><mml:mi>n</mml:mi><mml:mi>l</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub><mml:msup><mml:mrow/><mml:mn>2</mml:mn></mml:msup></mml:mrow><mml:mrow><mml:msub><mml:mi>R</mml:mi><mml:mrow><mml:mi>T</mml:mi><mml:mo>,</mml:mo><mml:mi>i</mml:mi><mml:mi>n</mml:mi><mml:mi>l</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:mfrac></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow><mml:mrow><mml:mo>−</mml:mo><mml:msup><mml:mi>β</mml:mi><mml:mo>∗</mml:mo></mml:msup><mml:mo>/</mml:mo><mml:mn>2</mml:mn><mml:mi>β</mml:mi></mml:mrow></mml:msup></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>In the numerical simulation, the attenuation of turbulence intensity can be more directly reflected by the turbulent dissipation rate <italic>ε</italic> (Equation (3)).
+        <disp-formula id="FD3-applsci-10-01706"><label>(3)</label><mml:math display="block" id="mm5"><mml:semantics><mml:mrow><mml:mi>ε</mml:mi><mml:mo>=</mml:mo><mml:msup><mml:mi>β</mml:mi><mml:mo>∗</mml:mo></mml:msup><mml:msubsup><mml:mrow/><mml:mrow/><mml:mrow><mml:mn>3</mml:mn><mml:mo>/</mml:mo><mml:mn>4</mml:mn></mml:mrow></mml:msubsup><mml:mfrac><mml:mrow><mml:msup><mml:mi>k</mml:mi><mml:mrow><mml:mn>3</mml:mn><mml:mo>/</mml:mo><mml:mn>2</mml:mn></mml:mrow></mml:msup></mml:mrow><mml:mi>l</mml:mi></mml:mfrac></mml:mrow></mml:semantics></mml:math></disp-formula>
+		where <italic>k</italic> is turbulent kinetic energy, <inline-formula><mml:math display="block" id="mm6"><mml:semantics><mml:mi>β</mml:mi></mml:semantics></mml:math></inline-formula> and <inline-formula><mml:math display="block" id="mm7"><mml:semantics><mml:mrow><mml:msup><mml:mi>β</mml:mi><mml:mo>∗</mml:mo></mml:msup></mml:mrow></mml:semantics></mml:math></inline-formula> are the empirical constants in the turbulence model. The values are <italic>β =</italic> 0.0828, <italic>β* =</italic> 0.09.</p>
+      </sec>
+      <sec id="sec2dot2-applsci-10-01706">
+        <title>2.2. <inline-formula><mml:math display="block" id="mm8"><mml:semantics><mml:mrow><mml:mi>γ</mml:mi><mml:mo>-</mml:mo><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula> Transition Model</title>
+        <p>The <inline-formula><mml:math display="block" id="mm9"><mml:semantics><mml:mrow><mml:mi>γ</mml:mi><mml:mo>-</mml:mo><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula> transition model is based on the local variables of flow field proposed by Langtry and Menter, in which the intermittence factor <italic>γ</italic> and the transition momentum thickness Reynolds number <inline-formula><mml:math display="block" id="mm10"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula> are added to construct the transport equations. The <italic>γ</italic> is used to depict the flow characteristics of the transition region, which represents the probability of turbulence at a point in flow field, and the value range is 0 ≤ <italic>γ</italic> ≤ 1. <inline-formula><mml:math display="block" id="mm11"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula> is used to control the generation of intermittence factors and to form a criterion for predicting the starting position of transition.</p>
+        <p>Transport equation of <italic>γ</italic> is:<disp-formula id="FD4-applsci-10-01706"><label>(4)</label><mml:math display="block" id="mm12"><mml:semantics><mml:mrow><mml:mfrac><mml:mrow><mml:mo>∂</mml:mo><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>ρ</mml:mi><mml:mi>γ</mml:mi></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow><mml:mrow><mml:mo>∂</mml:mo><mml:mi>t</mml:mi></mml:mrow></mml:mfrac><mml:mo>+</mml:mo><mml:mfrac><mml:mrow><mml:mo>∂</mml:mo><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>ρ</mml:mi><mml:msub><mml:mi>U</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:mi>γ</mml:mi></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mi>x</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac><mml:mo>=</mml:mo><mml:msub><mml:mi>P</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>−</mml:mo><mml:msub><mml:mi>E</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>+</mml:mo><mml:msub><mml:mi>P</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>−</mml:mo><mml:msub><mml:mi>E</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>+</mml:mo><mml:mfrac><mml:mo>∂</mml:mo><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mi>x</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac><mml:mrow><mml:mo>[</mml:mo><mml:mrow><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>μ</mml:mi><mml:mo>+</mml:mo><mml:mfrac><mml:mrow><mml:msub><mml:mi>μ</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow><mml:mrow><mml:msub><mml:mi>σ</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac></mml:mrow><mml:mo>)</mml:mo></mml:mrow><mml:mfrac><mml:mrow><mml:mo>∂</mml:mo><mml:mi>γ</mml:mi></mml:mrow><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mi>x</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac></mml:mrow><mml:mo>]</mml:mo></mml:mrow></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>Transition source term and fracture/laminar fluidization source term are defined as follows:<disp-formula id="FD5-applsci-10-01706"><label>(5)</label><mml:math display="block" id="mm13"><mml:semantics><mml:mrow><mml:msub><mml:mi>P</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>C</mml:mi><mml:mrow><mml:mi>a</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>l</mml:mi><mml:mi>e</mml:mi><mml:mi>n</mml:mi><mml:mi>g</mml:mi><mml:mi>t</mml:mi><mml:mi>h</mml:mi></mml:mrow></mml:msub><mml:mi>ρ</mml:mi><mml:mi>S</mml:mi><mml:msup><mml:mrow><mml:mrow><mml:mo>[</mml:mo><mml:mrow><mml:mi>γ</mml:mi><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>o</mml:mi><mml:mi>n</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mo>]</mml:mo></mml:mrow></mml:mrow><mml:mrow><mml:mi>C</mml:mi><mml:mi>γ</mml:mi><mml:mn>3</mml:mn></mml:mrow></mml:msup></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD6-applsci-10-01706"><label>(6)</label><mml:math display="block" id="mm14"><mml:semantics><mml:mrow><mml:msub><mml:mi>E</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>C</mml:mi><mml:mrow><mml:mi>e</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:msub><mml:mi>P</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mi>γ</mml:mi></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD7-applsci-10-01706"><label>(7)</label><mml:math display="block" id="mm15"><mml:semantics><mml:mrow><mml:msub><mml:mi>P</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>C</mml:mi><mml:mrow><mml:mi>a</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mi>ρ</mml:mi><mml:mo>Ω</mml:mo><mml:mi>γ</mml:mi><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>t</mml:mi><mml:mi>u</mml:mi><mml:mi>r</mml:mi><mml:mi>b</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD8-applsci-10-01706"><label>(8)</label><mml:math display="block" id="mm16"><mml:semantics><mml:mrow><mml:msub><mml:mi>E</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>C</mml:mi><mml:mrow><mml:mi>e</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:msub><mml:mi>P</mml:mi><mml:mrow><mml:mi>γ</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mi>γ</mml:mi></mml:mrow></mml:semantics></mml:math></disp-formula>where <italic>S</italic> is strain rate, <italic>F<sub>length</sub></italic> is the empirical correlation for controlling the length of transition region, <inline-formula><mml:math display="block" id="mm17"><mml:semantics><mml:mo>Ω</mml:mo></mml:semantics></mml:math></inline-formula> is vorticity, the constant terms are <italic>C<sub>a1</sub></italic> = 2, <italic>C<sub>e1</sub></italic> = 1, <italic>C<sub>a2</sub></italic> = 0.06, <italic>C<sub>e2</sub></italic> = 50, <italic>C</italic><italic><sub>γ3</sub> =</italic> 0.5.</p>
+        <p>The vorticity Reynolds number is defined as:<disp-formula id="FD9-applsci-10-01706"><label>(9)</label><mml:math display="block" id="mm18"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mi>v</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:mfrac><mml:mrow><mml:mi>ρ</mml:mi><mml:msup><mml:mi>y</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mi>S</mml:mi></mml:mrow><mml:mi>μ</mml:mi></mml:mfrac></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>The other parameters are as below:<disp-formula id="FD10-applsci-10-01706"><label>(10)</label><mml:math display="block" id="mm19"><mml:semantics><mml:mrow><mml:msub><mml:mi>R</mml:mi><mml:mi>T</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:mfrac><mml:mrow><mml:mi>ρ</mml:mi><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>μ</mml:mi><mml:mi>ω</mml:mi></mml:mrow></mml:mfrac></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD11-applsci-10-01706"><label>(11)</label><mml:math display="block" id="mm20"><mml:semantics><mml:mrow><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>o</mml:mi><mml:mi>n</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mfrac><mml:mrow><mml:msub><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mi>v</mml:mi></mml:msub></mml:mrow><mml:mrow><mml:mn>2193</mml:mn><mml:msub><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>c</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:mfrac></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD12-applsci-10-01706"><label>(12)</label><mml:math display="block" id="mm21"><mml:semantics><mml:mrow><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>o</mml:mi><mml:mi>n</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mi>min</mml:mi><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>max</mml:mi><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>o</mml:mi><mml:mi>n</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:msubsup><mml:mi>F</mml:mi><mml:mrow><mml:mi>o</mml:mi><mml:mi>n</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi></mml:mrow><mml:mn>4</mml:mn></mml:msubsup></mml:mrow><mml:mo>)</mml:mo></mml:mrow><mml:mo>,</mml:mo><mml:mn>2.0</mml:mn></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD13-applsci-10-01706"><label>(13)</label><mml:math display="block" id="mm22"><mml:semantics><mml:mrow><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>o</mml:mi><mml:mi>n</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi><mml:mn>3</mml:mn></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mi>max</mml:mi><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:msup><mml:mrow><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mfrac><mml:mrow><mml:msub><mml:mi>R</mml:mi><mml:mi>T</mml:mi></mml:msub></mml:mrow><mml:mrow><mml:mn>2.5</mml:mn></mml:mrow></mml:mfrac></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow><mml:mn>3</mml:mn></mml:msup><mml:mo>,</mml:mo><mml:mn>0</mml:mn></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD14-applsci-10-01706"><label>(14)</label><mml:math display="block" id="mm23"><mml:semantics><mml:mrow><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>o</mml:mi><mml:mi>n</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mi>max</mml:mi><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>o</mml:mi><mml:mi>n</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>−</mml:mo><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>o</mml:mi><mml:mi>n</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mi>t</mml:mi><mml:mn>3</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:mn>0</mml:mn></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD15-applsci-10-01706"><label>(15)</label><mml:math display="block" id="mm24"><mml:semantics><mml:mrow><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>t</mml:mi><mml:mi>u</mml:mi><mml:mi>r</mml:mi><mml:mi>b</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:msup><mml:mi>e</mml:mi><mml:mrow><mml:mo>−</mml:mo><mml:msup><mml:mrow><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mfrac><mml:mrow><mml:msub><mml:mi>R</mml:mi><mml:mi>T</mml:mi></mml:msub></mml:mrow><mml:mn>4</mml:mn></mml:mfrac></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow><mml:mn>4</mml:mn></mml:msup></mml:mrow></mml:msup></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>The transport equation of <inline-formula><mml:math display="block" id="mm25"><mml:semantics><mml:mrow><mml:mi>γ</mml:mi><mml:mo>-</mml:mo><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula> is:<disp-formula id="FD16-applsci-10-01706"><label>(16)</label><mml:math display="block" id="mm26"><mml:semantics><mml:mrow><mml:mfrac><mml:mrow><mml:mo>∂</mml:mo><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>ρ</mml:mi><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow><mml:mrow><mml:mo>∂</mml:mo><mml:mi>t</mml:mi></mml:mrow></mml:mfrac><mml:mo>+</mml:mo><mml:mfrac><mml:mrow><mml:mo>∂</mml:mo><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>ρ</mml:mi><mml:msub><mml:mi>U</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mi>x</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac><mml:mo>=</mml:mo><mml:msub><mml:mi>P</mml:mi><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub><mml:mo>+</mml:mo><mml:mfrac><mml:mo>∂</mml:mo><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mi>x</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac><mml:mrow><mml:mo>[</mml:mo><mml:mrow><mml:msub><mml:mi>σ</mml:mi><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>μ</mml:mi><mml:mo>+</mml:mo><mml:msub><mml:mi>μ</mml:mi><mml:mi>t</mml:mi></mml:msub></mml:mrow><mml:mo>)</mml:mo></mml:mrow><mml:mfrac><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mi>x</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac></mml:mrow><mml:mo>]</mml:mo></mml:mrow></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>The source term is defined as:<disp-formula id="FD17-applsci-10-01706"><label>(17)</label><mml:math display="block" id="mm27"><mml:semantics><mml:mrow><mml:msub><mml:mi>P</mml:mi><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>c</mml:mi><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub><mml:mstyle scriptlevel="+1"><mml:mfrac><mml:mi>ρ</mml:mi><mml:mi>t</mml:mi></mml:mfrac></mml:mstyle><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:msub><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub><mml:mo>−</mml:mo><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mo>)</mml:mo></mml:mrow><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mn>1.0</mml:mn><mml:mo>−</mml:mo><mml:msub><mml:mi>F</mml:mi><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mo>)</mml:mo></mml:mrow></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>The coupled equation with the shear stress transport (SST) flow model is:<disp-formula id="FD18-applsci-10-01706"><label>(18)</label><mml:math display="block" id="mm28"><mml:semantics><mml:mrow><mml:mfrac><mml:mo>∂</mml:mo><mml:mrow><mml:mo>∂</mml:mo><mml:mi>t</mml:mi></mml:mrow></mml:mfrac><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>ρ</mml:mi><mml:mi>k</mml:mi></mml:mrow><mml:mo>)</mml:mo></mml:mrow><mml:mo>+</mml:mo><mml:mfrac><mml:mo>∂</mml:mo><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mi>x</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>ρ</mml:mi><mml:msub><mml:mi>u</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:mi>k</mml:mi></mml:mrow><mml:mo>)</mml:mo></mml:mrow><mml:mo>=</mml:mo><mml:mfrac><mml:mo>∂</mml:mo><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mi>x</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac><mml:mrow><mml:mo>[</mml:mo><mml:mrow><mml:msub><mml:mo>Γ</mml:mo><mml:mi>k</mml:mi></mml:msub><mml:mfrac><mml:mrow><mml:mo>∂</mml:mo><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mo>∂</mml:mo><mml:msub><mml:mi>x</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:mrow></mml:mfrac></mml:mrow><mml:mo>]</mml:mo></mml:mrow><mml:mo>+</mml:mo><mml:msup><mml:mi>G</mml:mi><mml:mo>∗</mml:mo></mml:msup><mml:msub><mml:mrow/><mml:mi>k</mml:mi></mml:msub><mml:mo>−</mml:mo><mml:msup><mml:mi>Y</mml:mi><mml:mo>∗</mml:mo></mml:msup><mml:msub><mml:mrow/><mml:mi>k</mml:mi></mml:msub><mml:mo>+</mml:mo><mml:msub><mml:mi>S</mml:mi><mml:mi>k</mml:mi></mml:msub></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD19-applsci-10-01706"><label>(19)</label><mml:math display="block" id="mm29"><mml:semantics><mml:mrow><mml:msup><mml:mi>G</mml:mi><mml:mo>∗</mml:mo></mml:msup><mml:msub><mml:mrow/><mml:mi>k</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>γ</mml:mi><mml:mrow><mml:mi>e</mml:mi><mml:mi>f</mml:mi><mml:mi>f</mml:mi></mml:mrow></mml:msub><mml:msub><mml:mrow><mml:mover accent="true"><mml:mi>G</mml:mi><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mi>k</mml:mi></mml:msub></mml:mrow></mml:semantics></mml:math></disp-formula>
+        <disp-formula id="FD20-applsci-10-01706"><label>(20)</label><mml:math display="block" id="mm30"><mml:semantics><mml:mrow><mml:msup><mml:mi>Y</mml:mi><mml:mo>∗</mml:mo></mml:msup><mml:msub><mml:mrow/><mml:mi>k</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:mi>min</mml:mi><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:mi>max</mml:mi><mml:mrow><mml:mo>(</mml:mo><mml:mrow><mml:msub><mml:mi>γ</mml:mi><mml:mrow><mml:mi>e</mml:mi><mml:mi>f</mml:mi><mml:mi>f</mml:mi></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:mn>0.1</mml:mn></mml:mrow><mml:mo>)</mml:mo></mml:mrow><mml:mo>,</mml:mo><mml:mn>1.0</mml:mn></mml:mrow><mml:mo>)</mml:mo></mml:mrow><mml:msub><mml:mi>Y</mml:mi><mml:mi>k</mml:mi></mml:msub></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>Other parameters are defined by reference [<xref ref-type="bibr" rid="B30-applsci-10-01706">30</xref>,<xref ref-type="bibr" rid="B31-applsci-10-01706">31</xref>,<xref ref-type="bibr" rid="B32-applsci-10-01706">32</xref>].</p>
+      </sec>
+    </sec>
+    <sec id="sec3-applsci-10-01706">
+      <title>3. Validation of Numerical Simulation Method</title>
+      <p>The numerical calculation is based on unsteady Reynolds averaged Navier-Stokes (URANS) equations coupling with the <inline-formula><mml:math display="block" id="mm31"><mml:semantics><mml:mrow><mml:mi>γ</mml:mi><mml:mo>-</mml:mo><mml:msub><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>Re</mml:mi></mml:mrow><mml:mo stretchy="true">˜</mml:mo></mml:mover></mml:mrow><mml:mrow><mml:mi>θ</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula> transition model. The semi-implicit method for pressure-linked equations consistent (SIMPLEC [<xref ref-type="bibr" rid="B33-applsci-10-01706">33</xref>,<xref ref-type="bibr" rid="B34-applsci-10-01706">34</xref>]) scheme was used for the pressure-velocity coupling. The discretized momentum and pressure correction equations are solved implicitly, whereas the velocity correction is solved explicitly, thus resulting in a semi-implicit method. Second order upwind spatial discretization was used for all variables, in combination with the least square cell-based method for the gradients. The time step is determined by Strouhal number (<italic>Sr</italic>) (Equation (21)), which is a similarity criterion to characterize the unsteady flow.
+      <disp-formula id="FD21-applsci-10-01706"><label>(21)</label><mml:math display="block" id="mm32"><mml:semantics><mml:mrow><mml:mi>S</mml:mi><mml:mi>r</mml:mi><mml:mo>=</mml:mo><mml:mfrac><mml:mrow><mml:mi>f</mml:mi><mml:mi>c</mml:mi></mml:mrow><mml:mi>U</mml:mi></mml:mfrac></mml:mrow></mml:semantics></mml:math></disp-formula>
+	  where the <italic>f</italic> is the frequency of unsteady period of motion, <italic>c</italic> the chord length of airfoil, and <italic>U</italic> the velocity of flow.</p>
+      <p>The generation of computational mesh and boundary conditions are shown in <xref ref-type="fig" rid="applsci-10-01706-f001">Figure 1</xref>. The computational mesh is divided by C-type structural mesh. The radius of calculation field is 50 times of the chord length.</p>
+      <sec id="sec3dot1-applsci-10-01706">
+        <title>3.1. Validation of Pressure Distribution</title>
+        <p>Referring to reference [<xref ref-type="bibr" rid="B35-applsci-10-01706">35</xref>], the numerical simulation of the NACA0012 airfoil at Reynolds number of 250,000 is carried out. The FSTI in experiment is <italic>Tu =</italic> 0.58%. The angle of attack (AoA) of the airfoil is <italic>α</italic> = 4°, and the chord length is <italic>c</italic> = 0.3048 m. The calculation condition is consistent with the experiment. The quantity of computational mesh is about 100,000 cells, and the first layer grid element to wall distance is <italic>d<sub>1</sub></italic> = 2.03 × 10<sup>−5</sup><italic>c, y<sup>+</sup></italic> = 0.25. The inflow velocity is <italic>V</italic> = 11.982 m/s.</p>
+        <p>Solutions are considered sufficiently converged when the order of magnitude of the residuals is low and remains constant. <xref ref-type="fig" rid="applsci-10-01706-f002">Figure 2</xref> shows the assessment between the experiments and the results of the CFD, where the CFD by Counsil represents numerical solution calculated in reference [<xref ref-type="bibr" rid="B36-applsci-10-01706">36</xref>].</p>
+        <p><xref ref-type="fig" rid="applsci-10-01706-f002">Figure 2</xref> shows that, the numerical simulation of the pressure distribution fits well with the experiment result, and describes the separation and reattachment process well. In addition, the CFD results are consistent with those given by Counsil. It shows that the calculation method is accurate to predict the transition process.</p>
+      </sec>
+      <sec id="sec3dot2-applsci-10-01706">
+        <title>3.2. Validation of Aerodynamic Force</title>
+        <p>Referring to reference [<xref ref-type="bibr" rid="B25-applsci-10-01706">25</xref>], the numerical simulation of the NACA0012 airfoil at ultra-low Reynolds number of 5,300 is carried out. The range of the angle of attack of the airfoil is <italic>α</italic> = 0°–25°, chord length of airfoil is <italic>c</italic> = 0.1 m. The experiment is conducted in a water tunnel, and the water flow velocity is <italic>U</italic> = 0.053 m/s. Because the experimental velocity of the water tunnel is too small, the incompressible flow condition is transformed into low-speed incompressible air flow according to the criterion of Reynolds similarity. The size of the airfoil is scaled to 1/40 of the original size, namely <italic>c’</italic> = 0.0025 m. The inflow velocity of air inlet boundary is <italic>V</italic> = 30.96 m/s.</p>
+        <p>In order to verify the influence of the quality of computation mesh, five angles of attacks of the NACA0012 airfoil were calculated and compared with the experimental values. <xref ref-type="fig" rid="applsci-10-01706-f003">Figure 3</xref> represents the assessment between the experiments and the results of the CFD computations with three different meshes: 52,500 (coarse), 73,000 (medium), and 95,000 (fine) cells.</p>
+        <p>The results of the mesh dependency study is shown in <xref ref-type="table" rid="applsci-10-01706-t001">Table 1</xref>. Exp represents the experiment results, R the ratio of errors between Fine and Exp. All lift coefficients converged monotonically for all angles of attack and the value of R is less than 0.15. As illustrated in <xref ref-type="fig" rid="applsci-10-01706-f003">Figure 3</xref>, the numerical results obtained with the fine mesh predicted the experimental lift well. Therefore, this higher resolution mesh was used for the current computations. It should be noted that because the due to value of lift at 2° angle of attack is small, the error of the numerical calculation result is relatively large. The computational mesh contains 95,000 cells, and the first layer grid element to wall distance is <italic>d<sub>1</sub></italic> = 6.53 × 10<sup>−4</sup><italic>c, y<sup>+</sup></italic> = 0.25.</p>
+        <p>A definite curve of the decay law of experimental turbulence intensity at <italic>Tu</italic> = 6% is given in reference [<xref ref-type="bibr" rid="B25-applsci-10-01706">25</xref>], as is shown in <xref ref-type="fig" rid="applsci-10-01706-f004">Figure 4</xref>a. The range between airfoil leading edge and trailing edge is <italic>X/M</italic> = 14–16. A decay law of turbulence intensity curve is fitted by changing turbulence scale and turbulent dissipation rate in numerical calculation and is shown in <xref ref-type="fig" rid="applsci-10-01706-f004">Figure 4</xref>b, where the range between airfoil leading edge and trailing edge is <italic>X</italic> = −0.0325–−0.03.</p>
+        <p>The comparison between the numerical and experimental results of different turbulence intensities is depicted in <xref ref-type="fig" rid="applsci-10-01706-f005">Figure 5</xref>. <xref ref-type="fig" rid="applsci-10-01706-f005">Figure 5</xref>a indicates that the lift coefficient fits well within the angle of attack of 10° at <italic>Tu</italic> = 6%. As the angle of attack increases, there is no definite stall phenomenon at <italic>α =</italic> 12°–15°, which is slightly different from the experimental results. As a result of the lack of corresponding decay law of experimental turbulence intensity at <italic>Tu</italic> = 0.6%, the calculation error is large. Even so, the trends of the lift and drag coefficients are consistent with the experimental results.</p>
+        <p>The airfoil characteristics are further analyzed in the following section. In this paper, the numerical simulation is implemented with an unsteady method, but the figures such as the streamline diagram, turbulent kinetic energy diagram, pressure distribution diagram, friction drag diagram and so on, deal with a time-averaged method. All numerical data are the time-averaged results of 50 time steps after convergence. <xref ref-type="fig" rid="applsci-10-01706-f006">Figure 6</xref> shows the comparison of pressure distribution of the airfoil at different turbulence intensities and angles of attack.</p>
+        <p>The pressure distribution shows that: there are few differences in pressure distributions at <italic>α =</italic> 5°, and the overall trend of pressure distribution is relatively approximate (<xref ref-type="fig" rid="applsci-10-01706-f006">Figure 6</xref>a). As for the pressure distribution at <italic>Tu</italic> = 0.6%, the upper and lower surface pressure coefficients tend to be consistent about 50%c, resulting in the loss of lift contribution from this position to the trailing edge. However, there are significant differences in pressure distributions between <italic>Tu</italic> = 6% and <italic>Tu</italic> = 0.6% at <italic>α =</italic> 10° and <italic>α =</italic> 15° (<xref ref-type="fig" rid="applsci-10-01706-f006">Figure 6</xref>b,c). At <italic>Tu</italic> = 6%, the pressure distribution changes sharply for the both angles of attack. A pressure bulge is generated at about 20%c and 10%c respectively, which is similar to that of the classical separation bubble, and is quite different from that of the flow separation at high angle of attack. At <italic>Tu</italic> = 0.6%, the premature separation of the flow results in a rapid attenuation of the suction peak near the leading edge of the airfoil, and the pressure coefficient near 5%c keeps almost constant until the trailing edge, which indicates that the high turbulence intensity has a certain inhibitory effect on the flow separation.</p>
+        <p>A further comparison of turbulent kinetic energy and streamline around the airfoil corresponding to <italic>Tu</italic> = 6% and <italic>Tu</italic> = 0.6% is conducted in the following figures (<xref ref-type="fig" rid="applsci-10-01706-f007">Figure 7</xref> and <xref ref-type="fig" rid="applsci-10-01706-f008">Figure 8</xref>). The streamlines in the figures clearly reflect the aerodynamic characteristics of the flow field.</p>
+        <p>It can be seen that: At <italic>α =</italic> 5°and <italic>Tu</italic> = 6%, the flow separation only occurs near the trailing edge of the airfoil, and the streamline adheres well at other positions; At <italic>α =</italic> 10°, the separation begins near 20%c of the upper surface of the airfoil and reaches to the trailing edge. The topology of the separation vortex is more similar to the characteristics of the classical laminar separation bubble (LSB) separation as mentioned earlier. With the increase of the angle of attack, the scale of the separation vortex becomes larger and the separation point is advanced, but the center of the separation vortex is still within the chord range of the airfoil. When the turbulence intensity is 0.6%, the flow separation region expands as the angle of attack increases. At <italic>α =</italic> 5°, the flow separation occurs near 45%c of its upper surface. At <italic>α =</italic> 15°, the streamline begins to separate near 5%c of the upper surface, and there is no reattachment after the flow separation. The center of the separation vortex is located outside the chord of the airfoil, forming a typical high-attack-angle separation.</p>
+        <p>The magnitude of turbulent kinetic energy represents the intensity of turbulence. When transition occurs in the boundary layer, the turbulent kinetic energy would increase sharply. Comparing the streamline and turbulent kinetic energy under two turbulence intensities, it can be found that when the airfoil is at the same angle of attack, the flow corresponding to the large turbulence intensity is more stable, and the flow separation area is smaller. This means that the larger turbulence intensity can inject the high energy from the freestream into the turbulent shear layer, and the fluid elements can overcome some adverse pressure gradient to make the flow separation restrained.</p>
+        <p>From the above, it can be seen that the numerical simulation method adopted in this paper is applicable to the calculation of complex flow under varied low Reynolds numbers and turbulence intensities, which meets the application of airfoil design under the jet flow of TeDP UAV.</p>
+      </sec>
+    </sec>
+    <sec id="sec4-applsci-10-01706">
+      <title>4. Effect of Turbulence Intensity on Airfoil at Different Reynolds Numbers</title>
+      <p>Considering the variability of the jet flow of TeDP aircraft affects the aerodynamic performance of the wing, the effect of turbulence intensity and Reynolds number on airfoil is studied in the following section. As stated earlier, there is quite a lot of research of for Reynolds number between 100,000 and 1200,000. Thus, <italic>Re<sub>1</sub></italic> = 26,500 and <italic>Re<sub>2</sub></italic> = 53,000 are chosen for further research, and the state of <italic>Re<sub>3</sub></italic> = 212,000 is calculated as a complement. In addition, since NACA0012 is a popular symmetric airfoil, the SD7037 airfoil is selected for comparison. The SD7037 airfoil has a relative thickness of <italic>t/c</italic> = 9.20% and a relative camber of <italic>f/c</italic> = 3.02%. It operates at a low Reynolds number and it is favored for R/C model sailplanes because of its working lift range (the lift range over the low drag region) that begins near a <italic>C<sub>L</sub></italic> of 0.2 and extends to near <italic>C<sub>L</sub></italic> of 1.0 where the drag begins to increase more rapidly [<xref ref-type="bibr" rid="B37-applsci-10-01706">37</xref>]. During the calculation, the turbulence intensity at the leading edge of airfoils is guaranteed to be <italic>Tu</italic> = 6% and <italic>Tu</italic> = 0.6%. The lift and drag characteristics are shown in <xref ref-type="fig" rid="applsci-10-01706-f009">Figure 9</xref> and <xref ref-type="fig" rid="applsci-10-01706-f010">Figure 10</xref>.</p>
+      <p>Generally, the flow around airfoils is complex in the range of <italic>Re</italic> = 10,000–100,000. There may be laminar boundary layer, laminar separation, transition, turbulent boundary layer and turbulent separation. It can be seen from <xref ref-type="fig" rid="applsci-10-01706-f009">Figure 9</xref> and <xref ref-type="fig" rid="applsci-10-01706-f010">Figure 10</xref> that under <italic>Tu</italic> = 6% corresponding to states of <italic>Re<sub>1</sub></italic> = 26,500 and <italic>Re<sub>2</sub></italic> = 53,000, the lift coefficient increases linearly with small angle of attack. At <italic>Re<sub>2</sub></italic> = 53,000, the stalling angle of NACA0012 is 12°, while that of SD7037 is 15°. This shows that the SD7037 airfoil has better lift characteristics. At <italic>Tu</italic> = 0.6%, the lift coefficient is evidently nonlinear and the stalling angle is smaller for both of the airfoils. At <italic>Re<sub>1</sub></italic> = 26,500, the stalling angle of both airfoils decreases to only 8°, and there is a sharp increase of drag around <italic>α =</italic> 10°. <xref ref-type="fig" rid="applsci-10-01706-f011">Figure 11</xref> also indicates that the pressure drag of the airfoil suddenly increases at <italic>α =</italic> 10°, which may be the result of the development of the flow separation with the increase of the angle of attack. At <italic>Re<sub>3</sub></italic> = 212,000, the lift coefficient of both airfoils increases further, and the stalling phenomenon delays, which is more evident at <italic>Tu</italic> = 0.6%. Notably, at <italic>α =</italic> 2° and <italic>α =</italic> 5°, the lift coefficient of the airfoil at <italic>Tu</italic> = 0.6% is bigger than that at <italic>Tu</italic> = 6%, which might have something to do with the generation of the LSB.</p>
+      <p>In the aspect of drag, <xref ref-type="fig" rid="applsci-10-01706-f011">Figure 11</xref>a (in which <italic>C<sub>D,p</sub></italic> represents the coefficient of pressure drag, <italic>C<sub>D,f</sub></italic> the coefficient of friction drag) indicates that the NACA0012 airfoil has a small pressure drag at small angle of attack. With the angle of attack increasing to 15°, the airfoil stalls and the pressure drag increases sharply at <italic>Tu</italic> = 0.6%. Besides, in comparison with a high level of turbulence intensity, the frictional drag is smaller at <italic>Tu</italic> = 0.6%. The variation of drag characteristics of the SD7037 airfoil is similar to NACA0012 (<xref ref-type="fig" rid="applsci-10-01706-f011">Figure 11</xref>b).</p>
+      <p>Generally, as for a specific Reynolds number, the increasing freestream turbulence intensity results in a minor decrease in lift at small angle of attack, whereas at pre-stall angle of attack and higher turbulence intensity levels, lift increases and stall is delayed, as stated in [<xref ref-type="bibr" rid="B22-applsci-10-01706">22</xref>]. Similarly, at a specific turbulence intensity, the increasing Reynolds number results in improvement of aerodynamic performance of airfoil, and the enhancement of the ability of the boundary layer to resist the adverse pressure gradient. Compared with NACA0012, the lift characteristics of the SD7037 airfoil are better, while the drag coefficient is slightly higher. Winslow [<xref ref-type="bibr" rid="B6-applsci-10-01706">6</xref>] also concluded that below the Reynolds number of 10<sup>5</sup>, cambered airfoils have better lift and drag characteristics than thick conventional airfoils with rounded-leading edges.</p>
+      <p>The differences of airfoil aerodynamic characteristics under the influence of different Reynolds numbers and turbulence intensities will be further analyzed in the following section.</p>
+      <sec id="sec4dot1-applsci-10-01706">
+        <title>4.1. The Influence of Turbulence Intensity Upon Airfoils at Re<sub>1</sub> = 26,500</title>
+        <p>At <italic>Re<sub>1</sub></italic> = 26,500, the aerodynamic characteristics of airfoils were analyzed at angles of attack of 5°, 8° and 10°. The pressure distribution and chordwise friction drag coefficient (<italic>C<sub>f,X</sub></italic>) of airfoils in varied turbulence intensities is shown in <xref ref-type="fig" rid="applsci-10-01706-f012">Figure 12</xref> and <xref ref-type="fig" rid="applsci-10-01706-f013">Figure 13</xref>.</p>
+        <p>Analyzing the pressure coefficient and friction coefficient under different turbulence intensities, together with the details of the corresponding flow field (<xref ref-type="fig" rid="applsci-10-01706-f014">Figure 14</xref>, <xref ref-type="fig" rid="applsci-10-01706-f015">Figure 15</xref>, <xref ref-type="fig" rid="applsci-10-01706-f016">Figure 16</xref> and <xref ref-type="fig" rid="applsci-10-01706-f017">Figure 17</xref>), it can be seen that:</p>
+        <p>At <italic>α =</italic> 5°, the surface pressure distribution curve of the NACA0012 airfoil is smooth at <italic>Tu</italic> = 6%, indicating that the flow is stable and the streamline adheres well (<xref ref-type="fig" rid="applsci-10-01706-f012">Figure 12</xref>a and <xref ref-type="fig" rid="applsci-10-01706-f014">Figure 14</xref>a). While the boundary layer on the upper surface of SD7037 airfoil begins to separate at about 82%c and reattached near the trailing edge, forming a separation bubble (<xref ref-type="fig" rid="applsci-10-01706-f016">Figure 16</xref>a). However, because the separation bubble is small, the airfoil pressure distribution does not change significantly. At <italic>Tu</italic> = 0.6%, the pressure distribution of the NACA0012 airfoil around 30%–60%c on the upper surface forms a pressure platform. The <italic>C<sub>f,X</sub></italic> becomes negative at 18%c, which indicates that the flow is separated (<xref ref-type="fig" rid="applsci-10-01706-f013">Figure 13</xref>a and <xref ref-type="fig" rid="applsci-10-01706-f015">Figure 15</xref>a). The streamline around NACA0012 wraps a slender eddy due to the laminar separation (<xref ref-type="fig" rid="applsci-10-01706-f015">Figure 15</xref>a). The SD7037 airfoil also experiences flow separation, but the separation point is slightly delayed, at about 25%c (<xref ref-type="fig" rid="applsci-10-01706-f017">Figure 17</xref>a).</p>
+        <p>When the angle of attack of the airfoils increases to 8°, flow separation occurs near the trailing edge of the NACA0012 airfoil at <italic>Tu</italic> = 6%, and a separation bubble forms near the trailing edge of the SD7037 airfoil (<xref ref-type="fig" rid="applsci-10-01706-f013">Figure 13</xref>b and <xref ref-type="fig" rid="applsci-10-01706-f016">Figure 16</xref>b). At <italic>Tu</italic> = 0.6%, flow separation occurs near 4%c on the upper surface of NACA0012 airfoil, and the separation area extends to the trailing edge (<xref ref-type="fig" rid="applsci-10-01706-f015">Figure 15</xref>b). Similarly, flow separation occurs near 14%c on the upper surface of SD7037 airfoil (<xref ref-type="fig" rid="applsci-10-01706-f017">Figure 17</xref>b). With the angle of attack increasing to 10°, at <italic>Tu</italic> = 6%, a slender separation bubble is generated around 3%–16%c on the upper surface of the NACA0012 airfoil, and the flow separation area near the trailing edge is expanded (<xref ref-type="fig" rid="applsci-10-01706-f014">Figure 14</xref>c). The location of trailing edge separation bubble on the SD7037 airfoil is slightly advanced, and a longer separation bubble is formed near 8%–20%c. At <italic>Tu</italic> = 0.6%, the pressure distribution platform on the upper surface of the two airfoils appears earlier. The flow separation has the characteristics of separation bubbles in terms of pressure distribution.</p>
+        <p>From the evolution of flow separation on the upper surface of the airfoils at <italic>Tu</italic> = 0.6% can be concluded that the increasing angle of attack results in the increase of adverse pressure gradient around the trailing edge, contributing to the separation of the boundary layer. Then the separation point moves towards the leading edge until the complete high-attack-angle separation, and stall happens. However, the airfoil’s aerodynamic performance improves and the process of separation is suppressed at <italic>Tu</italic> = 6%. In general, the greater turbulence outside the boundary layer enhances flow stability, injects energy into the upstream laminar flow around the airfoil, and enhances the ability to resist adverse pressure gradients, so that the laminar flow separation could be delayed or overcome. Then, the high-energy fluid in the freestream is brought to the near-wall area in the flow mixing process, which strengthens the stability of the turbulent shear layer to overcome the adverse pressure gradient, making it possible for the flow to reattach to the airfoil surface.</p>
+        <p>In addition, compared with the NACA0012 airfoil, the SD7037 airfoil has greatly delayed the occurrence of transition and flow separation due to its good low-Reynolds-number performance, ensuring better adhesion of the boundary layer, and thus obtaining greater lift and stalling angle. And the flow reattaches to form a trailing edge separation bubble on the upper surface of the SD7037 at <italic>Tu</italic> = 6%, which is different from that of the NACA0012.</p>
+      </sec>
+      <sec id="sec4dot2-applsci-10-01706">
+        <title>4.2. The Influence of Reynolds Number on the Airfoil</title>
+        <p>The effect of Reynolds number on airfoils has been discussed a lot in the literature. The main discussion here is on the airfoil aerodynamic performance with an increasing Reynolds number in terms of the improvement of stalling angle, generation of LSB, and the earlier transition. The pressure distribution and chordwise friction drag coefficient of airfoils with an angle of attack of 10° in varied turbulence intensities at <italic>Re<sub>2</sub></italic> = 53,000 are shown in <xref ref-type="fig" rid="applsci-10-01706-f018">Figure 18</xref>.</p>
+        <p>It can be seen that flow separation, transition, and a short LSB occur around the leading edge of NACA0012 under both turbulence intensities at <italic>Tu</italic> = 0.6%, as well as SD7037. There is no appearance of separation or LSB on the upper surface of SD7037 at <italic>Tu</italic> = 6%, but <xref ref-type="fig" rid="applsci-10-01706-f018">Figure 18</xref>b shows that the transition still exists. In addition, combined with <xref ref-type="fig" rid="applsci-10-01706-f013">Figure 13</xref>c and <xref ref-type="fig" rid="applsci-10-01706-f018">Figure 18</xref>, it can be seen that: With the increase of Reynolds number, the high-attack-angle separation around the trailing edge on the upper surface transfers to a small separation section, and the degree of flow separation is restrained. This shows that with the increase of Reynolds number, the shear effect on the airfoil surface is enhanced, the kinetic energy is more abundant, and the ability to resist the adverse pressure gradient is enhanced, so that the airfoil aerodynamic performance and stalling angle improves.</p>
+        <p><xref ref-type="fig" rid="applsci-10-01706-f019">Figure 19</xref> shows the transformation of chordwise friction drag coefficient at angles of attack of 8° under three different Reynolds numbers.</p>
+        <p>Taking the NACA0012 at <italic>Tu</italic> = 0.6% as an example, it can be seen that with the increase of Reynolds number, an earlier separation occurs on the upper surface of airfoil, the separation point transfers from 5%c to 2%c, and reattaches to the wall around 22%c, forming a typical structure of short LSB. When the Reynolds number increases to <italic>Re<sub>3</sub></italic> = 212,000, the position of the LSB transfers to 6%–13%c, and the size of the LSB becomes evidently smaller. In addition, the valley value of <italic>C<sub>f,X</sub></italic> represents the onset of laminar flow transition, and peak value after the valley of <italic>C<sub>f,X</sub></italic> represents the finish of the transition to turbulent flow. <xref ref-type="fig" rid="applsci-10-01706-f019">Figure 19</xref> shows that the transition point moves forward from 42%c through 17%c to 12%c, and the reattachment point also moves forward from 80%c through 25%c to 13%c. It can be concluded that, the increasing Reynolds number results in earlier transition and reattachment, contributing to an overall decrease in separation bubble length, as stated in [<xref ref-type="bibr" rid="B38-applsci-10-01706">38</xref>].</p>
+        <p>In addition, the generation of the LSB affects the aerodynamic characteristics of the airfoils. The pressure distribution and chordwise friction drag coefficient of airfoils with an angle of attack of 5° in varied turbulence intensities at <italic>Re<sub>2</sub></italic> = 53,000 are shown in <xref ref-type="fig" rid="applsci-10-01706-f020">Figure 20</xref>.</p>
+        <p>It can be seen that transition occurs on the upper surface of both airfoils and then laminar separation bubbles form at <italic>Tu</italic> = 0.6%. The generation of the laminar separation bubble changes the effective shape of the airfoil, increases the curvature of the upper surface of the airfoil (<xref ref-type="fig" rid="applsci-10-01706-f020">Figure 20</xref>c) so that the lift coefficient of the airfoil at <italic>Tu</italic> = 0.6% is bigger than that at <italic>Tu</italic> = 6%, and also causes the nonlinear phenomenon of the lift coefficient at small angle of attack as shown in <xref ref-type="fig" rid="applsci-10-01706-f009">Figure 9</xref>a and <xref ref-type="fig" rid="applsci-10-01706-f010">Figure 10</xref>a. However, when the separation bubble size is small or forms near the trailing edge of the airfoil, it has little effect on the lift characteristics of the airfoil.</p>
+      </sec>
+    </sec>
+    <sec id="sec5-applsci-10-01706" sec-type="discussion">
+      <title>5. Discussion</title>
+      <p>Through the comparison of the aerodynamic performance of different airfoils with different turbulence intensities and Reynolds numbers, it is found that the flow field around the airfoil is very unstable under low Reynolds number conditions, and the flow phenomenon on the suction side of the airfoil is abundant. The effects of turbulence intensity mainly appeared to be that with the increase of turbulence intensity, the aerodynamic performance of airfoil becomes more stable, the lift improves, the stalling angle increases, and the occurrence of an LSB or flow separation can be suppressed to a certain extent.</p>
+      <p>The numerical results show that under low Reynolds number conditions, the level of the turbulence intensity determines the flow characteristics (The external factors such as surface roughness and noise are not considered in this paper). In the fully developed turbulent boundary layer, most of the velocity fluctuation originate from the average shear flow, which is reflected in the production term of the turbulent kinetic energy equation. If the freestream turbulence is strong, the higher velocity fluctuations outside the boundary layer diffuse into the boundary layer near the airfoil surface. The intensity of this diffusion effect directly determines the occurrence of the transition. If the freestream turbulence is weak, the occurrence of transition is hardly affected by external disturbances, but basically caused by the instability of its inner flow so that external disturbances are only as a trigger. Mayle [<xref ref-type="bibr" rid="B39-applsci-10-01706">39</xref>] pointed out that when the freestream turbulence intensity is higher than 3%, the effect of pressure gradient on the transition can be ignored. Transition is mainly affected by external disturbances. When the turbulence intensity is less than 1%, the pressure gradient and shear flow dominate the stability of flow. And the occurrence of transition at turbulence intensity of 1%–3% is affected by both external and inner factors such as freestream turbulence intensity and pressure gradient.</p>
+      <p>The increase of the Reynolds number also causes the transition to move towards the leading edge, so that the lift and stalling angle increase, but the mechanism of the earlier transition is different from that of turbulence intensity. The increase of turbulence intensity leads to an earlier transition because of the higher velocity fluctuations that penetrate within the boundary layer. However, the increase of the Reynolds number alters the state of the boundary layer at separation reducing the shear layer thickness and consequently its stability characteristics. Simoni [<xref ref-type="bibr" rid="B28-applsci-10-01706">28</xref>] also concluded that the Reynolds number significantly influences the time-mean boundary layer structure at separation. This translates into higher growth rates and different dynamic properties of the shedding phenomenon.</p>
+      <p>In addition, the evolution of the LSB structure on the suction side of the airfoil is closely related to the Reynolds number. Taking the medium angle of attack (<italic>α =</italic> 8°) of the NACA0012 airfoil at <italic>Tu</italic> = 0.6% as an example, at <italic>Re<sub>1</sub></italic> = 26,500, an eddy similar to a long laminar separation bubble emerges on the upper surface of the airfoil, but fails to reattach to the wall. At <italic>Re<sub>2</sub></italic> = 53,000, a small short laminar separation bubble is generated near the leading edge. At <italic>Re<sub>3</sub></italic> = 212,000, an LSB occurs on the upper surface of the airfoil near the trailing edge. These phenomena show that the generation of separation bubbles is closely related to the Reynolds number if the Reynolds number is too small, the laminar flow is not able to reattach to the wall after the transition, and it is difficult to form an LSB. As the Reynolds number increases, a complete LSB structure arises and the morphology of the LSB alters from a long separation bubble or a short separation bubble near the leading edge to a separation bubble near the trailing edge of the NACA0012 airfoil. It is worth noting that a separation bubble occurs at the trailing edge of the SD7037 airfoil at <italic>Re<sub>1</sub></italic> = 26,500, <italic>Tu</italic> = 6%, indicating that SD7037 has better low-Reynolds-number aerodynamic performance.</p>
+      <p>This conclusion is consistent with the empirical criterion given by Carmichael [<xref ref-type="bibr" rid="B40-applsci-10-01706">40</xref>]; Under natural laminar flow separation, the distance from flow separation to reattachment can be expressed as <italic>Re<sub>R</sub></italic> − <italic>Re<sub>S</sub></italic> = 50,000 (where <italic>Re<sub>R</sub></italic> is the Reynolds number of reattachment, <italic>Re<sub>S</sub></italic> is the Reynolds number of separation), which indicates that the separation flow of the airfoil will no longer reattach when the Reynolds number is less than 5 × 10<sup>4</sup>,. Meanwhile, if the Reynolds number is slightly higher than 5 × 10<sup>4</sup>, a separation bubble will occur. Additionally, if the low-Reynolds-number performance of the airfoil is excellent, the reattachment will also occur when the Reynolds number is less than 5 × 10<sup>4</sup>.</p>
+    </sec>
+    <sec id="sec6-applsci-10-01706" sec-type="conclusions">
+      <title>6. Conclusions</title>
+      <p>In this paper, a numerical study was conducted on the influence of turbulence intensity and Reynolds number on the mean topology and transition characteristics of flow separation to provide better understanding of the unsteady jet flow of TeDP UAV. Through the comparative analysis of the aerodynamic performance of the NACA0012 airfoil with experimental results, the numerical calculation method was verified. The effects of turbulence intensity and Reynolds number on aerodynamic performance of different airfoils, transition characteristics and evolution of LSBs were analyzed. The following conclusions are made.</p>
+      <p>The increasing freestream turbulence intensity results in earlier transition and reattachment. At small angle of attack and higher turbulence intensity levels, airfoil encounters a minor decrease in lift, whereas at pre-stall angle of attack, lift increases and stall is delayed. Similarly, the increasing Reynolds number results in higher local vorticity Reynolds number and smaller flow energy dissipation, contributing to a stronger effect of the overall surface shear and earlier transition. The shear layer around airfoil can resist an adverse pressure gradient for a longer distance so that aerodynamic performance of the airfoil improves. However, the mechanism of earlier transition is different. The increase of turbulence intensity leads to an earlier transition because of the higher velocity fluctuations that penetrate within the boundary layer. However, the increase of the Reynolds number alters the state of the boundary layer at separation, reducing the shear layer thickness and consequently its stability characteristics.</p>
+      <p>The generation of the LSB in laminar flow usually occurs at a Reynolds number of 50,000 and the evolution of the LSB structure on the suction side of the airfoil is closely related to Reynolds number and turbulence intensity. As the Reynolds number or turbulence intensity increases, the LSB will emerge earlier and its length will become shorter. The generation of the LSB changes the effective shape of the airfoil, and increases the curvature of the suction side of the airfoil, which causes the nonlinear phenomenon of the lift coefficient at small angle of attack. In addition, different airfoils have different sensibility to turbulence intensity and Reynolds number. Compared with the low-speed symmetrical airfoil, the low-Reynolds-number airfoil not only has superior performance in lift characteristics, but also in delaying flow separation. This research provides guidance for further airfoil design of the TeDP UAVs.</p>
+    </sec>
+  </body>
+  <ref-list>
+      <title>References</title>
+      <ref id="B1-applsci-10-01706">
+        <label>1.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Kong</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>Z.</given-names>
+            </name>
+          </person-group>
+          <article-title>Review of electric power system of distributed electric propulsion aircraft</article-title>
+          <source>Acta Aeronaut. Astronaut. Sin.</source>
+          <year>2018</year>
+          <volume>39</volume>
+          <fpage>51</fpage>
+          <lpage>67</lpage>
+        </element-citation>
+      </ref>
+      <ref id="B2-applsci-10-01706">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Nalianda</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Singh</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Turbo-electric distributed propulsion—Opportunities, benefits and challenges</article-title>
+          <source>Aircr. Eng. Aerosp. Technol.</source>
+          <year>2014</year>
+          <volume>86</volume>
+          <fpage>543</fpage>
+          <lpage>549</lpage>
+          <pub-id pub-id-type="doi">10.1108/AEAT-03-2014-0035</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B3-applsci-10-01706">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wang</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Zhu</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Zhou</surname>
+              <given-names>Z.</given-names>
+            </name>
+          </person-group>
+          <article-title>Distributed electric propulsion slipstream aerodynamic effects at low Reynolds number</article-title>
+          <source>Acta Aeronaut. Astronaut. Sin.</source>
+          <year>2016</year>
+          <volume>37</volume>
+          <fpage>2669</fpage>
+          <lpage>2678</lpage>
+        </element-citation>
+      </ref>
+      <ref id="B4-applsci-10-01706">
+        <label>4.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lee</surname>
+              <given-names>B.J.</given-names>
+            </name>
+            <name>
+              <surname>Liou</surname>
+              <given-names>M.F.</given-names>
+            </name>
+            <name>
+              <surname>Kim</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <article-title>Design of distributed mail-slot propulsion system on a hybrid wingbody air-craft, AIAA-2018-3954</article-title>
+          <source>Proceedings of the 2018 Applied Aerodynamics Conference</source>
+          <conf-loc>Atlanta, GA, USA</conf-loc>
+          <conf-date>25–29 June 2018</conf-date>
+        </element-citation>
+      </ref>
+      <ref id="B5-applsci-10-01706">
+        <label>5.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gibson</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Green</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Schiltgen</surname>
+              <given-names>B.</given-names>
+            </name>
+          </person-group>
+          <source>TurboElectric Distributed Propulsion (TeDP) Design, Performance, Bene-fits, Concerns and Considerations for both Conventional Non-Superconducting and Cryogenically Cooled Super-conducting Machines in a Propulsion System Architecture for Conventional Tube-and-Wing Configuration</source>
+          <publisher-name>ISABE</publisher-name>
+          <publisher-loc>Busan, Korea</publisher-loc>
+          <year>2013</year>
+        </element-citation>
+      </ref>
+      <ref id="B6-applsci-10-01706">
+        <label>6.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Winslow</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Otsuka</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <article-title>Basic understanding of airfoil characteristics at low reynolds numbers (104–105)</article-title>
+          <source>J. Aircr.</source>
+          <year>2017</year>
+          <volume>55</volume>
+          <fpage>1050</fpage>
+          <lpage>1061</lpage>
+          <pub-id pub-id-type="doi">10.2514/1.C034415</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B7-applsci-10-01706">
+        <label>7.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mueller</surname>
+              <given-names>T.J.</given-names>
+            </name>
+            <name>
+              <surname>Pohlen</surname>
+              <given-names>L.J.</given-names>
+            </name>
+            <name>
+              <surname>Conigliaro</surname>
+              <given-names>P.E.</given-names>
+            </name>
+            <name>
+              <surname>Jansen</surname>
+              <given-names>B.J.</given-names>
+            </name>
+          </person-group>
+          <article-title>The influence of freestream disturbances on low reynolds number airfoil experiments</article-title>
+          <source>Exp. Fluids</source>
+          <year>1983</year>
+          <volume>1</volume>
+          <fpage>3</fpage>
+          <lpage>14</lpage>
+          <pub-id pub-id-type="doi">10.1007/BF00282261</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B8-applsci-10-01706">
+        <label>8.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Boiko</surname>
+              <given-names>A.V.</given-names>
+            </name>
+            <name>
+              <surname>Grek</surname>
+              <given-names>G.R.</given-names>
+            </name>
+            <name>
+              <surname>Dovgal</surname>
+              <given-names>A.V.</given-names>
+            </name>
+            <name>
+              <surname>Kozlov</surname>
+              <given-names>V.V.</given-names>
+            </name>
+            <name>
+              <surname>Dowling</surname>
+              <given-names>D.R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Origin of turbulence in near-wall flows</article-title>
+          <source>Appl. Mech. Rev.</source>
+          <year>2003</year>
+          <volume>56</volume>
+          <fpage>B13</fpage>
+          <pub-id pub-id-type="doi">10.1115/1.1523367</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B9-applsci-10-01706">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Argyropoulos</surname>
+              <given-names>C.D.</given-names>
+            </name>
+            <name>
+              <surname>Markatos</surname>
+              <given-names>N.C.</given-names>
+            </name>
+          </person-group>
+          <article-title>Recent advances on the numerical modelling of turbulent flows</article-title>
+          <source>Appl. Math. Model.</source>
+          <year>2015</year>
+          <volume>39</volume>
+          <fpage>693</fpage>
+          <lpage>732</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.apm.2014.07.001</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B10-applsci-10-01706">
+        <label>10.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lengani</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Simoni</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <article-title>Recognition of coherent structures in the boundary layer of a low-pressure-turbine blade for different freestream turbulence intensity levels</article-title>
+          <source>Int. J. Heat Fluid Flow</source>
+          <year>2015</year>
+          <volume>54</volume>
+          <fpage>1</fpage>
+          <lpage>13</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.ijheatfluidflow.2015.04.003</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B11-applsci-10-01706">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Porté-Agel</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Wu</surname>
+              <given-names>Y.T.</given-names>
+            </name>
+            <name>
+              <surname>Lu</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <article-title>Large-eddy simulation of atmospheric boundary layer flow through wind turbines and wind farms</article-title>
+          <source>J. Wind Eng. Ind. Aerodyn.</source>
+          <year>2011</year>
+          <volume>99</volume>
+          <fpage>154</fpage>
+          <lpage>168</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.jweia.2011.01.011</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B12-applsci-10-01706">
+        <label>12.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gramespacher</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Albiez</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <article-title>The generation of grid turbulence with continuously adjustable intensity and length scales</article-title>
+          <source>Exp. Fluids</source>
+          <year>2019</year>
+          <volume>60</volume>
+          <fpage>85</fpage>
+          <pub-id pub-id-type="doi">10.1007/s00348-019-2727-0</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B13-applsci-10-01706">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Grzelak</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <article-title>Influence of freestream turbulence intensity on bypass transition parameters in a boundary layer</article-title>
+          <source>J. Fluids Eng.</source>
+          <year>2017</year>
+          <volume>139</volume>
+          <fpage>051201</fpage>
+          <pub-id pub-id-type="doi">10.1115/1.4035632</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B14-applsci-10-01706">
+        <label>14.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hancock</surname>
+              <given-names>P.E.</given-names>
+            </name>
+            <name>
+              <surname>Bradshaw</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <article-title>The effect of freestream turbulence on turbine boundary layers</article-title>
+          <source>J. Fluids Eng.</source>
+          <year>1983</year>
+          <volume>105</volume>
+          <fpage>284</fpage>
+          <lpage>294</lpage>
+          <pub-id pub-id-type="doi">10.1115/1.3240989</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B15-applsci-10-01706">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hillier</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Cherry</surname>
+              <given-names>N.J.</given-names>
+            </name>
+          </person-group>
+          <article-title>The effects of stream turbulence on separation bubbles</article-title>
+          <source>J. Wind Eng. Ind. Aerodyn.</source>
+          <year>1981</year>
+          <volume>8</volume>
+          <fpage>49</fpage>
+          <lpage>58</lpage>
+          <pub-id pub-id-type="doi">10.1016/0167-6105(81)90007-6</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B16-applsci-10-01706">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Fransson</surname>
+              <given-names>J.H.M.</given-names>
+            </name>
+            <name>
+              <surname>Matsubara</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Transition induced by free-stream turbulence</article-title>
+          <source>J. Fluids Mech.</source>
+          <year>2005</year>
+          <volume>527</volume>
+          <fpage>1</fpage>
+          <lpage>25</lpage>
+          <pub-id pub-id-type="doi">10.1017/S0022112004002770</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B17-applsci-10-01706">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Jacobs</surname>
+              <given-names>R.G.</given-names>
+            </name>
+            <name>
+              <surname>Durbin</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <article-title>Simulations of bypass transition</article-title>
+          <source>J. Fluids Mech.</source>
+          <year>2001</year>
+          <volume>428</volume>
+          <fpage>185</fpage>
+          <lpage>212</lpage>
+          <pub-id pub-id-type="doi">10.1017/S0022112000002469</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B18-applsci-10-01706">
+        <label>18.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Marxen</surname>
+              <given-names>O.</given-names>
+            </name>
+            <name>
+              <surname>Lang</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Rist</surname>
+              <given-names>U.</given-names>
+            </name>
+          </person-group>
+          <article-title>A Combined experimental/numerical study of unsteady phenomena in a laminar separation bubble</article-title>
+          <source>Flow Turbul. Combust.</source>
+          <year>2003</year>
+          <volume>71</volume>
+          <fpage>133</fpage>
+          <lpage>146</lpage>
+          <pub-id pub-id-type="doi">10.1023/B:APPL.0000014928.69394.50</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B19-applsci-10-01706">
+        <label>19.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>McAuliffe</surname>
+              <given-names>B.R.</given-names>
+            </name>
+            <name>
+              <surname>Yaras</surname>
+              <given-names>M.I.</given-names>
+            </name>
+          </person-group>
+          <article-title>Transition mechanisms in separation bubbles under low- and elevated-freestream turbulence</article-title>
+          <source>J. Turbomach.</source>
+          <year>2010</year>
+          <volume>132</volume>
+          <fpage>011004</fpage>
+          <pub-id pub-id-type="doi">10.1115/1.2812949</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B20-applsci-10-01706">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cao</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Ting</surname>
+              <given-names>D.S.</given-names>
+            </name>
+          </person-group>
+          <article-title>The Performance of a high-lift airfoil in turbulent wind</article-title>
+          <source>Wind Eng.</source>
+          <year>2011</year>
+          <volume>35</volume>
+          <fpage>179</fpage>
+          <lpage>196</lpage>
+          <pub-id pub-id-type="doi">10.1260/0309-524X.35.2.179</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B21-applsci-10-01706">
+        <label>21.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mistf</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mean loading effects on the surface pressure fluctuations on an airfoil in turbulence: AIAA-2001-2211</article-title>
+          <source>Proceedings of the 7th AIAA/CEAS Aeroacoustics Conference and Exhibit, AIAA</source>
+          <conf-loc>Maastricht, The Netherlands</conf-loc>
+          <conf-date>28–30 May 2001</conf-date>
+        </element-citation>
+      </ref>
+      <ref id="B22-applsci-10-01706">
+        <label>22.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Istvan</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Turbulence intensity effects on laminar separation bubbles formed over an airfoil</article-title>
+          <source>AIAA J.</source>
+          <year>2018</year>
+          <volume>56</volume>
+          <fpage>335</fpage>
+          <lpage>1347</lpage>
+          <pub-id pub-id-type="doi">10.2514/1.J056453</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B23-applsci-10-01706">
+        <label>23.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Istvan</surname>
+              <given-names>M.S.</given-names>
+            </name>
+            <name>
+              <surname>Yarusevych</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effects of free-stream turbulence intensity on transition in a laminar separation bubble formed over an airfoil</article-title>
+          <source>Exp. Fluids</source>
+          <year>2018</year>
+          <volume>59</volume>
+          <fpage>52</fpage>
+          <pub-id pub-id-type="doi">10.1007/s00348-018-2511-6</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B24-applsci-10-01706">
+        <label>24.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bryan</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>McGranahan</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Selig</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Surface oil flow measurements on several airfoils at low reynolds numbers. AIAA-2003-4067</article-title>
+          <source>Proceedings of the 21st AIAA Applied Aerodynamics Conference</source>
+          <conf-loc>Orlando, FL, USA</conf-loc>
+          <conf-date>23–26 June 2003</conf-date>
+        </element-citation>
+      </ref>
+      <ref id="B25-applsci-10-01706">
+        <label>25.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wang</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Mi</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effect of large turbulence intensity on airfoil load and flow</article-title>
+          <source>Acta Aeronaut. Astronaut. Sin.</source>
+          <year>2011</year>
+          <volume>32</volume>
+          <fpage>41</fpage>
+          <lpage>48</lpage>
+        </element-citation>
+      </ref>
+      <ref id="B26-applsci-10-01706">
+        <label>26.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Li</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effect of turbulence intensity on airfoil flow: Numerical simulations and experimental measurements</article-title>
+          <source>Appl. Math. Mech.</source>
+          <year>2011</year>
+          <volume>32</volume>
+          <fpage>964</fpage>
+          <lpage>972</lpage>
+          <pub-id pub-id-type="doi">10.1007/s10483-011-1478-8</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B27-applsci-10-01706">
+        <label>27.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Arunvinthan</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Nadaraja</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Aerodynamic characteristics of unsymmetrical aerofoil at various turbulence intensities</article-title>
+          <source>Chin. J. Aeronaut.</source>
+          <year>2019</year>
+          <volume>32</volume>
+          <fpage>2395</fpage>
+          <lpage>2407</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.cja.2019.05.014</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B28-applsci-10-01706">
+        <label>28.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Simoni</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Lengani</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <article-title>Inspection of the dynamic properties of laminar separation bubbles: Free-stream turbulence intensity effects for different Reynolds numbers</article-title>
+          <source>Exp. Fluids</source>
+          <year>2017</year>
+          <volume>58</volume>
+          <fpage>66</fpage>
+          <pub-id pub-id-type="doi">10.1007/s00348-017-2353-7</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B29-applsci-10-01706">
+        <label>29.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Chen</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <source>On the Transition Prediction for Aeronautical Application</source>
+          <publisher-name>Northwestern Polytechnical University. Press</publisher-name>
+          <publisher-loc>Xi’an, China</publisher-loc>
+          <year>2008</year>
+          <volume>23–35</volume>
+          <fpage>44</fpage>
+          <lpage>46</lpage>
+        </element-citation>
+      </ref>
+      <ref id="B30-applsci-10-01706">
+        <label>30.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Menter</surname>
+              <given-names>F.R.</given-names>
+            </name>
+            <name>
+              <surname>Langtry</surname>
+              <given-names>R.B.</given-names>
+            </name>
+            <name>
+              <surname>Likki</surname>
+              <given-names>S.R.</given-names>
+            </name>
+            <name>
+              <surname>Suzen</surname>
+              <given-names>Y.B.</given-names>
+            </name>
+            <name>
+              <surname>Huang</surname>
+              <given-names>P.G.</given-names>
+            </name>
+            <name>
+              <surname>Völker</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>A correlation based transition model using local variables Part 1—Model formulation: ASME 2004-GT-53452</article-title>
+          <source>Proceedings of the Turbo Expo 2004: Power for Land, Sea, and Air</source>
+          <conf-loc>Vienna, Austria</conf-loc>
+          <conf-date>14–17 June 2004</conf-date>
+        </element-citation>
+      </ref>
+      <ref id="B31-applsci-10-01706">
+        <label>31.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Langtry</surname>
+              <given-names>R.B.</given-names>
+            </name>
+            <name>
+              <surname>Menter</surname>
+              <given-names>F.R.</given-names>
+            </name>
+            <name>
+              <surname>Likki</surname>
+              <given-names>S.R.</given-names>
+            </name>
+          </person-group>
+          <article-title>A Correlation based transition model using local variables Part 2-Test cases and industrial applications, ASME 2004-GT-53434</article-title>
+          <source>Proceedings of the Turbo Expo 2004: Power for Land, Sea, and Air</source>
+          <conf-loc>Vienna, Austria</conf-loc>
+          <conf-date>14–17 June 2004</conf-date>
+        </element-citation>
+      </ref>
+      <ref id="B32-applsci-10-01706">
+        <label>32.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mistf</surname>
+              <given-names>M.T.</given-names>
+            </name>
+            <name>
+              <surname>Obayashi</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Application of local correlation-based transition model to flows around wings, AIAA-2006-918</article-title>
+          <source>Proceedings of the 44th AIAA Aerospace Sciences Meeting and Exhibit</source>
+          <conf-loc>Reston, VA, USA</conf-loc>
+          <conf-date>9–12 January 2006</conf-date>
+        </element-citation>
+      </ref>
+      <ref id="B33-applsci-10-01706">
+        <label>33.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Jang</surname>
+              <given-names>D.S.</given-names>
+            </name>
+            <name>
+              <surname>Jetli</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Comparison of the PISO, SIMPLER, and SIMPLEC algorithms for the treatment of the pressure-velocity coupling in steady flow promblems</article-title>
+          <source>Numer. Heat Transf.</source>
+          <year>1986</year>
+          <volume>10</volume>
+          <fpage>209</fpage>
+          <lpage>228</lpage>
+          <pub-id pub-id-type="doi">10.1080/10407788608913517</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B34-applsci-10-01706">
+        <label>34.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Shen</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Michelsen</surname>
+              <given-names>J.A.</given-names>
+            </name>
+          </person-group>
+          <article-title>An improved SIMPLEC method on collocated grids for steady and unsteady flow computations</article-title>
+          <source>Numer. Heat Transf.</source>
+          <year>2003</year>
+          <volume>43</volume>
+          <fpage>221</fpage>
+          <lpage>239</lpage>
+          <pub-id pub-id-type="doi">10.1080/713836202</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B35-applsci-10-01706">
+        <label>35.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wahidi</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Bridges</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <article-title>Experimental Investigation of the Boundary Layer and Pressure Measurements on Airfoils with Laminar Separation Bubbles. AIAA-2009-4278</article-title>
+          <source>Proceedings of the 39th AIAA Fluid Dynamics Conference</source>
+          <conf-loc>San Antonio, TX, USA</conf-loc>
+          <conf-date>22–25 June 2009</conf-date>
+        </element-citation>
+      </ref>
+      <ref id="B36-applsci-10-01706">
+        <label>36.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Counsil</surname>
+              <given-names>J.N.N.</given-names>
+            </name>
+            <name>
+              <surname>Goni Boulama</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <article-title>Validating the URANS shear stress transport γ −Reθ model for low-Reynolds-number external aerodynamics</article-title>
+          <source>Int. J. Numer. Meth. Fluids</source>
+          <year>2012</year>
+          <volume>69</volume>
+          <fpage>1411</fpage>
+          <lpage>1432</lpage>
+          <pub-id pub-id-type="doi">10.1002/fld.2651</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B37-applsci-10-01706">
+        <label>37.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Selig</surname>
+              <given-names>M.S.</given-names>
+            </name>
+            <name>
+              <surname>Guglielmo</surname>
+              <given-names>J.J.</given-names>
+            </name>
+            <name>
+              <surname>Broeren</surname>
+              <given-names>A.P.</given-names>
+            </name>
+            <name>
+              <surname>Giguere</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <source>Summary of Low-Speed Airfoil Data</source>
+          <publisher-name>SoarTech Publications</publisher-name>
+          <publisher-loc>Virginia Beach, VA, USA</publisher-loc>
+          <year>1995</year>
+          <volume>Volume 1</volume>
+        </element-citation>
+      </ref>
+      <ref id="B38-applsci-10-01706">
+        <label>38.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zhang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Zhao</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <article-title>The influence of Reynolds number on boundary layer development and stall characteristics of airfoil</article-title>
+          <source>Adv. Aeronaut. Sci. Eng.</source>
+          <year>2019</year>
+          <volume>10</volume>
+          <fpage>319</fpage>
+          <lpage>329</lpage>
+        </element-citation>
+      </ref>
+      <ref id="B39-applsci-10-01706">
+        <label>39.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mayle</surname>
+              <given-names>R.E.</given-names>
+            </name>
+          </person-group>
+          <article-title>The role of laminar-turbulent transition in gas turbine engines</article-title>
+          <source>ASME J. Turbomach.</source>
+          <year>1991</year>
+          <volume>113</volume>
+          <fpage>509</fpage>
+          <lpage>537</lpage>
+          <pub-id pub-id-type="doi">10.1115/1.2929110</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B40-applsci-10-01706">
+        <label>40.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Carmichael</surname>
+              <given-names>B.H.</given-names>
+            </name>
+          </person-group>
+          <source>Low Reynolds Number Airfoil Survey: NASA CR 1165803</source>
+          <publisher-name>NASA</publisher-name>
+          <publisher-loc>Washington, DC, USA</publisher-loc>
+          <year>1981</year>
+        </element-citation>
+      </ref>
+    </ref-list>
+    </artigo>

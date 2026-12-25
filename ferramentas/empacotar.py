@@ -4,13 +4,14 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NOMES = (".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
-         "uv.lock", "README.md", "docs/guia-tecnico.md", "docs/suporte.png", "docs/atendimento.md",
+NOMES = (".github/workflows/ubuntu.yml", ".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
+         "uv.lock", "README.md", "docs/guia-tecnico.md", "docs/suporte.png", "docs/atendimento.md", "docs/cobertura.md",
          "exemplo", "ferramentas/exemplo.py", "AGENTS.md", "setup.sh", "verificar.command",
          "ferramentas/Dockerfile", "ferramentas/bambu.sh", "ferramentas/scad.sh", "ferramentas/python-lab",
          "ferramentas/projeto.ignore", "ferramentas/projeto.md", "ferramentas/projeto.py",
          "ferramentas/empacotar.py", "materiais/bambu-pla-basic-v3.json")
-PADROES = (".agents/skills/*/SKILL.md", ".agents/skills/*/agents/openai.yaml",
+PADROES = (".agents/skills/validar-engenharia/references/artigos/*.xml",
+           ".agents/skills/*/SKILL.md", ".agents/skills/*/agents/openai.yaml",
            ".agents/skills/*/references/*.md", ".agents/skills/*/scripts/*.py",
            ".agents/skills/*/scripts/*.mjs", ".agents/skills/*/assets/*.scad",
            ".agents/skills/*/assets/*.json", "src/laboratorio3d/*.py", "tests/test_*.py")

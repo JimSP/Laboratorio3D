@@ -1,9 +1,11 @@
 ---
 name: planejar-ensaios
-description: Planejar ou retomar campanhas de engenharia com várias variantes, cenários ou etapas de fabricação e simulação. Para uma operação isolada, usar a especialidade correspondente.
+description: Conduzir pedidos abertos de criação, diagnóstico ou otimização desde a pesquisa até a decisão. Comparar hipóteses, variantes e cenários e retomar trabalhos.
 ---
 
 # Planejamento de ensaios
+
+Para decisões, aplique o [método de investigação](references/investigacao.md) ao problema concreto.
 
 Defina a pergunta, o objetivo, as restrições declaradas e a comparação que mudaria a decisão. Trate variáveis observadas separadamente das que o usuário deseja otimizar. Se faltar um limite, informe a curva ou a sensibilidade que os dados permitem.
 
@@ -16,3 +18,7 @@ Grave saídas por caso em resultados/<id>/. Para retomar, confira as entradas, o
 Para estudos com múltiplos fatores ou retomada de lotes, use [Campanhas comparáveis](references/campanhas.md).
 
 Para embasar uma decisão técnica, consulte só as fichas pertinentes da [biblioteca científica](../validar-engenharia/references/biblioteca.md) (N4). Confira o nível de leitura antes de atribuir uma conclusão ao artigo.
+
+Para uma decisão técnica, pesquise por iniciativa própria com `./python-lab .agents/skills/validar-engenharia/scripts/buscar.py "termos do problema"` no projeto. Busque mecanismo e consequência, inclusive em inglês. Leia a seção pertinente com o mesmo script e, por exemplo, `F6 --secao 2`. O resultado da busca indica relevância textual. Confirme o método, contexto, limitações e fonte antes de confiar nele. Use a evidência para prever um efeito, escolher o ensaio e interpretar o resultado. Cite o documento e a seção na conclusão. Se faltar cobertura, consulte fontes primárias externas com termos genéricos e confira a aplicação ao caso. Salve a síntese no projeto. Incorpore conhecimento geral às fichas compartilhadas quando autorizado, com proveniência e revisão, sem conteúdo privado.
+
+Identifique o obstáculo e siga o [mapa de recursos e execução de campanhas](references/recursos.md). Retome as evidências disponíveis e investigue a próxima decisão sem depender de novas instruções para cada ferramenta.

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture
 def lab(tmp_path):
     # Só a infraestrutura é ligada à instalação. Projetos são descartáveis.
-    for nome in (".agents", "materiais", ".venv"):
+    for nome in (".agents", "materiais", ".venv", "src"):
         (tmp_path/nome).symlink_to(ROOT/nome)
     shutil.copytree(ROOT/"ferramentas", tmp_path/"ferramentas")
     return tmp_path
@@ -124,6 +124,7 @@ def test_modulos_e_pdf(lab):
     pasta = preparar(lab, "estudo")
     (pasta/"ensaios/medida.py").write_text("comprimento = 42")
     (pasta/"ensaios/caso.py").write_text("""from medida import comprimento
+from laboratorio3d.campanha import executar
 import pymupdf
 doc = pymupdf.open()
 page = doc.new_page()
@@ -379,3 +380,17 @@ def test_comparar_e_precificar(lab):
     assert sum(c["reutilizado"] for c in retomada["casos"]) == 1
     (anterior/"saida/plate_1.gcode").write_text("incompleto")
     assert rapido["processo"] in executar("tempo", ok=False)["falhas"]
+
+
+def test_biblioteca_no_projeto(lab):
+    pasta = preparar(lab, "pesquisa")
+    script = ".agents/skills/validar-engenharia/scripts/buscar.py"
+    for termos, codigo in [("demora e gasta filamento","F6"), ("encaixe apertado","F4"),
+                            ("turbulência de entrada","A9"), ("malha convergência","N1")]:
+        r = executar_local(pasta, script, termos)
+        assert r.returncode == 0 and r.stdout.startswith(codigo+" "), r
+    for codigo in ("F2", "F4", "F6", "F7", "A9"):
+        r = executar_local(pasta, script, codigo, "--secao", "2")
+        assert r.returncode == 0 and "doi.org/10.3390/" in r.stdout and len(r.stdout)>200, r
+    assert executar_local(pasta, script, "../privado", "--secao", "1").returncode != 0
+    assert "Sem ficha" in executar_local(pasta, script, "xyzzyqq").stdout

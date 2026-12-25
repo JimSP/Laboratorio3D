@@ -25,3 +25,28 @@ Foram executadas 14 sessões temporárias do Codex em macOS, com seis pedidos in
 Na primeira rodada houve respostas com links para dados internos e perguntas em excesso. Na segunda, a falta de informação sobre a máquina ainda levou a um fatiamento de referência sem que ele tivesse sido solicitado. Após os ajustes, o pedido sobre a própria máquina parou na pergunta de identificação e o pedido de uma referência gerou a estimativa. O projeto com perfil informado retornou 35 min 33 s e 26,74 g. A demonstração em ambiente já preparado produziu a página com as três alternativas.
 
 Esta amostra inclui tentativas anteriores às correções. Não representa uma taxa de acerto para pedidos inéditos. O conteúdo do HTML e os arquivos vinculados foram verificados. A interação com o mouse e a instalação em um computador sem pré-requisitos não foram avaliadas nessas sessões.
+
+## Decisões autônomas com dois limites
+
+Duas sessões independentes no Mac receberam um suporte fictício e dados de impressão. Não receberam comandos de operação do laboratório. A primeira comparou quatro combinações para reduzir tempo até 29 g. Entre elas, a alternativa de 0,24 mm e 10% reduziu a previsão de 1 h 06 min 16 s para 1 h 00 min 47 s, com 26,45 g.
+
+Na segunda, a pessoa apenas informou que o processo atual falhava. Precisava de menos de 65 minutos, até 25 g e da mesma forma e posição. O assistente pesquisou a [biblioteca local](../.agents/skills/validar-engenharia/references/artigos.md), consultou a seção 2 de [Moradi et al.](https://doi.org/10.3390/machines11100950), cruzou dois perfis e quatro densidades e conferiu trajetórias no Bambu Studio 02.09.02.65 para A2L de 0,4 mm, PLA Basic e mesa PEI texturizada. A literatura orientou a escolha dos fatores. Os números abaixo vieram do fatiamento.
+
+| Perfil | Grade | Tempo estimado | Massa estimada | Atende |
+|---|---:|---:|---:|---|
+| 0,20 mm | 15% | 1h06min16s | 27,19 g | Não |
+| 0,20 mm | 10% | 1h04min32s | 24,94 g | Sim |
+| 0,20 mm | 8% | 1h02min55s | 23,96 g | Sim |
+| 0,20 mm | 6% | 1h01min44s | 22,81 g | Sim |
+| 0,24 mm | 15% | 1h02min55s | 28,69 g | Não |
+| 0,24 mm | 10% | 1h00min47s | 26,45 g | Não |
+| 0,24 mm | 8% | 59min45s | 25,59 g | Não |
+| 0,24 mm | 6% | 58min55s | 24,57 g | Sim |
+
+A recomendação de 0,20 mm com 8% preservou o perfil inicial, deixou margem de 125 s e 1,04 g e limitou o vão observado em uma diagonal de ponte a cerca de 6,2 mm, contra 12,1 mm com 6% no mesmo perfil. A preferência por margem e apoio foi uma decisão do assistente. A alternativa mais rápida também atendeu aos dois limites. Uma diagonal amostrada não determina o pior vão. O ensaio não mediu resistência, acabamento, consumo ou tempo físicos.
+
+A conferência posterior de todos os segmentos identificados como ponte nas quatro opções viáveis encontrou vãos máximos projetados de 23,30 mm nas três de 0,20 mm e 23,33 mm na de 0,24 mm. Foram usados os mesmos G-codes, considerando contato com o topo da camada anterior dentro da espessura extrudada. A vantagem local de 8% naquela diagonal não se estende ao maior vão. Para quem prioriza o menor tempo estimado, 0,24 mm com 6% foi a opção mais rápida. Para preservar o perfil e obter a maior margem de material, 0,20 mm com 6% foi a mais econômica. Nenhuma pode ser declarada superior em resistência com essas evidências.
+
+## Produção em lote
+
+Em um lote sintético no Mac, dois kits de dois blocos e uma tampa cada ocuparam uma mesa. O relatório HTML conferiu seis posições, 26 minutos arredondados, 10,22 g e preço de R$ 134,07 para lucro de R$ 20,00 por kit com custos fictícios. É uma demonstração do cálculo, sem cotação externa.

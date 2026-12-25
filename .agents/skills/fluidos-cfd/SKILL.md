@@ -23,3 +23,7 @@ Antes de definir a malha, classificar candidatos ou explicar diferenças entre s
 Para aeronaves, trajetória ou estabilidade de voo, consulte [Equilíbrio, estabilidade e lançamento](references/voo.md).
 
 Para embasar uma decisão técnica, consulte só as fichas pertinentes da [biblioteca científica](../validar-engenharia/references/biblioteca.md) (N1 a N3 e A1 a A8). Confira o nível de leitura antes de atribuir uma conclusão ao artigo.
+
+Em [scripts do projeto](../planejar-ensaios/references/recursos.md), use `laboratorio3d.fluidos.rodar(pasta, comandos, timeout)` com uma cópia local confiável do caso em resultados e uma lista de listas de argumentos OpenFOAM. Confira checkMesh, resíduos e histórico das forças. Use `integrar(centros_m, vetores_area_m2, pressao_pa, referencia_m, cisalhamento_pa)` com normais para fora do sólido. Converta pressão cinemática em Pa quando aplicável. Declare se o cisalhamento ficou ausente.
+
+Para movimento longitudinal, use `laboratorio3d.voo.polar` com velocidades, ângulos em graus e grade de CL, CD e Cm referidos ao CG. Passe a tabela a `simular` com massa, inércia de arfagem, geometria, condições iniciais, derivadas de taxa justificadas e passo em SI conforme a assinatura. Examine toda a trajetória, variação do passo e domínio da polar. Ar parado, movimento plano e contato pela altura de referência limitam a previsão. Verifique estabilidade lateral separadamente.

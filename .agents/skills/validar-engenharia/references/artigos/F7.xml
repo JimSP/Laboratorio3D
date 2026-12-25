@@ -1,0 +1,1415 @@
+<artigo doi="10.3390/ma14092195" origem="https://mdpi-res.com/d_attachment/materials/materials-14-02195/article_deploy/materials-14-02195.xml"><autores>Tanner David Harpool, Ibrahim Mohammed Alarifi, Basheer A. Alshammari, Abdul Aabid, Muneer Baig, Rizwan Ahmed Malik, Ahmed Mohamed Sayed, Ramazan Asmatulu, Tarek Mohamed Ahmed Ali EL-Bagory</autores><titulo>Evaluation of the Infill Design on the Tensile Response of 3D Printed Polylactic Acid Polymer</titulo><adaptacao>Extrato XML para consulta. Metadados reduzidos. Sem arquivos externos.</adaptacao><permissions xmlns:xlink="http://www.w3.org/1999/xlink">
+        <copyright-statement>© 2021 by the authors.</copyright-statement>
+        <copyright-year>2021</copyright-year>
+        <license license-type="open-access">
+          <license-p>Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (<ext-link ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</ext-link>).</license-p>
+        </license>
+      </permissions>
+      <abstract>
+        <p>The current study explores the effects of geometrical shapes of the infills on the 3D printed polylactic acid (PLA) plastic on the tensile properties. For this purpose, by utilizing an accessible supply desktop printer, specimens of diamond, rectangular, and hexagonal infill patterns were produced using the fused filament fabrication (FFF) 3D printing technique. Additionally, solid samples were printed for comparison. The printed tensile test specimens were conducted at environmental temperature, Ta of 23 °C and crosshead speed, V<sub>C.H</sub> of 5 mm/min. Mainly, this study focuses on investigating the percentage infill with respect to the cross-sectional area of the investigated samples. The mechanical properties, i.e., modulus of toughness, ultimate tensile stress, yield stress, and percent elongation, were explored for each sample having a different geometrical infill design. The test outcomes for each pattern were systematically compared. To further validate the experimental results, a computer simulation using finite element analysis was also performed and contrasted with the experimental tensile tests. The experimental results mainly suggested a brittle behavior for solidly infilled specimen, while rectangular, diamond, and hexagonal infill patterns showed ductile-like behavior (fine size and texture of infills). This brittleness may be due to the relatively higher infill density results that led to the high bonding adhesion of the printed layers, and the size and thickness effects of the solid substrate. It made the solidly infilled specimen structure denser and brittle. Among all structures, hexagon geometrical infill showed relative improvement in the mechanical properties (highest ultimate tensile stress and modulus values 1759.4 MPa and 57.74 MPa, respectively) compared with other geometrical infills. Therefore, the geometrical infill effects play an important role in selecting the suitable mechanical property’s values in industrial applications.</p>
+      </abstract>
+      <body>
+    <sec id="sec1-materials-14-02195" sec-type="intro">
+      <title>1. Introduction</title>
+      <p>An engineering design involves a basic idea, proper planning, material selection, and an optimized manufacturing process regardless of the desired product or component. The proper execution of all steps to make an engineering product or component results in significant benefits in terms of low expenditures, decrease in the chances of failures during service, and reduced manufacturing time, which gives significant advantages over other market competitors. Often, several possible options with different combinations are available, and it seems logical that there exists an optimal solution. A more state-of-the-art approach to address this complex issue is provided by the recent fast-growing field of 3D printing technology [<xref ref-type="bibr" rid="B1-materials-14-02195">1</xref>,<xref ref-type="bibr" rid="B2-materials-14-02195">2</xref>,<xref ref-type="bibr" rid="B3-materials-14-02195">3</xref>,<xref ref-type="bibr" rid="B4-materials-14-02195">4</xref>]. During the last decade, 3D printing has made significant developments in industrial products. One of the main advantages of 3D printing is converting industrial products from a proposal to an actual application in minimum time. Three-dimensional printing has a huge capacity to create any type of part. It allows the user to make various tailored inputs before the commencement of the printing procedure. A most valuable factor, (especially for structural parts) is the kind and ratio of component infill. It seems ideal to put an idea in the form of a digital file of any size and shape and bring it into the real world relatively quickly in the form of a solid entity by using 3D printing technology. However, some shortcomings include the lack of consistency in strength, quality, or reliability of the fabricated product that needs to be overcome for various infills. Lee JY et al. observed the various 3D printing industrial applications of innovative materials, such as ceramics, electronics, biomaterials, composites, and smart materials [<xref ref-type="bibr" rid="B4-materials-14-02195">4</xref>].</p>
+      <p>Fused filament fabrication (FFF) is an extensively adopted additive manufacturing technology for thermoplastics materials due to its user-friendliness, low cost, and rapid processing [<xref ref-type="bibr" rid="B5-materials-14-02195">5</xref>,<xref ref-type="bibr" rid="B6-materials-14-02195">6</xref>,<xref ref-type="bibr" rid="B7-materials-14-02195">7</xref>,<xref ref-type="bibr" rid="B8-materials-14-02195">8</xref>]. Nevertheless, elevated temperatures during this technique may result in potential thermal degradation, uneven corners and gaps, and low surface quality with shrinkage issues in the final product. Such issues with its relatively complex process due to a high number of input parameters make the optimization of this technique rather difficult [<xref ref-type="bibr" rid="B9-materials-14-02195">9</xref>,<xref ref-type="bibr" rid="B10-materials-14-02195">10</xref>]. Still, the FFF method is used to fabricate most polymers involving acrylonitrile butadiene styrene (ABS) [<xref ref-type="bibr" rid="B11-materials-14-02195">11</xref>,<xref ref-type="bibr" rid="B12-materials-14-02195">12</xref>,<xref ref-type="bibr" rid="B13-materials-14-02195">13</xref>,<xref ref-type="bibr" rid="B14-materials-14-02195">14</xref>], polylactic acid (PLA) [<xref ref-type="bibr" rid="B5-materials-14-02195">5</xref>,<xref ref-type="bibr" rid="B12-materials-14-02195">12</xref>,<xref ref-type="bibr" rid="B15-materials-14-02195">15</xref>,<xref ref-type="bibr" rid="B16-materials-14-02195">16</xref>,<xref ref-type="bibr" rid="B17-materials-14-02195">17</xref>,<xref ref-type="bibr" rid="B18-materials-14-02195">18</xref>,<xref ref-type="bibr" rid="B19-materials-14-02195">19</xref>], polyethylene terephthalate (PET), polycarbonate (PC), and so on. In 2019, Cuan-Urquizo et al. [<xref ref-type="bibr" rid="B15-materials-14-02195">15</xref>] and Harris et al. [<xref ref-type="bibr" rid="B16-materials-14-02195">16</xref>] comprehensively reviewed the relationship between materials, different process variables, and their corresponding impacts on the mechanical properties of FFF printed parts. The specific process included parameters/variables, and the material’s structure played a vital role in determining the final strength of printed parts. Furthermore, to obtain authentic and reliable estimation, a combination of characterization results should be considered. </p>
+      <p>Wang et al. [<xref ref-type="bibr" rid="B17-materials-14-02195">17</xref>] investigated the relationship between the Izod impact strength of printed PLA and two printing variables, plate temperature and layer height, and found that printed PLA at higher plate temperature showed significantly higher Izod impact strength as compared to injection molded PLA. This enhancement was attributed to the induction of smaller PLA crystals by the fused layer modeling (FLM) method. Dong et al. [<xref ref-type="bibr" rid="B18-materials-14-02195">18</xref>] successfully prepared 3D printed flexural, impact, and tensile testing specimens of PLA and PLA/wood fiber composites by considering 3D printing parameters; infill density, layer height, and the number of shells. From this study, it was found that PLA specimen showed much higher mechanical properties as compared to composite samples. It was reported that closely bounded layer-by-layer cross-sectional PLA structures result in enhancement of mechanical properties. </p>
+      <p>Additionally, weak interfacial bonding between PLA matrices and wood fibers (owing to randomly oriented fiber bundles of wood fibers) was the main cause of the relatively lower mechanical strengths of PLA/wood composites. Several researchers also investigated the effect of the process parameters on the flexural properties of the final product. The influences of raster angle, raster width, and layer height on the FFF-printed PLA flexural properties were investigated by Rajpurohit et al. [<xref ref-type="bibr" rid="B19-materials-14-02195">19</xref>]. The authors concluded that the layer height is the prime factor followed by the raster angle to enhance flexural strength. It was found that the flexural strength was inversely proportional to layer height and raster angle. They suggested that deposition of more layers at lower layer height with higher extrusion pressure (to deposit a thin layer) resulted in improved bonding of the layers and consequently, enhanced the flexural strength. It was also found that reduction in voids near the edge was affected by a variety of external perimeters and consequently increased the flexural strength [<xref ref-type="bibr" rid="B20-materials-14-02195">20</xref>]. Luzanin et al. [<xref ref-type="bibr" rid="B21-materials-14-02195">21</xref>] have studied the influence of raster angle, layer height, percentage infill, extrusion temperature, and speed on the flexural behavior of the PLA parts. They reported the highest flexural strength at 0° raster angle. Relatively higher flexural strength was found at a lower raster angle by Garg et al. [<xref ref-type="bibr" rid="B22-materials-14-02195">22</xref>]. Motaparti et al. [<xref ref-type="bibr" rid="B23-materials-14-02195">23</xref>] have investigated the influence of raster angle, build direction, and air gap on the flexural behavior of the fused deposition modelling (FDM) parts and reported higher flexural strength for the sample having conditions of 0°/90° raster angle and negative air gap. Rahman et al. [<xref ref-type="bibr" rid="B24-materials-14-02195">24</xref>] have systematically investigated the raster angle’s effect on the flexural, tensile, and compressive properties of FFF-produced polyether ether ketone (PEEK) materials. On the other hand, Bakarich et al. [<xref ref-type="bibr" rid="B25-materials-14-02195">25</xref>] explored the fiber-reinforced hydrogel composites fabricated by additive manufacturing 3D printing. A comprehensive review on metallic and ceramic parts produced by extrusion-based additive manufacturing was performed by Rane et al. [<xref ref-type="bibr" rid="B26-materials-14-02195">26</xref>]. To optimize the FFF process parameters for improving mechanical properties and the thermoplastic materials anisotropic behavior during their extrusion, numerous investigations have been carried out [<xref ref-type="bibr" rid="B10-materials-14-02195">10</xref>,<xref ref-type="bibr" rid="B13-materials-14-02195">13</xref>,<xref ref-type="bibr" rid="B14-materials-14-02195">14</xref>,<xref ref-type="bibr" rid="B26-materials-14-02195">26</xref>,<xref ref-type="bibr" rid="B27-materials-14-02195">27</xref>].</p>
+      <p>Angel et al. [<xref ref-type="bibr" rid="B13-materials-14-02195">13</xref>] explored the influence of tensile test sample geometry on anisotropic mechanical properties. They observed that the longitudinally printed specimens displayed ultimate tensile stress comparable to the vertically printed and transversal samples. Furthermore, the influence of the orientations of the PLA part builds on the tensile fatigue properties was explored by Afrose et al. [<xref ref-type="bibr" rid="B27-materials-14-02195">27</xref>]. The highest (38.7 MPa) ultimate tensile stress was found for the PLA specimen built-in X-direction compared to other samples. Despite all, certain differences are observed in the physical and mechanical properties of FFF and injection molding products. In this scenario, it is essential to evaluate the mechanical properties of the PLA 3D printed plastic parts processed by computer-based simulation and by the experimental technique (FFF). In the current work, four different shapes (solid specimen, rectangular, hexagonal, and diamond infill models) were used for 3D printed specimen according to ASTM D638-14 [<xref ref-type="bibr" rid="B28-materials-14-02195">28</xref>] standard to study the mechanical performance under the operating conditions. The tensile testing of printed tensile test specimens was carried out at room temperature, Ta of 23 °C and crosshead speed, V<sub>C.H</sub> of 5 mm/min. Furthermore, to predict the performance of the printed specimens, finite element analysis (FEA) was also conducted for the experimental validations at the operating conditions. Unlike previously published studies, the current research aims to observe the infill structure effects on the tensile properties of 3D printed PLA components to provide the designers and industrial manufacturers with an understanding of the FFF of the 3D printing technique. The motivation of the present study is to introduce the best pattern configuration at constant percentage infill equal to 15% infill for different patterns of the tensile test specimen under the same operating conditions. On the other hand, the study presents a comparison between the infill percentages in solid infill configuration by means of 100% infill and other patterns with percentage of 15% infill.</p>
+    </sec>
+    <sec id="sec2-materials-14-02195">
+      <title>2. Experimental Work</title>
+      <sec id="sec2dot1-materials-14-02195">
+        <title>2.1. Materials</title>
+        <p>PLA filament was purchased from a commonly known online source (3DXTECH, Grand Rapids, MI, USA). PLA is a biodegradable “bioplastic” that is insoluble with water and is made from plant-based materials [<xref ref-type="bibr" rid="B29-materials-14-02195">29</xref>]. The chemical composition structure of PLA can be seen in <xref ref-type="fig" rid="materials-14-02195-f001">Figure 1</xref> [<xref ref-type="bibr" rid="B30-materials-14-02195">30</xref>]. Generally, PLA is obtained from tapioca root, cornstarch, and sugar cane and is widely recognized as an eco-friendly biodegradable 3D printing material. PLA commences to melt and soften at around 50 °C. Hence, a relatively lower temperature (180–190 °C) of the extruder nozzle is required to obtain a printable form of PLA [<xref ref-type="bibr" rid="B31-materials-14-02195">31</xref>,<xref ref-type="bibr" rid="B32-materials-14-02195">32</xref>].</p>
+      </sec>
+      <sec id="sec2dot2-materials-14-02195">
+        <title>2.2. Preparation of Infill Shapes for Tensile Test</title>
+        <p>The thickness of the tensile test specimen has a significant effect during the selection of the specimen configuration and dimensions for the tensile test specimen. The standard tests have classified the configuration of tensile test specimen according to thicknesses of the applications, such as sheet, plate, pipe, and molded plastics. The main dimensions of geometrical infill for solid, rectangular, diamond, and hexagonal test specimens are identical geometrically. On the other hand, the difference between all configurations is based on printing geometry for the surface of the tensile test specimen. As per ASTM D638-14 [<xref ref-type="bibr" rid="B28-materials-14-02195">28</xref>] standard, Type I-dimension 3D printed samples were prepared with a total thickness, T, of 4.5 mm, a meter length or gauge length L, G, of 50 mm, and the grips gap, D, of 115 mm for all specimen configurations as shown in <xref ref-type="fig" rid="materials-14-02195-f002">Figure 2</xref>a–d. In the tensile specimen with rectangular configuration, the width and height for rectangular geometrical infill are 0.63 mm and 1.26 mm, respectively, as shown in <xref ref-type="fig" rid="materials-14-02195-f002">Figure 2</xref>b. The vertical and horizontal gap distance between each rectangular geometry and the other is about 0.63 mm and 1.26 mm, respectively. The vertical and horizontal gap distance between the rectangular geometry and test specimen outline is around 1.26 mm and 2.81 mm, respectively, as depicted in <xref ref-type="fig" rid="materials-14-02195-f002">Figure 2</xref>b.</p>
+        <p><xref ref-type="fig" rid="materials-14-02195-f002">Figure 2</xref>c illustrates the specimen configuration and main dimensions from the type of diamond geometrical infill. The diamond geometrical infill is more different in the dimensions and orientations compared with rectangular geometry. The configuration of the diamond geometry is similar to the square configuration but with an orientation angle equal to 90° to configure the diamond geometrical infill by a square length equal to 1.06 mm. Furthermore, the diagonal length for diamond geometrical infill is equal to about 1.5 mm, while the gap distance between each diamond geometry and the other is about 1.5 mm in both vertical and horizontal directions. On the other hand, the vertical and horizontal gap distance between the diamond geometry and test specimen outline is around 1.25 and1.5 mm, respectively, from the lift side. Otherwise, from the right side, the vertical and horizontal gap distance is equal to 2.75 and 1.5 mm, as depicted in <xref ref-type="fig" rid="materials-14-02195-f002">Figure 2</xref>c. The geometry of tensile specimens with hexagonal geometrical infill is more complicated. The time consumed for printing the geometrical infill is higher than the printing time for other geometrical infill specimens. The maximum width and height of the hexagonal geometry are 2.85 and 2.42 mm, respectively. Furthermore, the vertical and horizontal gap distance between the hexagonal geometry and test specimen outline is around 2.83 and 2.35 mm, respectively, from the lift side shown in <xref ref-type="fig" rid="materials-14-02195-f002">Figure 2</xref>d.</p>
+      </sec>
+      <sec id="sec2dot3-materials-14-02195">
+        <title>2.3. 3D Print Preparation</title>
+        <p>Filament feeding is the very first step in the printing procedure. This work was done by warming up the extruder and gradually supplying the filament. Then, Repetier-Host’s manual commands (Repetier Host 1.6.2, Hot-World GmbH &amp; Co, Willich, Germany) were used for the extrusion of filament to make a certain smooth flowing and feeding. Then, by using the Repetier-Host interface, the print command was given. Three specimens for each geometrical infill shape (solid, rectangular, diamond, and hexagonal infill patterns presented in <xref ref-type="fig" rid="materials-14-02195-f003">Figure 3</xref>) were printed for characterization. The infill design had connected each other through the same filament fibrils. <xref ref-type="fig" rid="materials-14-02195-f004">Figure 4</xref> shows an image of the printing of the rectangular shape infilled specimen. Universal (MTS) Test Works 4 software [<xref ref-type="bibr" rid="B33-materials-14-02195">33</xref>] was used in this study to record the load vs. elongation data, which were further processed to obtain stress vs. strain graphs. The printing parameters are printing temperature, (extruder nozzle temperature) is equal to 215 °C and layer thickness is 0.3 mm. The amounts of filament needed in linear millimeters are 1371, 1435, 1621, and 5016 mm for rectangular, diamond, honeycomb, and solid configuration, respectively. On the other hand, the estimated printing times are 9.54, 10.01, 11.12, and 27.58 min for rectangular, diamond, honeycomb, and solid configuration, respectively.</p>
+      </sec>
+      <sec id="sec2dot4-materials-14-02195">
+        <title>2.4. Finite Element Analysis</title>
+        <p>Modeling of PLA sheets was done using SOLID186 elements ANSYS-15 [<xref ref-type="bibr" rid="B34-materials-14-02195">34</xref>] software. The SOLID186 is a superior demand 3D 20-node solid component that displays quadratic displacement behavior. These elements support hyperelasticity, plasticity, stress stiffening, creep, huge strain, and deflection abilities. It can integrate design to simulate deformations of virtually incompressible elastic-plastic and completely incompressible hyperplastic materials. The PLA layers (integrated into the FE numerical simulation models) were supposed to develop linear elasticity. The stress–strain engineering and elastic modulus relationship, which is dependent on the experimental test samples and the Poisson ratio = 0.36, was used [<xref ref-type="bibr" rid="B35-materials-14-02195">35</xref>,<xref ref-type="bibr" rid="B36-materials-14-02195">36</xref>,<xref ref-type="bibr" rid="B37-materials-14-02195">37</xref>,<xref ref-type="bibr" rid="B38-materials-14-02195">38</xref>,<xref ref-type="bibr" rid="B39-materials-14-02195">39</xref>]. Tensile sample dimensions, various structures, and opening shapes were prepared according to a standardized sample PLA sheet [<xref ref-type="bibr" rid="B30-materials-14-02195">30</xref>], as represented in <xref ref-type="fig" rid="materials-14-02195-f002">Figure 2</xref>. The meshing elements’ maximum size was 1 × 1 × 1 mm.</p>
+      </sec>
+    </sec>
+    <sec id="sec3-materials-14-02195" sec-type="results">
+      <title>3. Results and Discussion</title>
+      <sec id="sec3dot1-materials-14-02195">
+        <title>3.1. Tensile Testing Analysis</title>
+        <p>The analysis of tensile testing of printed polylactic acid material is carried out for all configurations at the same loading conditions with constant net cross-section area, A<sub>o</sub>. The net cross-section area at midsection for tensile test specimen is 13 × 4.5 mm according to ASTM D638-14 [<xref ref-type="bibr" rid="B28-materials-14-02195">28</xref>]. The engineering stress, σ, is calculated based on the applied force, P, dividing on the nest cross-section area A<sub>o</sub>. On the other hand, engineering strain, ε, is calculated by dividing the specimen elongation, ∆L, on the original gauge length, Lo. The modulus of the toughness of printed polylactic acid material is calculated by integrating the area under the engineering stress–strain curve according to the trapezoidal method for all configurations. The universal tensile testing machine that is used to conduct tensile tests for all specimens is MTS Criterion Model 45. The machine is equipped with the MTS Test Works 4 software and is capable of measuring and relaying the data to a computer. In order to increase the accuracy of output data, some of the important parameters of the tensile test are adjusted to ensure the test is aligned with the guidelines dictated in ASTM D638. The test speed is equal to 5.0 mm/min (initial speed was set to 2.0 mm/min) and a data acquisition rate is 5.0 Hz to ensure a proper number of data points.</p>
+        <sec id="sec3dot1dot1-materials-14-02195">
+          <title>3.1.1. Solid Test Specimen</title>
+          <p>To observe the behavior of the part up to a certain stress point or to examine the limits of a sample by bringing it to final breakdown, tensile tests were performed for all four infill-shaped 3D printed specimens. <xref ref-type="fig" rid="materials-14-02195-f005">Figure 5</xref> shows the stress–strain curves for the solid tensile tested specimen. This infill printed parts stress–strain relationship mainly exhibited elastic region before fracture and the behavior as a brittle material as a brittle material. The major portion of the stress–strain graph was almost linear, as shown in <xref ref-type="fig" rid="materials-14-02195-f005">Figure 5</xref>. For solidly printed 3D specimens, it can be concluded that the stress–strain curves are very close to obeying Hook’s law (load vs. elongation are directly proportional) before fracture. The average calculated value of ultimate tensile stress (UTS) and modulus of elasticity were 44.34 MPa and 1275.5 MPa, respectively, as shown in <xref ref-type="table" rid="materials-14-02195-t001">Table 1</xref>. The fitting curve for average results of solid tested specimens is selected according to polynomial regression (degree = 8) and correlation coefficient, r within 0.996 to 0.999. The yield strength (44.97 MPa) is determined according to standard ASTM D638-14 [<xref ref-type="bibr" rid="B28-materials-14-02195">28</xref>].</p>
+        </sec>
+        <sec id="sec3dot1dot2-materials-14-02195">
+          <title>3.1.2. Rectangular Test Specimen</title>
+          <p><xref ref-type="fig" rid="materials-14-02195-f006">Figure 6</xref> observes the stress–strain curves for the rectangular tested specimen. The stress–strain lines of 3D printed parts with a rectangular shape displayed behavior closely resembling a ductile material. It seems very interesting as the filament (PLA plastic filament) used for all types of infill configurations, i.e., solid, rectangular, diamond, and hexagonal was the same. The main difference between solid and rectangular infills was the effective “loss” in the cross-sectional area. The difference in the stress vs. strain behavior suggests that the geometry of the 3D printed specimen significantly affects the mechanical properties. From <xref ref-type="fig" rid="materials-14-02195-f006">Figure 6</xref>, nearly identical data were observed for the specimen 1 and 3 up to the ultimate tensile stress point. Soon after, the test sample 3 failed, while test sample 1 was able to withstand much longer. On the contrary, test sample 2 displayed slightly inconsistent behavior with a somewhat fluctuating (less smooth) curve. The wavering behavior of this sample may be attributed to the slight movement of the fibers or may be related to the simple resistance to the load in a different manner. The average calculated values of modulus of elasticity and ultimate tensile stress (UTS) were 1759.4 MPa and 57.74 MPa, respectively, which is higher than the average calculated values of solid infill tested specimen. The calculations of the fitting curve for the average results are selected according to polynomial regression (degree = 8) and correlation coefficient, r within 0.996 to 0.999. The maximum yield strength (44.97 MPa) is determined according to standard ASTM D638-14 [<xref ref-type="bibr" rid="B28-materials-14-02195">28</xref>], as shown in <xref ref-type="table" rid="materials-14-02195-t002">Table 2</xref>.</p>
+        </sec>
+        <sec id="sec3dot1dot3-materials-14-02195">
+          <title>3.1.3. Diamond Test Specimen</title>
+          <p>Stress–strain curves for the diamond infilled samples are presented in <xref ref-type="fig" rid="materials-14-02195-f007">Figure 7</xref>. A typical stress–strain diagram was seen for the diamond-infilled samples. It is observed that the obtained results for the three tested samples were somewhat inconsistent for different samples, and therefore, unique features were seen for each tested specimen. The stress vs. strain relationship observed for sample 1 exhibited very interesting phenomena around the point 0.025 mm/mm recorded strain, and a sudden drop in the measured stress was found. It is suggested that this sharp dip could result from the failure of fibers within the structures. This phenomenon is important for the mechanical performance of this specimen. It suggests that regardless of some structural damage (failure of fibers) around the point 0.025 mm/mm recorded strain, the sample still became able to reach a UTS value that is roughly comparable to the other samples’ UTS values. Tested sample 3 results were relatively normal as a function of applied stress until the maximum stress value, and then showed the almost constant value of stress until fracture, as can be observed from <xref ref-type="fig" rid="materials-14-02195-f007">Figure 7</xref>. The average calculated values of modulus of elasticity and ultimate tensile stress (UTS) were 1300 MPa and 46.32 MPa, respectively, which is higher than the average calculated values of solid infill tested specimen but lower than that of average calculated values for 3D parts printed with a rectangular configuration as demonstrated in <xref ref-type="table" rid="materials-14-02195-t003">Table 3</xref>. Furthermore, the fitting curve for average results is selected according to polynomial regression (degree = 8) and correlation coefficient, r within 0.996 to 0.999. The yield strength is determined according to standard ASTM D638-14 [<xref ref-type="bibr" rid="B28-materials-14-02195">28</xref>].</p>
+        </sec>
+        <sec id="sec3dot1dot4-materials-14-02195">
+          <title>3.1.4. Hexagonal Test Specimen</title>
+          <p>The Stress–strain curves for the hexagonal infill patterns are depicted in <xref ref-type="fig" rid="materials-14-02195-f008">Figure 8</xref>. On the other hand, the behavior of curves seems a combination of the other three types. In terms of mechanical performance, especially modulus and UTS, the hexagonal infill unambiguously outperformed the 3D parts printed specimens with solid, rectangular, and diamond configurations, as can be observed from <xref ref-type="fig" rid="materials-14-02195-f008">Figure 8</xref>. The general structure of the diagram and particularly modulus values showed very close resemblance to the 3D parts printed specimens with rectangular samples. Similarities were also found with the diamond-shaped infill specimen in terms of the resistance to failure. It can be noted from <xref ref-type="fig" rid="materials-14-02195-f008">Figure 8</xref> that the tested sample 2 exhibited a sharp decrease in stress value at around 0.07 mm/mm strain that seems quite similar to the stress–strain curve of diamond shape tested sample 1. However, this sharp dip was recorded after the UTS point. <xref ref-type="table" rid="materials-14-02195-t004">Table 4</xref> illustrates that the average calculated values of modulus of elasticity and ultimate tensile stress (UTS) were 2016.8 MPa and 58.25 MPa, respectively, which is higher than the average calculated values of all infill tested specimens. On the other hand, the fitting curve for average results is selected according to polynomial regression (degree = 8) and correlation coefficient, r within 0.996 to 0.999. The yield strength is determined according to standard ASTM D638-14 [<xref ref-type="bibr" rid="B28-materials-14-02195">28</xref>]. The average calculated stress vs. strain curves for solid, rectangular, diamond, and hexagonal infill test specimen configurations based on three tensile test specimens are presented in <xref ref-type="fig" rid="materials-14-02195-f009">Figure 9</xref>.</p>
+          <p>A comparison of the tensile properties of various infill shapes was made and is presented in <xref ref-type="fig" rid="materials-14-02195-f010">Figure 10</xref>a–f. It can be viewed from <xref ref-type="fig" rid="materials-14-02195-f010">Figure 10</xref>a that the rectangular and hexagon infilled samples produced consistently higher modulus values. The hexagon infill exhibited the highest value compared to the other three infill configurations and the value was approximately 64% greater than a solid sample. However, the reported modulus value of “generic PLA” is about 2780 MPa by using conventional testing injection molding [<xref ref-type="bibr" rid="B37-materials-14-02195">37</xref>]. Established by these explanations, it can be determined that the PLA produced by using the 3D printed technique is more elastic than that produced by more conventional techniques. This will drastically improve the fracture toughness values of the 3D printed infills. Generally, a very good entanglement of polymer chains was observed for injection molding, due to high pressure that results in strong and stiff samples. Furthermore, during the mold filling process, asymmetrical flow is maintained inside the barrel due to elevated temperature that helps to increase the modulus of the specimen. On the contrary, the bottom and top filaments usually do not perfectly attach and bond with each other in the FFF process and consequently, these results in relatively porous structures with large gaps/voids between the strands [<xref ref-type="bibr" rid="B38-materials-14-02195">38</xref>].</p>
+          <p>In terms of yield stress, all three infill configurations yielded higher values as compared to the solid sample, and the largest value was found to be for the hexagonal infilled pattern. Its average value was found to be around 220% greater than the solid specimen (see <xref ref-type="fig" rid="materials-14-02195-f010">Figure 10</xref>b). The diamond shape showed the highest value in terms of the total percent elongation, which was 56% greater than the solid specimen and even about 8% higher than the reported value [<xref ref-type="bibr" rid="B40-materials-14-02195">40</xref>]. The average percentage elongation of the rectangular specimen was 2.9%, slightly over half the calculated value for the diamond infill sample. It can be observed from <xref ref-type="fig" rid="materials-14-02195-f010">Figure 10</xref>d that the rectangular-shaped infill specimen showed a greater average value of the percentage elongation at yield. Based on all results, it was found that the diamond-modeled 3D printed components revealed additional elastic behavior, and these samples started yielding at a relatively smaller value of stress. Hence, these test specimens have shown a greater ability to elongate and resist breaking the greatest out of all infill configurations tested. The maximum area value observed at the stress–strain diagram represents the value of modulus of toughness (M.T). The pattern with hexagonal infill was superior in M.T. The M.T value of 4.8 MJ/m<sup>3</sup> was recorded on the stress–strain diagram. This recorded value is relatively higher than the solid specimen tested by ~245%. The second closest M.T value was obtained for the diamond pattern, as shown in <xref ref-type="fig" rid="materials-14-02195-f010">Figure 10</xref>e, f, which show a comparison of the strain at break properties of various infill shapes. It was expected that the diamond infill configuration would demonstrate superior strain value at collapses as compared to its counterparts (see <xref ref-type="fig" rid="materials-14-02195-f010">Figure 10</xref>f) and the diamond infill configuration displayed relatively greater resistance before eventual fracture, specifically observed for test 3. However, a large margin of error was noted. It is very interesting to note that the infill configuration showed strain at collapses value ~110% more than the solid baseline. It was found that processing variables such as raster width and angle, air gaps infill orientation and density, the thickness of layer and shell wall [<xref ref-type="bibr" rid="B41-materials-14-02195">41</xref>,<xref ref-type="bibr" rid="B42-materials-14-02195">42</xref>,<xref ref-type="bibr" rid="B43-materials-14-02195">43</xref>,<xref ref-type="bibr" rid="B44-materials-14-02195">44</xref>,<xref ref-type="bibr" rid="B45-materials-14-02195">45</xref>,<xref ref-type="bibr" rid="B46-materials-14-02195">46</xref>], layer orientation and height, the temperature of extruder and plate [<xref ref-type="bibr" rid="B15-materials-14-02195">15</xref>,<xref ref-type="bibr" rid="B43-materials-14-02195">43</xref>] significantly affect the mechanical performance of the finished product. It was proposed that the air gaps and shell values at 0 and 1 mm, respectively, resulted in improved mechanical properties [<xref ref-type="bibr" rid="B15-materials-14-02195">15</xref>].</p>
+          <p>Furthermore, very recently, it was detected that various line pattern combinations and 100% density of the infill reduced the difference between the printed lines and resulted in an enhancement in adhesion of the bottom and top layers. Comparable to the PLA at standard temperature and strain for dimensional and material reasons, the 0-degree written PLA is more rigid and more similar to the original strain [<xref ref-type="bibr" rid="B47-materials-14-02195">47</xref>]. This gives a value in the direction of the fiber; in general, the tensile and compressive properties are most excellent in this area. Thus, the tensile modulus and modulus have the lowest power in the z-direction [<xref ref-type="bibr" rid="B48-materials-14-02195">48</xref>]. Another contributing factor to improved tensile and flexural strength is the increased printing pace, which means a higher print bed adhesion with the printer could move the previous layer more efficiently [<xref ref-type="bibr" rid="B49-materials-14-02195">49</xref>]. Because of this, the significant increase in compressive force, the final product deformed and absorbed the stress before showing significant increases in compression. </p>
+        </sec>
+      </sec>
+      <sec id="sec3dot2-materials-14-02195">
+        <title>3.2. Finite Element Analysis</title>
+        <p>Based on the observations mentioned above, it is suggested that the behavior of solidly infilled specimen may be attributed to the relatively high infill density and good bonding adhesion between the printed layers that make the solidly infilled specimen structure stiffer and brittle, while rectangular, diamond, and hexagonal infill patterns showed ductile-like behavior, possibly due to relatively loose bonding between printed layers and fibril connections and structures. To further validate the obtained experimental results, an important software tool, finite element analysis, was applied, and experimental and simulated results were compared as shown in <xref ref-type="fig" rid="materials-14-02195-f011">Figure 11</xref>, <xref ref-type="fig" rid="materials-14-02195-f012">Figure 12</xref>, <xref ref-type="fig" rid="materials-14-02195-f013">Figure 13</xref> and <xref ref-type="fig" rid="materials-14-02195-f014">Figure 14</xref>. These test results closely agreed with the experimental test results. <xref ref-type="fig" rid="materials-14-02195-f015">Figure 15</xref> show the stress distribution in the x-direction for solid, rectangular, diamond, and hexagonal infill test specimen configurations based on finite element analysis. <xref ref-type="fig" rid="materials-14-02195-f016">Figure 16</xref> represents the experimental and simulated outcomes of modulus of elasticity for various specimen configurations. It can be seen from <xref ref-type="fig" rid="materials-14-02195-f016">Figure 16</xref> that there is ~2–10% difference in experimental and simulated outcomes of both solid and hexagonal infill test specimens.</p>
+        <p>On the other hand, approximately ~14% difference in experimental and simulated results were found for the rectangular and diamond infill test specimen. The experimentally recorded and simulated yield strength results are shown in <xref ref-type="fig" rid="materials-14-02195-f017">Figure 17</xref> for solid, rectangular, diamond, and hexagonal infill configurations. In terms of yield strength, the difference between all recorded and simulated results was found to be less than ~2%. Similarly, there was a minute difference in finite element analysis and experimental results in terms of strain at failure (<xref ref-type="fig" rid="materials-14-02195-f018">Figure 18</xref>), strength at failure (<xref ref-type="fig" rid="materials-14-02195-f019">Figure 19</xref>), and modulus of toughness (<xref ref-type="fig" rid="materials-14-02195-f020">Figure 20</xref>) for all specimen configurations. Based on the observations of finite element analysis and experimental results, it can be suggested that the attained outcomes from the tensile testing were accurate regardless of minor standard deviations.</p>
+      </sec>
+    </sec>
+    <sec id="sec4-materials-14-02195" sec-type="conclusions">
+      <title>4. Conclusions</title>
+      <p>Although infill is important for 3D printing, this research experimentally demonstrated that the structure and the infill fibers are similarly a very valuable factor of consideration. Furthermore, an FEA was applied to validate the experimental results. The obtained experimental and software-based results were systematically compared. Stress–strain curves showed brittle-like behavior for solidly infilled specimen with the lowest recorded modulus value (1287 MPa) and total percent elongation (2.5%). The failure occurred suddenly without any warning under the tensile loads. All non-solid specimens yielded relatively higher yield stress values, modulus, and ultimate tensile stress as compared to the solidly infilled specimen. Specifically, the hexagon configuration showed the highest modulus and ultimate tensile stress values with reasonable values of the other properties due to the structure strength. We observed ~2% difference in experimental and simulated outcomes of both solid and hexagonal infill test specimens. The pattern with hexagonal infill was found to be superior in terms of UTS. The UTS value of 58.5 MPa was recorded on the stress–strain diagram. This study is meaningful because the obtained data would provide comprehensive guidance to design various engineering parts for various industrial applications using different 3D printed plastic parts. It was found that the diamond-modeled 3D printed pattern has a higher yield strain than all sample patterns.</p>
+    </sec>
+  </body>
+  <ref-list>
+      <title>References</title>
+      <ref id="B1-materials-14-02195">
+        <label>1.</label>
+        <element-citation publication-type="thesis">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Harpool</surname>
+              <given-names>T.D.</given-names>
+            </name>
+          </person-group>
+          <article-title>Observing the Effects of Infill Shapes on the Tensile Characteristics of 3D Printed Plastic Parts</article-title>
+          <source>Master’s Thesis</source>
+          <publisher-name>Department of Industrial Engineering, Wichita State University</publisher-name>
+          <publisher-loc>Wichita, KS, USA</publisher-loc>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="B2-materials-14-02195">
+        <label>2.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Page</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Kreuzer</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Ansari</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Eason</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Hamed</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Watson</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <article-title>Optimizing 3D printed components: A methodological approach to assessing print parameters on tensile properties</article-title>
+          <source>Proceedings of the Annual Technical Conference—ANTEC, Conference Proceedings</source>
+          <conf-loc>Anaheim, CA, USA</conf-loc>
+          <conf-date>8–10 May 2017</conf-date>
+          <volume>Volume 2017</volume>
+        </element-citation>
+      </ref>
+      <ref id="B3-materials-14-02195">
+        <label>3.</label>
+        <element-citation publication-type="thesis">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Baich</surname>
+              <given-names>L.</given-names>
+            </name>
+          </person-group>
+          <article-title>Impact of Infill Design on Mechanical Strength and Production Cost in Material Extrusion Based Additive Manufacturing</article-title>
+          <source>Master’s Thesis</source>
+          <publisher-name>Department of Industrial and Systems Engineering, Youngstown State University</publisher-name>
+          <publisher-loc>Youngstown, OH, USA</publisher-loc>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="B4-materials-14-02195">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lee</surname>
+              <given-names>J.Y.</given-names>
+            </name>
+            <name>
+              <surname>An</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Chua</surname>
+              <given-names>C.K.</given-names>
+            </name>
+          </person-group>
+          <article-title>Fundamentals and applications of 3D printing for novel materials</article-title>
+          <source>Appl. Mater. Today</source>
+          <year>2017</year>
+          <volume>7</volume>
+          <fpage>120</fpage>
+          <lpage>133</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.apmt.2017.02.004</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B5-materials-14-02195">
+        <label>5.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Melnikova</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Ehrmann</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Finsterbusch</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <article-title>3D printing of textile-based structures by Fused Deposition Modelling (FDM) with different polymer materials</article-title>
+          <source>Proceedings of the IOP Conference Series: Materials Science and Engineering</source>
+          <conf-loc>Jakarta, Indonesia</conf-loc>
+          <conf-date>29–31 March 2014</conf-date>
+          <volume>Volume 62</volume>
+        </element-citation>
+      </ref>
+      <ref id="B6-materials-14-02195">
+        <label>6.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Stansbury</surname>
+              <given-names>J.W.</given-names>
+            </name>
+            <name>
+              <surname>Idacavage</surname>
+              <given-names>M.J.</given-names>
+            </name>
+          </person-group>
+          <article-title>3D printing with polymers: Challenges among expanding options and opportunities</article-title>
+          <source>Dent. Mater.</source>
+          <year>2016</year>
+          <volume>32</volume>
+          <fpage>54</fpage>
+          <lpage>64</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.dental.2015.09.018</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B7-materials-14-02195">
+        <label>7.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mohamed</surname>
+              <given-names>O.A.</given-names>
+            </name>
+            <name>
+              <surname>Masood</surname>
+              <given-names>S.H.</given-names>
+            </name>
+            <name>
+              <surname>Bhowmik</surname>
+              <given-names>J.L.</given-names>
+            </name>
+          </person-group>
+          <article-title>Optimization of fused deposition modeling process parameters: A review of current research and future prospects</article-title>
+          <source>Adv. Manuf.</source>
+          <year>2015</year>
+          <volume>3</volume>
+          <pub-id pub-id-type="doi">10.1007/s40436-014-0097-7</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B8-materials-14-02195">
+        <label>8.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Padhi</surname>
+              <given-names>S.K.</given-names>
+            </name>
+            <name>
+              <surname>Sahu</surname>
+              <given-names>R.K.</given-names>
+            </name>
+            <name>
+              <surname>Mahapatra</surname>
+              <given-names>S.S.</given-names>
+            </name>
+            <name>
+              <surname>Das</surname>
+              <given-names>H.C.</given-names>
+            </name>
+            <name>
+              <surname>Sood</surname>
+              <given-names>A.K.</given-names>
+            </name>
+            <name>
+              <surname>Patro</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Mondal</surname>
+              <given-names>A.K.</given-names>
+            </name>
+          </person-group>
+          <article-title>Optimization of fused deposition modeling process parameters using a fuzzy inference system coupled with Taguchi philosophy</article-title>
+          <source>Adv. Manuf.</source>
+          <year>2017</year>
+          <volume>5</volume>
+          <pub-id pub-id-type="doi">10.1007/s40436-017-0187-4</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B9-materials-14-02195">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Alhnan</surname>
+              <given-names>M.A.</given-names>
+            </name>
+            <name>
+              <surname>Okwuosa</surname>
+              <given-names>T.C.</given-names>
+            </name>
+            <name>
+              <surname>Sadia</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Wan</surname>
+              <given-names>K.W.</given-names>
+            </name>
+            <name>
+              <surname>Ahmed</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Arafat</surname>
+              <given-names>B.</given-names>
+            </name>
+          </person-group>
+          <article-title>Emergence of 3D Printed Dosage Forms: Opportunities and Challenges</article-title>
+          <source>Pharm. Res.</source>
+          <year>2016</year>
+          <volume>33</volume>
+          <fpage>1817</fpage>
+          <lpage>1832</lpage>
+          <pub-id pub-id-type="doi">10.1007/s11095-016-1933-1</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B10-materials-14-02195">
+        <label>10.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bhushan</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Caspers</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>An overview of additive manufacturing (3D printing) for microfabrication</article-title>
+          <source>Microsyst. Technol.</source>
+          <year>2017</year>
+          <volume>23</volume>
+          <pub-id pub-id-type="doi">10.1007/s00542-017-3342-8</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B11-materials-14-02195">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rankouhi</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Javadpour</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Delfanian</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Letcher</surname>
+              <given-names>T.</given-names>
+            </name>
+          </person-group>
+          <article-title>Failure Analysis and Mechanical Characterization of 3D Printed ABS with Respect to Layer Thickness and Orientation</article-title>
+          <source>J. Fail. Anal. Prev.</source>
+          <year>2016</year>
+          <volume>16</volume>
+          <pub-id pub-id-type="doi">10.1007/s11668-016-0113-2</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B12-materials-14-02195">
+        <label>12.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Tymrak</surname>
+              <given-names>B.M.</given-names>
+            </name>
+            <name>
+              <surname>Kreiger</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Pearce</surname>
+              <given-names>J.M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mechanical properties of components fabricated with open-source 3-D printers under realistic environmental conditions</article-title>
+          <source>Mater. Des.</source>
+          <year>2014</year>
+          <volume>58</volume>
+          <pub-id pub-id-type="doi">10.1016/j.matdes.2014.02.038</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B13-materials-14-02195">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Torrado</surname>
+              <given-names>A.R.</given-names>
+            </name>
+            <name>
+              <surname>Roberson</surname>
+              <given-names>D.A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Failure Analysis and Anisotropy Evaluation of 3D-Printed Tensile Test Specimens of Different Geometries and Print Raster Patterns</article-title>
+          <source>J. Fail. Anal. Prev.</source>
+          <year>2016</year>
+          <volume>16</volume>
+          <pub-id pub-id-type="doi">10.1007/s11668-016-0067-4</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B14-materials-14-02195">
+        <label>14.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Roberson</surname>
+              <given-names>D.A.</given-names>
+            </name>
+            <name>
+              <surname>Torrado Perez</surname>
+              <given-names>A.R.</given-names>
+            </name>
+            <name>
+              <surname>Shemelya</surname>
+              <given-names>C.M.</given-names>
+            </name>
+            <name>
+              <surname>Rivera</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>MacDonald</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Wicker</surname>
+              <given-names>R.B.</given-names>
+            </name>
+          </person-group>
+          <article-title>Comparison of stress concentrator fabrication for 3D printed polymeric izod impact test specimens</article-title>
+          <source>Addit. Manuf.</source>
+          <year>2015</year>
+          <volume>7</volume>
+          <pub-id pub-id-type="doi">10.1016/j.addma.2015.05.002</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B15-materials-14-02195">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cuan-Urquizo</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Barocio</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Tejada-Ortigoza</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Pipes</surname>
+              <given-names>R.B.</given-names>
+            </name>
+            <name>
+              <surname>Rodriguez</surname>
+              <given-names>C.A.</given-names>
+            </name>
+            <name>
+              <surname>Roman-Flores</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Characterization of the mechanical properties of FFF structures and materials: A review on the experimental, computational and theoretical approaches</article-title>
+          <source>Materials</source>
+          <year>2019</year>
+          <volume>16</volume>
+          <elocation-id>895</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/ma12060895</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B16-materials-14-02195">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Harris</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Potgieter</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Archer</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Arif</surname>
+              <given-names>K.M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effect of material and process specific factors on the strength of printed parts in fused filament fabrication: A review of recent developments</article-title>
+          <source>Materials</source>
+          <year>2019</year>
+          <volume>12</volume>
+          <elocation-id>1664</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/ma12101664</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B17-materials-14-02195">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wang</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Gramlich</surname>
+              <given-names>W.M.</given-names>
+            </name>
+            <name>
+              <surname>Gardner</surname>
+              <given-names>D.J.</given-names>
+            </name>
+          </person-group>
+          <article-title>Improving the impact strength of Poly (lactic acid) (PLA) in fused layer modeling (FLM)</article-title>
+          <source>Polymer</source>
+          <year>2017</year>
+          <volume>114</volume>
+          <pub-id pub-id-type="doi">10.1016/j.polymer.2017.03.011</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B18-materials-14-02195">
+        <label>18.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Dong</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Milentis</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Pramanik</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Additive manufacturing of mechanical testing samples based on virgin poly (lactic acid) (PLA) and PLA/wood fibre composites</article-title>
+          <source>Adv. Manuf.</source>
+          <year>2018</year>
+          <volume>6</volume>
+          <pub-id pub-id-type="doi">10.1007/s40436-018-0211-3</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B19-materials-14-02195">
+        <label>19.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rajpurohit</surname>
+              <given-names>S.R.</given-names>
+            </name>
+            <name>
+              <surname>Dave</surname>
+              <given-names>H.K.</given-names>
+            </name>
+          </person-group>
+          <article-title>Flexural strength of fused filament fabricated (FFF) PLA parts on an open-source 3D printer</article-title>
+          <source>Adv. Manuf.</source>
+          <year>2018</year>
+          <volume>6</volume>
+          <pub-id pub-id-type="doi">10.1007/s40436-018-0237-6</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B20-materials-14-02195">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mishra</surname>
+              <given-names>S.B.</given-names>
+            </name>
+            <name>
+              <surname>Malik</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Mahapatra</surname>
+              <given-names>S.S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effect of External Perimeter on Flexural Strength of FDM Build Parts</article-title>
+          <source>Arab. J. Sci. Eng.</source>
+          <year>2017</year>
+          <volume>42</volume>
+          <pub-id pub-id-type="doi">10.1007/s13369-017-2598-8</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B21-materials-14-02195">
+        <label>21.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Luzanin</surname>
+              <given-names>O.</given-names>
+            </name>
+            <name>
+              <surname>Guduric</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Ristic</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Muhic</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Investigating impact of five build parameters on the maximum flexural force in FDM specimens—A definitive screening design approach</article-title>
+          <source>Rapid Prototyp. J.</source>
+          <year>2017</year>
+          <volume>23</volume>
+          <pub-id pub-id-type="doi">10.1108/RPJ-09-2015-0116</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B22-materials-14-02195">
+        <label>22.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Garg</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Bhattacharya</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Batish</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Failure investigation of fused deposition modelling parts fabricated at different raster angles under tensile and flexural loading</article-title>
+          <source>Proc. Inst. Mech. Eng. Part B J. Eng. Manuf.</source>
+          <year>2017</year>
+          <volume>231</volume>
+          <pub-id pub-id-type="doi">10.1177/0954405415617447</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B23-materials-14-02195">
+        <label>23.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Motaparti</surname>
+              <given-names>K.P.</given-names>
+            </name>
+            <name>
+              <surname>Taylor</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Leu</surname>
+              <given-names>M.C.</given-names>
+            </name>
+            <name>
+              <surname>Chandrashekhara</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Castle</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Matlack</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Experimental investigation of effects of build parameters on flexural properties in fused deposition modelling parts</article-title>
+          <source>Virtual Phys. Prototyp.</source>
+          <year>2017</year>
+          <volume>12</volume>
+          <pub-id pub-id-type="doi">10.1080/17452759.2017.1314117</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B24-materials-14-02195">
+        <label>24.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rahman</surname>
+              <given-names>K.M.</given-names>
+            </name>
+            <name>
+              <surname>Letcher</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Reese</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mechanical properties of additively manufactured peek components using fused filament fabrication</article-title>
+          <source>Proceedings of the ASME International Mechanical Engineering Congress and Exposition, Proceedings (IMECE)</source>
+          <conf-loc>Montreal, QC, Canada</conf-loc>
+          <conf-date>13–19 November 2015</conf-date>
+          <volume>Volume 2A</volume>
+        </element-citation>
+      </ref>
+      <ref id="B25-materials-14-02195">
+        <label>25.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bakarich</surname>
+              <given-names>S.E.</given-names>
+            </name>
+            <name>
+              <surname>Gorkin</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Panhuis</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Spinks</surname>
+              <given-names>G.M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Three-dimensional printing fiber reinforced hydrogel composites</article-title>
+          <source>ACS Appl. Mater. Interfaces</source>
+          <year>2014</year>
+          <volume>6</volume>
+          <pub-id pub-id-type="doi">10.1021/am503878d</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B26-materials-14-02195">
+        <label>26.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rane</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Strano</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>A comprehensive review of extrusion-based additive manufacturing processes for rapid production of metallic and ceramic parts</article-title>
+          <source>Adv. Manuf.</source>
+          <year>2019</year>
+          <volume>7</volume>
+          <pub-id pub-id-type="doi">10.1007/s40436-019-00253-6</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B27-materials-14-02195">
+        <label>27.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Afrose</surname>
+              <given-names>M.F.</given-names>
+            </name>
+            <name>
+              <surname>Masood</surname>
+              <given-names>S.H.</given-names>
+            </name>
+            <name>
+              <surname>Iovenitti</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Nikzad</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Sbarski</surname>
+              <given-names>I.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effects of part build orientations on fatigue behaviour of FDM-processed PLA material</article-title>
+          <source>Prog. Addit. Manuf.</source>
+          <year>2016</year>
+          <volume>1</volume>
+          <pub-id pub-id-type="doi">10.1007/s40964-015-0002-3</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B28-materials-14-02195">
+        <label>28.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <collab>ASTM International</collab>
+          </person-group>
+          <source>Standard Test Method for Tensile Properties of Plastics (Metric)</source>
+          <comment>Annual Book of ASTM Standards, Part 08.01, Plastics-General Test Method; American Society for Testing and Materials, ASTM International 638-14</comment>
+          <publisher-name>ASTM International</publisher-name>
+          <publisher-loc>West Conshohocken, PA, USA</publisher-loc>
+          <year>2014</year>
+        </element-citation>
+      </ref>
+      <ref id="B29-materials-14-02195">
+        <label>29.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ghanbarzadeh</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Almasi</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Entezami</surname>
+              <given-names>A.A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Physical properties of edible modified starch/carboxymethyl cellulose films</article-title>
+          <source>Innov. Food Sci. Emerg. Technol.</source>
+          <year>2010</year>
+          <volume>11</volume>
+          <pub-id pub-id-type="doi">10.1016/j.ifset.2010.06.001</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B30-materials-14-02195">
+        <label>30.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Harpool</surname>
+              <given-names>T.D.</given-names>
+            </name>
+            <name>
+              <surname>Alamir</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Asmatulu</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effects of infill shapes on mechanical behaviors of 3D printed plastics</article-title>
+          <source>Proceedings of the CAMX 2017—Composites and Advanced Materials Expo</source>
+          <conf-loc>Orlando, FL, USA</conf-loc>
+          <conf-date>11–14 December 2017</conf-date>
+          <volume>Volume 2017</volume>
+        </element-citation>
+      </ref>
+      <ref id="B31-materials-14-02195">
+        <label>31.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Giordano</surname>
+              <given-names>R.A.</given-names>
+            </name>
+            <name>
+              <surname>Wu</surname>
+              <given-names>B.M.</given-names>
+            </name>
+            <name>
+              <surname>Borland</surname>
+              <given-names>S.W.</given-names>
+            </name>
+            <name>
+              <surname>Cima</surname>
+              <given-names>L.G.</given-names>
+            </name>
+            <name>
+              <surname>Sachs</surname>
+              <given-names>E.M.</given-names>
+            </name>
+            <name>
+              <surname>Cima</surname>
+              <given-names>M.J.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mechanical properties of dense polylactic acid structures fabricated by three dimensional printing</article-title>
+          <source>J. Biomater. Sci. Polym. Ed.</source>
+          <year>1997</year>
+          <volume>8</volume>
+          <pub-id pub-id-type="doi">10.1163/156856297X00588</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B32-materials-14-02195">
+        <label>32.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Costa</surname>
+              <given-names>S.F.</given-names>
+            </name>
+            <name>
+              <surname>Duarte</surname>
+              <given-names>F.M.</given-names>
+            </name>
+            <name>
+              <surname>Covas</surname>
+              <given-names>J.A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Estimation of filament temperature and adhesion development in fused deposition techniques</article-title>
+          <source>J. Mater. Process. Technol.</source>
+          <year>2017</year>
+          <volume>245</volume>
+          <pub-id pub-id-type="doi">10.1016/j.jmatprotec.2017.02.026</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B33-materials-14-02195">
+        <label>33.</label>
+        <element-citation publication-type="book">
+          <source>TestWorks 4</source>
+          <comment>Vers. 4.12 Build 1012</comment>
+          <publisher-name>MTS Systems Corporation</publisher-name>
+          <publisher-loc>Eden Prairie, MN, USA</publisher-loc>
+          <year>1995–2010</year>
+        </element-citation>
+      </ref>
+      <ref id="B34-materials-14-02195">
+        <label>34.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <collab>ANSYS</collab>
+          </person-group>
+          <source>User’s Manual</source>
+          <comment>Version (15)</comment>
+          <publisher-name>Swanson Analysis Systems, Inc.</publisher-name>
+          <publisher-loc>Cannonsburg, PA, USA</publisher-loc>
+          <year>2015</year>
+        </element-citation>
+      </ref>
+      <ref id="B35-materials-14-02195">
+        <label>35.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Menčík</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Přikryl</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Stehnová</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Melčová</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Kontárová</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Figalla</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Alexy</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Bočkaj</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effect of selected commercial plasticizers on mechanical, thermal, and morphological properties of poly(3-hydroxybutyrate)/Poly(lactic acid)/plasticizer biodegradable blends for three-dimensional (3D) print</article-title>
+          <source>Materials</source>
+          <year>2018</year>
+          <volume>11</volume>
+          <elocation-id>1893</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/ma11101893</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B36-materials-14-02195">
+        <label>36.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Farah</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Anderson</surname>
+              <given-names>D.G.</given-names>
+            </name>
+            <name>
+              <surname>Langer</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Physical and mechanical properties of PLA, and their functions in widespread applications—A comprehensive review</article-title>
+          <source>Adv. Drug Deliv. Rev.</source>
+          <year>2016</year>
+          <volume>107</volume>
+          <fpage>367</fpage>
+          <lpage>392</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.addr.2016.06.012</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B37-materials-14-02195">
+        <label>37.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Anakhu</surname>
+              <given-names>P.I.</given-names>
+            </name>
+            <name>
+              <surname>Bolu</surname>
+              <given-names>C.C.</given-names>
+            </name>
+            <name>
+              <surname>Abioye</surname>
+              <given-names>A.A.</given-names>
+            </name>
+            <name>
+              <surname>Onyiagha</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Boyo</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Jolayemi</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Azeta</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <article-title>Innovative foundry technology and material using fused deposition modeling and polylactic acid material in sand casing</article-title>
+          <source>Arch. Foundry Eng.</source>
+          <year>2018</year>
+          <volume>18</volume>
+          <pub-id pub-id-type="doi">10.24425/122504</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B38-materials-14-02195">
+        <label>38.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Aloyaydi</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Sivasankaran</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Mustafa</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Investigation of infill-patterns on mechanical response of 3D printed poly-lactic-acid</article-title>
+          <source>Polym. Test.</source>
+          <year>2020</year>
+          <volume>87</volume>
+          <pub-id pub-id-type="doi">10.1016/j.polymertesting.2020.106557</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B39-materials-14-02195">
+        <label>39.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Shao</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Zhao</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Guo</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Xie</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Hu</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <article-title>Self-Healing Hydrogel of Poly (Vinyl Alcohol)/Agarose with Robust Mechanical Property</article-title>
+          <source>Starch/Staerke</source>
+          <year>2019</year>
+          <volume>71</volume>
+          <pub-id pub-id-type="doi">10.1002/star.201800281</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B40-materials-14-02195">
+        <label>40.</label>
+        <element-citation publication-type="web">
+          <person-group person-group-type="author">
+            <collab>Polylactic Acid (PLA) Typical Properties</collab>
+          </person-group>
+          <article-title>Prospector. ULProspector, Web</article-title>
+          <day>20</day>
+          <month>August</month>
+          <year>2016</year>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://plastics.ulprospector.com/generics/34/c/t/polylactic-acid-pla-properties-processing" ext-link-type="uri">https://plastics.ulprospector.com/generics/34/c/t/polylactic-acid-pla-properties-processing</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2021-03-24">(accessed on 24 March 2021)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B41-materials-14-02195">
+        <label>41.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Srinivasan</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Prathap</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Raj</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Kannan</surname>
+              <given-names>S.A.</given-names>
+            </name>
+            <name>
+              <surname>Deepak</surname>
+              <given-names>V.</given-names>
+            </name>
+          </person-group>
+          <article-title>Influence of fused deposition modeling process parameters on the mechanical properties of PETG parts</article-title>
+          <source>Mater. Today Proc.</source>
+          <year>2020</year>
+          <volume>27</volume>
+          <fpage>1877</fpage>
+          <lpage>1883</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.matpr.2020.03.809</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B42-materials-14-02195">
+        <label>42.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Masood</surname>
+              <given-names>S.H.</given-names>
+            </name>
+            <name>
+              <surname>Mau</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Song</surname>
+              <given-names>W.Q.</given-names>
+            </name>
+          </person-group>
+          <article-title>Tensile properties of processed FDM polycarbonate material</article-title>
+          <source>Materials Science Forum</source>
+          <publisher-name>Scientific.net</publisher-name>
+          <publisher-loc>Zurich, Switzerland</publisher-loc>
+          <year>2010</year>
+          <volume>Volume 654–656</volume>
+        </element-citation>
+      </ref>
+      <ref id="B43-materials-14-02195">
+        <label>43.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hossain</surname>
+              <given-names>M.S.</given-names>
+            </name>
+            <name>
+              <surname>Ramos</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Espalin</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Perez</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Wicker</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>Improving tensile mechanical properties of FDM-manufactured specimens via modifying build parameters</article-title>
+          <source>Proceedings of the 24th International SFF Symposium—An Additive Manufacturing Conference, SFF 2013</source>
+          <conf-loc>Austin, TX, USA</conf-loc>
+          <conf-date>12 August 2013</conf-date>
+        </element-citation>
+      </ref>
+      <ref id="B44-materials-14-02195">
+        <label>44.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rodríguez-Panes</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Claver</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Camacho</surname>
+              <given-names>A.M.</given-names>
+            </name>
+          </person-group>
+          <article-title>The influence of manufacturing parameters on the mechanical behaviour of PLA and ABS pieces manufactured by FDM: A comparative analysis</article-title>
+          <source>Materials</source>
+          <year>2018</year>
+          <volume>11</volume>
+          <elocation-id>1333</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/ma11081333</pub-id>
+          <pub-id pub-id-type="pmid">30071663</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B45-materials-14-02195">
+        <label>45.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Goh</surname>
+              <given-names>G.D.</given-names>
+            </name>
+            <name>
+              <surname>Dikshit</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>An</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Yeong</surname>
+              <given-names>W.Y.</given-names>
+            </name>
+          </person-group>
+          <article-title>Process-structure-property of additively manufactured continuous carbon fiber reinforced thermoplastic: An investigation of mode I interlaminar fracture toughness</article-title>
+          <source>Mech. Adv. Mater. Struct.</source>
+          <year>2020</year>
+          <pub-id pub-id-type="doi">10.1080/15376494.2020.1821266</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B46-materials-14-02195">
+        <label>46.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Luis</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Pan</surname>
+              <given-names>H.M.</given-names>
+            </name>
+            <name>
+              <surname>Sing</surname>
+              <given-names>S.L.</given-names>
+            </name>
+            <name>
+              <surname>Bastola</surname>
+              <given-names>A.K.</given-names>
+            </name>
+            <name>
+              <surname>Goh</surname>
+              <given-names>G.D.</given-names>
+            </name>
+            <name>
+              <surname>Goh</surname>
+              <given-names>G.L.</given-names>
+            </name>
+            <name>
+              <surname>Tan</surname>
+              <given-names>H.K.J.</given-names>
+            </name>
+            <name>
+              <surname>Bajpai</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Song</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Yeong</surname>
+              <given-names>W.Y.</given-names>
+            </name>
+          </person-group>
+          <article-title>Silicone 3D Printing: Process Optimization, Product Biocompatibility, and Reliability of Silicone Meniscus Implants</article-title>
+          <source>3D Print. Addit. Manuf.</source>
+          <year>2019</year>
+          <volume>6</volume>
+          <pub-id pub-id-type="doi">10.1089/3dp.2018.0226</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B47-materials-14-02195">
+        <label>47.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bakis</surname>
+              <given-names>C.E.</given-names>
+            </name>
+            <name>
+              <surname>Haluza</surname>
+              <given-names>R.T.</given-names>
+            </name>
+            <name>
+              <surname>Bartolai</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Kim</surname>
+              <given-names>J.J.</given-names>
+            </name>
+            <name>
+              <surname>Simpson</surname>
+              <given-names>T.W.</given-names>
+            </name>
+          </person-group>
+          <article-title>Assessment of anisotropic mechanical properties of a 3D printed carbon whisker reinforced composite</article-title>
+          <source>Adv. Compos. Mater.</source>
+          <year>2019</year>
+          <volume>28</volume>
+          <pub-id pub-id-type="doi">10.1080/09243046.2019.1652030</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B48-materials-14-02195">
+        <label>48.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Goh</surname>
+              <given-names>G.D.</given-names>
+            </name>
+            <name>
+              <surname>Toh</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Yap</surname>
+              <given-names>Y.L.</given-names>
+            </name>
+            <name>
+              <surname>Ng</surname>
+              <given-names>T.Y.</given-names>
+            </name>
+            <name>
+              <surname>Yeong</surname>
+              <given-names>W.Y.</given-names>
+            </name>
+          </person-group>
+          <article-title>Additively manufactured continuous carbon fiber-reinforced thermoplastic for topology optimized unmanned aerial vehicle structures</article-title>
+          <source>Compos. Part B Eng.</source>
+          <year>2021</year>
+          <volume>216</volume>
+          <pub-id pub-id-type="doi">10.1016/j.compositesb.2021.108840</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B49-materials-14-02195">
+        <label>49.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Christiyan</surname>
+              <given-names>K.G.J.</given-names>
+            </name>
+            <name>
+              <surname>Chandrasekhar</surname>
+              <given-names>U.</given-names>
+            </name>
+            <name>
+              <surname>Venkateswarlu</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <article-title>A study on the influence of process parameters on the Mechanical Properties of 3D printed ABS composite</article-title>
+          <source>IOP Conf. Ser. Mater. Sci. Eng.</source>
+          <year>2016</year>
+          <volume>114</volume>
+          <pub-id pub-id-type="doi">10.1088/1757-899X/114/1/012109</pub-id>
+        </element-citation>
+      </ref>
+    </ref-list>
+    </artigo>

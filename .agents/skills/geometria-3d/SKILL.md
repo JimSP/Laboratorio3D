@@ -31,3 +31,5 @@ Copie o [suporte paramétrico](assets/suporte.scad) para modelos/ antes de edita
 ```
 
 O relevo forma um volume fechado com verso plano. O preto corresponde ao topo da base e o branco acrescenta a altura inteira. Os valores são em milímetros. A malha usa um vértice por pixel no topo com espaçamento uniforme e sem recorte. Use um mapa de alturas com resolução adequada à impressão. Em fotografias, brilho e profundidade física são grandezas distintas. Para gerar PNG e HTML use $renderizacao-3d.
+
+Para modificações paramétricas em malhas, importe `laboratorio3d.geometria` em um script do projeto. Use `haste(a,b,largura,espessura)` para reforços entre pontos, `compor(base, adicionar, retirar)` para unir sólidos ou abrir canais, `transformar(malha,matriz)` e `interferencia(peca,outra,poses)` para avaliar o volume comum nas poses especificadas. Refine as posições perto do contato. Verifique fechamento e caminho real no fatiamento. Veja o [fluxo integrado](../planejar-ensaios/references/recursos.md).

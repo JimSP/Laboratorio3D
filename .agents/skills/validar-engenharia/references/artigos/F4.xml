@@ -1,0 +1,1415 @@
+<artigo doi="10.3390/jmmp8060249" origem="https://mdpi-res.com/d_attachment/jmmp/jmmp-08-00249/article_deploy/jmmp-08-00249.xml"><autores>Philippe A. Passeraub, Quentin Allen, Elizabeth Clark, Michael Miles, Siddartha Berns, Maija Pearson, Sterling Allred, Jonah Brooks, Sylvain Hugon</autores><titulo>A Study of Fit and Friction Force as a Function of the Printing Process for FFF 3D-Printed Piston–Cylinder Assembly</titulo><adaptacao>Extrato XML para consulta. Metadados reduzidos. Sem arquivos externos.</adaptacao><permissions xmlns:xlink="http://www.w3.org/1999/xlink">
+        <copyright-statement>© 2024 by the authors.</copyright-statement>
+        <copyright-year>2024</copyright-year>
+        <license license-type="open-access">
+          <license-p>Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (<ext-link ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</ext-link>).</license-p>
+        </license>
+      </permissions>
+      <abstract>
+        <p>Current 3D printing processes for polymer material extrusion are limited in their accuracy in terms of dimension, form, and position. For precise results, post-processing is recommended, like with assembled parts such as pistons and cylinders wherein axial mobility is desired with low friction force and limited radial play. When no post-processing step of the printed parts is accomplished, the fit and the friction force behavior are strongly dependent on the process performances. This paper presents a study on parameters of significance and their effects on sliding and running fits as well as their friction forces for fused filament fabrication of such assemblies. A series of experiments were performed with multiple factors and levels, including the position or layout of printed objects, their layer thickness, the material used, the use of aligned or random seam, and the printer type. Piston–cylinder pairs were printed, measured, assembled, and tested using a tensile test frame. A mathematical model was developed to describe the oscillating friction force behavior observed. This study presents the feasibility and limitations of producing piston–cylinder assemblies with reduced play and friction when using appropriate conditions. It also provides recommendations to obtain and better control a desired running and sliding fit.</p>
+      </abstract>
+      <body xmlns:mml="http://www.w3.org/1998/Math/MathML">
+    <sec id="sec1-jmmp-08-00249" sec-type="intro">
+      <title>1. Introduction</title>
+      <p>Fused filament fabrication (FFF 3D printing), also known as fused deposition modeling or FDM, has become a popular additive manufacturing method for the rapid and low-cost fabrication of polymer mechanical parts and mechanisms [<xref ref-type="bibr" rid="B1-jmmp-08-00249">1</xref>,<xref ref-type="bibr" rid="B2-jmmp-08-00249">2</xref>]. It simplifies prototyping, as well as personalized and small series manufacturing. The process of 3D printing allows for open-access development or efficient distributed manufacturing approaches (also called decentralized manufacturing) [<xref ref-type="bibr" rid="B3-jmmp-08-00249">3</xref>,<xref ref-type="bibr" rid="B4-jmmp-08-00249">4</xref>,<xref ref-type="bibr" rid="B5-jmmp-08-00249">5</xref>]. It opened the way for a new method of product distribution for local manufacturing of parts based on validated digital models found in online repositories. As a result, increased sustainability of industrial activity is expected considering the reduced need for product transportation and the possibility to use recycled polymers for the needed printer consumables [<xref ref-type="bibr" rid="B4-jmmp-08-00249">4</xref>,<xref ref-type="bibr" rid="B6-jmmp-08-00249">6</xref>,<xref ref-type="bibr" rid="B7-jmmp-08-00249">7</xref>,<xref ref-type="bibr" rid="B8-jmmp-08-00249">8</xref>,<xref ref-type="bibr" rid="B9-jmmp-08-00249">9</xref>]. Many FFF 3D printers have been developed and are distributed commercially or via open-source methods [<xref ref-type="bibr" rid="B5-jmmp-08-00249">5</xref>,<xref ref-type="bibr" rid="B9-jmmp-08-00249">9</xref>,<xref ref-type="bibr" rid="B10-jmmp-08-00249">10</xref>,<xref ref-type="bibr" rid="B11-jmmp-08-00249">11</xref>,<xref ref-type="bibr" rid="B12-jmmp-08-00249">12</xref>,<xref ref-type="bibr" rid="B13-jmmp-08-00249">13</xref>]. Their performance in terms of dimensional precision for the printed parts is generally expected to be proportional with the cost of the printer, resulting from the use of positioning systems (motors, sensors, mechanical parts, hardware, and software) with higher resolution and precision. The challenge for such technology is to increase the ratio of quality of the printed parts over the printer and manufacturing costs.</p>
+      <p>FFF 3D printers typically use polymer-based filaments extruded at a controlled temperature and flow rate to form objects for various uses, from decorations and toy figurines to replacement parts or useful basic objects (e.g., smartphone holders and casings) [<xref ref-type="bibr" rid="B14-jmmp-08-00249">14</xref>,<xref ref-type="bibr" rid="B15-jmmp-08-00249">15</xref>,<xref ref-type="bibr" rid="B16-jmmp-08-00249">16</xref>], as well as medical devices [<xref ref-type="bibr" rid="B17-jmmp-08-00249">17</xref>,<xref ref-type="bibr" rid="B18-jmmp-08-00249">18</xref>]. The quality of the obtained printed parts regarding their geometrical and process parameters is critical. It has been therefore extensively studied in recent years [<xref ref-type="bibr" rid="B2-jmmp-08-00249">2</xref>,<xref ref-type="bibr" rid="B19-jmmp-08-00249">19</xref>,<xref ref-type="bibr" rid="B20-jmmp-08-00249">20</xref>,<xref ref-type="bibr" rid="B21-jmmp-08-00249">21</xref>,<xref ref-type="bibr" rid="B22-jmmp-08-00249">22</xref>,<xref ref-type="bibr" rid="B23-jmmp-08-00249">23</xref>]. Friction coefficients of such printed materials are also studied [<xref ref-type="bibr" rid="B24-jmmp-08-00249">24</xref>,<xref ref-type="bibr" rid="B25-jmmp-08-00249">25</xref>,<xref ref-type="bibr" rid="B26-jmmp-08-00249">26</xref>,<xref ref-type="bibr" rid="B27-jmmp-08-00249">27</xref>,<xref ref-type="bibr" rid="B28-jmmp-08-00249">28</xref>,<xref ref-type="bibr" rid="B29-jmmp-08-00249">29</xref>]. Motion functions of FFF 3D-printed mechanical parts with tight tolerance and fit requirements are key to allowing quality manufacturing of more sophisticated object designs [<xref ref-type="bibr" rid="B19-jmmp-08-00249">19</xref>,<xref ref-type="bibr" rid="B25-jmmp-08-00249">25</xref>,<xref ref-type="bibr" rid="B30-jmmp-08-00249">30</xref>]. Recent works have improved the quality of 3D-printed polymer mechanical components, through advanced design tools [<xref ref-type="bibr" rid="B31-jmmp-08-00249">31</xref>] or filament materials [<xref ref-type="bibr" rid="B32-jmmp-08-00249">32</xref>,<xref ref-type="bibr" rid="B33-jmmp-08-00249">33</xref>]. The 3D-printed piston–cylinder pairs are desirable for applications such as low-cost linear pneumatic actuators [<xref ref-type="bibr" rid="B34-jmmp-08-00249">34</xref>,<xref ref-type="bibr" rid="B35-jmmp-08-00249">35</xref>] and other applications where relative sliding motion is desired at lower cost than the traditional manufacturing process (i.e., for metal piston–cylinder pairs). This topic is being discussed in online blogs, showing the public’s interest in this mechanical function [<xref ref-type="bibr" rid="B36-jmmp-08-00249">36</xref>,<xref ref-type="bibr" rid="B37-jmmp-08-00249">37</xref>,<xref ref-type="bibr" rid="B38-jmmp-08-00249">38</xref>,<xref ref-type="bibr" rid="B39-jmmp-08-00249">39</xref>].</p>
+      <p>The goal of this paper is to address a lack of rigorous analysis of such devices. We present here a study on the influence of FFF 3D printing process parameters on the running and sliding fit of a piston–cylinder assembly and on their coaxial relative motion. The novelty in this study is the focus on the precision of a relative value (i.e., the allowance between two objects to be assembled) instead of the precision of absolute values to obtain the desired fits. <xref ref-type="fig" rid="jmmp-08-00249-f001">Figure 1</xref> lists in a non-exhaustive manner the main parameters possibly influencing the FFF 3D manufacturing process to control such fits. The following parameters are included in this study: FFF printer quality, material, position on the print bed or build plate, layer thickness, and seam position (the location where the printer head starts each new layer). Other parameters like printing speed, extrusion temperature, and infill density were set according to the manufacturer default settings for optimal results.</p>
+      <p>Typically, when speaking of piston–cylinder assemblies, or shaft–hole pairs, the fit and tolerance levels can be defined based on the desired application. For classical machining processes of such assemblies (with limited surface imperfections), international standards, such as the ANSI B4.1 or the ISO 286-1 standards, precisely define the required tolerances for each type of fit [Ref ANSI, Ref. ISO]. The ANSI terminology was used in this study. Running or sliding (RC) fits with a significant difference between shaft and hole diameters are required for applications where the piston needs to slide axially in the cylinder. Locational fits (LC) require similar shaft and hole diameters for precise radial positioning, and force or shrink (FN) fits are those where the shaft diameter is larger than the hole diameter and must be forced into a semipermanent connection. Due to the non-negligible surface imperfections of FFF 3D-printed parts (i.e., coarse tolerances and irregular surfaces caused by systematic and random errors), these standards are not straightforward to apply. A desired fit with corresponding allowance is still difficult to achieve. A precise understanding of the limits of this manufacturing process is needed to obtain the most possible reliable sliding and running function. The two main questions addressed in this article are as follows:<list list-type="bullet"><list-item><p>How well can an allowance for sliding and running fit be controlled despite the following factors: imprecision of FFF printers, position on build plate, layer thicknesses, and choice of materials?</p></list-item><list-item><p>Considering specific allowances for sliding and running fit, what kind of friction can be expected from FFF 3D-printed assemblies, and what are the effects of layer thickness and seam type?</p></list-item></list></p>
+      <p>Bearing in mind the number of factors, to answer these questions, this work focused on the process parameters of influence rather than on an exhaustive comparative study.</p>
+    </sec>
+    <sec id="sec2-jmmp-08-00249">
+      <title>2. Materials and Methods</title>
+      <sec id="sec2dot1-jmmp-08-00249">
+        <title>2.1. Equipment</title>
+        <p>This study used 3 common FFF 3D printers at different price points. The main FFF 3D printer used for this study is a mid-range X1-Carbon 3D Printer equipped with an automatic material system from Bambu Lab (Shenzhen Tuozhu Technology Co., Ltd., Shenzhen, China). Two additional printers were used for comparison: a high-end F170 3D printer from Stratasys (Stratasys Ltd., Eden Prairie, MN, USA), and a low-cost Original Prusa Mini from Prusa Research (Prusa Research a.s., Prague, Czech Republic). For the coherence of the performance comparison, these 3 printers used similar nozzle diameters (0.4 mm for both Bambu Lab and PRUSA, and 0.38 mm for Stratasys).</p>
+        <p>A digital micrometer from Mitutoyo (MI-293-721-30) and an electronic caliper from Fowler-Sylvac (SKU: 541001000) both with 0.001 mm resolution were used for dimensional measurements of the 3D-printed parts (wall thicknesses and piston diameters, respectively). A bore gage was used in connection with the digital micrometer for precise measurement of the cylinder holes.</p>
+        <p>Surface quality images of printed parts were acquired using a Keyence VHX 7000 digital stereomicroscope (Keyence Corp., Osaka, Japan). This system allows for automatic digital image processing using a focus-stacking 3D depth composition method for quantitative profile analysis from its embedded software.</p>
+        <p>Force measurements for the motion of the piston in the cylinder were performed using a 1kip Mini Tensile Tester from Instron. The test parts were attached to the instrument vise using a specifically designed fixture holding the bases of the tested parts.</p>
+        <p>Minitab 22.1.0 (Minitab, LLC, State College, PA, USA), a software for statistical analysis of variance (ANOVA) calculation, was used to analyze a part of the data to determine the significance of various factors, including printer type, material, print orientation, day of printing, and target part thickness.</p>
+      </sec>
+      <sec id="sec2dot2-jmmp-08-00249">
+        <title>2.2. Dimensional Control</title>
+        <p>To study the allowance, the resulting fits, and the friction of 3D-printed parts, the printers’ performance—first for small thickness variations, then for circularity of cylindrical parts—needed to be assessed. Such information is generally not found in the manufacturer specifications. For this purpose, two different test geometries were designed: first with a specifically longitudinal wall design, and secondly with cylindrical parts to be assembled. The relation between these two test geometries was also examined. Except when indicated, the layer thickness used to print all parts was 0.20 mm.</p>
+        <sec id="sec2dot2dot1-jmmp-08-00249">
+          <title>2.2.1. Wall Structures</title>
+          <p>The first tests comprised wall structures made of 11 linear adjacent walls with thicknesses increasing from 2.0 mm to 2.1 mm with 10 mm steps. To verify the potential dependance to the printing direction, this test part was printed along 3 different directions in the same run: along the X-axis or at 0 DEG, along its perpendicular Y-axis or at 90 DEG, and at 45 DEG (see <xref ref-type="fig" rid="jmmp-08-00249-f002">Figure 2</xref>a). These dimensions were chosen to test the built-in motions system of the nozzle printhead considering the tolerances needed for a given type of fit. In general, the printhead motion in the X or Y directions requires the control of the corresponding X or Y motor, respectively. Moving the printhead in any other direction is more challenging in terms of position control, since it requires the simultaneous precise motion of both motors. The exact printhead motions used for the extruded filament deposition are shown in <xref ref-type="table" rid="jmmp-08-00249-t0A1">Table A1</xref> and <xref ref-type="table" rid="jmmp-08-00249-t0A2">Table A2</xref> (<xref ref-type="app" rid="app2-jmmp-08-00249">Appendix A</xref>). They reflect the slicer generated G-codes for the three printers used. The wall thicknesses are controlled by the number of parallel melted filaments extruded, as well as by the control of their deposited width that depends on the extrusion parameters (“flow rate”/”tool head movement speed” ratio) [<xref ref-type="bibr" rid="B40-jmmp-08-00249">40</xref>]. These test structures highlighted the printers’ performances for such controls. For statistical purposes, each group of test parts was printed three times, each on a different day. Each thickness was measured three times. Their averages and standard deviations were then calculated from the results.</p>
+        </sec>
+        <sec id="sec2dot2dot2-jmmp-08-00249">
+          <title>2.2.2. Cylinders and Pistons to Be Assembled</title>
+          <p>The second series of tests were based on a set of two cylindrical parts consisting of a cylinder and a piston (see <xref ref-type="fig" rid="jmmp-08-00249-f002">Figure 2</xref>b). The cylinder piece was made of a cylindrical tube with a nominal inner diameter of 20 mm and outer diameter of 30 mm on top of a 50 mm diameter disc-shaped base that was 5 mm thick. The piston contained a shaft with a nominal diameter of 20 mm, on top of a base similar to the cylinder. These bases were used to facilitate testing, especially to avoid unwanted attachment stress transmission, thereby changing the studied clearance during the tensile tests. Marks were placed on top of the parts and on the edge of their base to identify the radial X and Y axes at 90 DEG, as well as the diagonal direction at 45 DEG. The measurements were taken three times in each of these three directions at about half-way up the part. The averages and standard deviations of the measurements were then calculated from the results. The design of the cylinder included a small hole through the base to allow the air to evacuate when a piston moved in a cylinder. This avoided a pressure increase that could have caused possible measurement errors. The paths and in-fill patterns used for these parts are shown in <xref ref-type="table" rid="jmmp-08-00249-t0A3">Table A3</xref>.</p>
+        </sec>
+        <sec id="sec2dot2dot3-jmmp-08-00249">
+          <title>2.2.3. Choice of Filament Material</title>
+          <p>PLA and ABS filaments were used with the Bambu Lab printer. Only ABS was used with the Stratasys printer, and only PLA was used with the Prusa printer. With the Bambu Lab printer, two colors and types of PLA filaments were used: PLA Basic in Bambu green and PLA Matte in lilac purple from the same company. These materials were chosen because they are commonly used across many types of FFF 3D printers.</p>
+        </sec>
+        <sec id="sec2dot2dot4-jmmp-08-00249">
+          <title>2.2.4. Position on the Build Plate</title>
+          <p>This study examined how the positioning of parts on the build plate affected the fit between the resulting cylinder and piston assembly. This was done by printing on the Bambu Lab build plate, as illustrated in <xref ref-type="fig" rid="jmmp-08-00249-f002">Figure 2</xref>c, with the design of alternating 20.000 mm inner diameter cylinders and 19.960 mm diameter pistons in a 4 × 4 matrix layout, for a target fit allowance of 40 mm. Three series were printed on different days using Bambu green PLA Basic filament. Dimensional measurements were performed on all parts. The resulting friction of their assemblies was studied with the tensile tester.</p>
+        </sec>
+      </sec>
+      <sec id="sec2dot3-jmmp-08-00249">
+        <title>2.3. Friction of Running and Sliding Fit Types</title>
+        <p>Piston–cylinder assemblies were tested in the tensile tester, and the friction force was measured with a 500 N load cell and a 6 ms sampling rate. The assemblies were held in the vise jaws with custom-built holders (see <xref ref-type="fig" rid="jmmp-08-00249-f003">Figure 3</xref>), and the piston–cylinder relative angular position was kept alike. The tensile tester then completed an initial phase of pushing the piston down 5 mm and then completing four test iterations in a cyclic manner by further pushing the piston down 10 mm and pulling it back up 10 mm. Each iteration had a different speed: 1.0, 2.5, 5.0, and 10.0 mm/s. The data, saved in a .csv format, were analyzed with Microsoft Excel.</p>
+      </sec>
+      <sec id="sec2dot4-jmmp-08-00249">
+        <title>2.4. Other Influences</title>
+        <sec id="sec2dot4dot1-jmmp-08-00249">
+          <title>2.4.1. Layer Thickness</title>
+          <p>A significant parameter to be set for the FFF 3D printing process is the choice of layer thickness. This parameter will determine the print time needed for a given part in a practically proportional manner. It will also affect the appearance and the smoothness of the part surfaces. The influence of this parameter on the inner and outer diameters of the cylinder and the piston, respectively, as well as on the resulting clearance and friction behavior, was studied—with three pairs of parts to be assembled—of 0.28 mm, 0.20 mm, 0.15 mm, and 0.10 mm layer thicknesses. Each part’s position in each batch was kept identical to prevent influences caused by the printing position on the build plate.</p>
+        </sec>
+        <sec id="sec2dot4dot2-jmmp-08-00249">
+          <title>2.4.2. Seam Type</title>
+          <p>Most parts were printed with an aligned seam type, as this is commonly chosen in FFF 3D printing. However, to observe the effect of a random seam type on fit and friction, a series of three pairs of cylinders and pistons was printed with both types of seams. They were printed at the same position on the build plate.</p>
+        </sec>
+        <sec id="sec2dot4dot3-jmmp-08-00249">
+          <title>2.4.3. Piston–Cylinder Relative Angular Position</title>
+          <p>Because of circularity errors, the influence of the relative angular position of the piston in the cylinder on the friction forces was investigated. For this purpose, the geometrical parameters and the resulting friction behaviors of three assemblies with different fits were measured at three different relative angular positions: 0 DEG (the relative angle used by default in this paper), 45 DEG, and 90 DEG.</p>
+        </sec>
+      </sec>
+      <sec id="sec2dot5-jmmp-08-00249">
+        <title>2.5. Mathematical Model of Friction Force</title>
+        <p>A simple mathematical model of the friction force as a function of displacement for FFF 3D-printed cylinder and piston assemblies was developed to better study, describe, and discuss the observed phenomena.</p>
+        <p><xref ref-type="fig" rid="jmmp-08-00249-f004">Figure 4</xref> illustrates the elementary contribution of one contact point to the overall friction phenomena. It is approximated to a tiny local protuberance, at the surface of the piston (e.g., caused by the seam), that is strained in the inner diameter of the cylinder and is put under stress. The friction force <italic>F<sub>f</sub></italic> of this elementary contribution can be expressed with the following formulas in its general and local forms, respectively:<disp-formula id="FD1-jmmp-08-00249"><mml:math id="mm1" display="block"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mi>μ</mml:mi><mml:msub><mml:mrow><mml:mo>·</mml:mo><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>N</mml:mi></mml:mrow></mml:msub><mml:mo>⇔</mml:mo><mml:mo> </mml:mo><mml:mi>τ</mml:mi><mml:mo>=</mml:mo><mml:mi>μ</mml:mi><mml:mo>·</mml:mo><mml:mi>p</mml:mi><mml:mo>⇔</mml:mo><mml:mo> </mml:mo><mml:mi>μ</mml:mi><mml:mo>=</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:mi>τ</mml:mi></mml:mrow><mml:mrow><mml:mi>p</mml:mi></mml:mrow></mml:mfrac></mml:mstyle></mml:mrow></mml:semantics></mml:math></disp-formula>
+        with <italic>μ</italic> being the coefficient of friction depending on the materials involved, <italic>F<sub>N</sub></italic> the normal force applied, <italic>τ</italic> the tangential (shear) stress, and <italic>p</italic> the normal pressure resulting from <italic>F<sub>N</sub></italic> spread over that surface.</p>
+        <p>Hooke’s law, describing the Young’s modulus <italic>E</italic> as the proportional coefficient between stress <italic>σ</italic> and strain <italic>ε</italic> (or the proportional length change Δ<italic>l/l</italic>), was simplified, considering the unknows and the numerous elementary contributions to be expected all around the piston surface, as described in the following expression with half of its diameter <italic>D</italic>:<disp-formula id="FD2-jmmp-08-00249"><mml:math id="mm2" display="block"><mml:semantics><mml:mrow><mml:mi>σ</mml:mi><mml:mo>=</mml:mo><mml:mi>ε</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi><mml:mo>=</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:mo>∆</mml:mo><mml:mi>l</mml:mi></mml:mrow><mml:mrow><mml:mi>l</mml:mi></mml:mrow></mml:mfrac></mml:mstyle><mml:mo>·</mml:mo><mml:mi>E</mml:mi><mml:mo>=</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:mo>∆</mml:mo><mml:mi>l</mml:mi></mml:mrow><mml:mrow><mml:mfrac bevelled="true"><mml:mrow><mml:mi>D</mml:mi></mml:mrow><mml:mrow><mml:mn>2</mml:mn></mml:mrow></mml:mfrac></mml:mrow></mml:mfrac></mml:mstyle><mml:mo>·</mml:mo><mml:mi>E</mml:mi></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>Stress and pressure were considered as identical in this context, where the tangential stress is written as the ratio of the friction force divided by the area of the elementary point of contact <italic>A<sub>c</sub></italic>, as expressed below:<disp-formula id="FD3-jmmp-08-00249"><mml:math id="mm3" display="block"><mml:semantics><mml:mrow><mml:mrow><mml:mi>p</mml:mi><mml:mo>=</mml:mo><mml:mi>σ</mml:mi></mml:mrow><mml:mrow><mml:mo> </mml:mo><mml:mo>;</mml:mo><mml:mo> </mml:mo><mml:mi>τ</mml:mi><mml:mo>=</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mrow><mml:msub><mml:mrow><mml:mi>A</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:mfrac></mml:mstyle></mml:mrow></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>Considering these equations, the friction coefficient was calculated as follows:<disp-formula id="FD5-jmmp-08-00249"><mml:math id="mm4" display="block"><mml:semantics><mml:mrow><mml:mi>μ</mml:mi><mml:mo>=</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mrow><mml:msub><mml:mrow><mml:mi>A</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub><mml:mo>·</mml:mo><mml:mi>ε</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi></mml:mrow></mml:mfrac></mml:mstyle><mml:mo>=</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi></mml:mrow></mml:msub><mml:mo>·</mml:mo><mml:mi>l</mml:mi></mml:mrow><mml:mrow><mml:msub><mml:mrow><mml:mi>A</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub><mml:mo>·</mml:mo><mml:mo>∆</mml:mo><mml:mi>l</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi></mml:mrow></mml:mfrac></mml:mstyle><mml:mo>=</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi></mml:mrow></mml:msub><mml:mo>·</mml:mo><mml:mfrac bevelled="true"><mml:mrow><mml:mi>D</mml:mi></mml:mrow><mml:mrow><mml:mn>2</mml:mn></mml:mrow></mml:mfrac></mml:mrow><mml:mrow><mml:msub><mml:mrow><mml:mi>A</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub><mml:mo>·</mml:mo><mml:mo>∆</mml:mo><mml:mi>l</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi></mml:mrow></mml:mfrac></mml:mstyle></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>The elementary friction force contribution was expressed as follows:<disp-formula id="FD6-jmmp-08-00249"><mml:math id="mm5" display="block"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mi>μ</mml:mi><mml:mo>·</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:mn>2</mml:mn></mml:mrow><mml:mrow><mml:mi>D</mml:mi></mml:mrow></mml:mfrac></mml:mstyle><mml:mo>·</mml:mo><mml:msub><mml:mrow><mml:mi>A</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub><mml:mo>·</mml:mo><mml:mo>∆</mml:mo><mml:mi>l</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>The total friction force or the sum of all elementary friction force contributions was expressed as follows:<disp-formula id="FD7-jmmp-08-00249"><mml:math id="mm6" display="block"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi><mml:mo>,</mml:mo><mml:mi>t</mml:mi><mml:mi>o</mml:mi><mml:mi>t</mml:mi><mml:mi>a</mml:mi><mml:mi>l</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mrow><mml:mo stretchy="false">∑</mml:mo><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:mrow><mml:mo>=</mml:mo><mml:mi>μ</mml:mi><mml:mo>·</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:mn>2</mml:mn></mml:mrow><mml:mrow><mml:mi>D</mml:mi></mml:mrow></mml:mfrac></mml:mstyle><mml:mo>·</mml:mo><mml:mo>∆</mml:mo><mml:mi>l</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi><mml:mo>·</mml:mo><mml:msub><mml:mrow><mml:mi>A</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi><mml:mo>,</mml:mo><mml:mi>t</mml:mi><mml:mi>o</mml:mi><mml:mi>t</mml:mi><mml:mi>a</mml:mi><mml:mi>l</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mi>μ</mml:mi><mml:mo>·</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:mn>2</mml:mn></mml:mrow><mml:mrow><mml:mi>D</mml:mi></mml:mrow></mml:mfrac></mml:mstyle><mml:mo>·</mml:mo><mml:mo>∆</mml:mo><mml:mi>l</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi><mml:mo>·</mml:mo><mml:mi>π</mml:mi><mml:mo>·</mml:mo><mml:mi>D</mml:mi><mml:mo>·</mml:mo><mml:mi>z</mml:mi><mml:mo>·</mml:mo><mml:msub><mml:mrow><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub><mml:mfenced separators="|"><mml:mrow><mml:mi>z</mml:mi><mml:mo>,</mml:mo><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced></mml:mrow></mml:semantics></mml:math></disp-formula>
+        where <italic>A<sub>c,total</sub></italic> is the total contact area, or the part of the area of the piston overlayed with the cylinder with active contact, and <italic>k<sub>c</sub></italic> is the contact coefficient, herein a function of the position <italic>z</italic> and the piston speed <inline-formula><mml:math id="mm7"><mml:semantics><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:semantics></mml:math></inline-formula> relative to the stationary cylinder. This dependance of <italic>k<sub>c</sub></italic> to position and speed seeks to consider in a simple form (1) the effect of alternating peaks and valleys of the surfaces in contact and (2) the dynamic phenomenon related to the viscoelastic properties of polymer materials [<xref ref-type="bibr" rid="B41-jmmp-08-00249">41</xref>,<xref ref-type="bibr" rid="B42-jmmp-08-00249">42</xref>] possibly combined with local squeeze film effects [<xref ref-type="bibr" rid="B43-jmmp-08-00249">43</xref>,<xref ref-type="bibr" rid="B44-jmmp-08-00249">44</xref>]. <italic>z</italic> is the axial displacement of the piston inside the cylinder with the reference position at the initial insertion point. The equation can be simplified and rewritten in the following form, reflecting the friction force law:<disp-formula id="FD8-jmmp-08-00249"><mml:math id="mm8" display="block"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi><mml:mo>,</mml:mo><mml:mi>t</mml:mi><mml:mi>o</mml:mi><mml:mi>t</mml:mi><mml:mi>a</mml:mi><mml:mi>l</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mi>μ</mml:mi><mml:mo>·</mml:mo><mml:mn>2</mml:mn><mml:mi>π</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi><mml:mo>·</mml:mo><mml:mo>∆</mml:mo><mml:mi>l</mml:mi><mml:mo>·</mml:mo><mml:msub><mml:mrow><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub><mml:mfenced separators="|"><mml:mrow><mml:mi>z</mml:mi><mml:mo>,</mml:mo><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced><mml:mo>·</mml:mo><mml:mi>z</mml:mi><mml:mo>=</mml:mo><mml:mi>μ</mml:mi><mml:mo>·</mml:mo><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>N</mml:mi><mml:mo>,</mml:mo><mml:mi>a</mml:mi><mml:mi>p</mml:mi><mml:mi>p</mml:mi><mml:mi>a</mml:mi><mml:mi>r</mml:mi><mml:mi>e</mml:mi><mml:mi>n</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></disp-formula>
+        with <italic>F<sub>N,apparent</sub></italic> being the total apparent normal force on the overlapping area:<disp-formula id="FD9-jmmp-08-00249"><mml:math id="mm9" display="block"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>N</mml:mi><mml:mo>,</mml:mo><mml:mi>a</mml:mi><mml:mi>p</mml:mi><mml:mi>p</mml:mi><mml:mi>a</mml:mi><mml:mi>r</mml:mi><mml:mi>e</mml:mi><mml:mi>n</mml:mi><mml:mi>t</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mn>2</mml:mn><mml:mi>π</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi><mml:mo>·</mml:mo><mml:mo>∆</mml:mo><mml:mi>l</mml:mi><mml:mo>·</mml:mo><mml:msub><mml:mrow><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub><mml:mfenced separators="|"><mml:mrow><mml:mi>z</mml:mi><mml:mo>,</mml:mo><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced><mml:mo>·</mml:mo><mml:mi>z</mml:mi></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>To consider the periodic nature of the contact coefficient reflecting the expected higher and lower friction force when the layer undulations of the assembled cylinder and piston are aligned or not aligned, respectively, <inline-formula><mml:math id="mm10"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub><mml:mfenced separators="|"><mml:mrow><mml:mi>z</mml:mi><mml:mo>,</mml:mo><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced></mml:mrow></mml:semantics></mml:math></inline-formula> is expressed as
+        <disp-formula id="FD10-jmmp-08-00249"><mml:math id="mm11" display="block"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub><mml:mfenced separators="|"><mml:mrow><mml:mi>z</mml:mi><mml:mo>,</mml:mo><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced><mml:mo>=</mml:mo><mml:mover accent="true"><mml:mrow><mml:msub><mml:mrow><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mo>^</mml:mo></mml:mover><mml:mo>·</mml:mo><mml:mfenced separators="|"><mml:mrow><mml:mn>1</mml:mn><mml:mo>+</mml:mo><mml:mi>B</mml:mi><mml:mfenced separators="|"><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced><mml:mo>·</mml:mo><mml:mi mathvariant="normal">c</mml:mi><mml:mi mathvariant="normal">o</mml:mi><mml:mi mathvariant="normal">s</mml:mi><mml:mo>⁡</mml:mo><mml:mo>(</mml:mo><mml:mn>2</mml:mn><mml:mi mathvariant="sans-serif">π</mml:mi><mml:mo>·</mml:mo><mml:mstyle scriptlevel="0" displaystyle="true"><mml:mfrac><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mrow><mml:msub><mml:mrow><mml:mi>h</mml:mi></mml:mrow><mml:mrow><mml:mi>l</mml:mi><mml:mi>a</mml:mi><mml:mi>y</mml:mi><mml:mi>e</mml:mi><mml:mi>r</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:mfrac></mml:mstyle><mml:mo>+</mml:mo><mml:mi mathvariant="sans-serif">φ</mml:mi><mml:mo>)</mml:mo></mml:mrow></mml:mfenced></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>As suggested above, speed was considered in the model as a factor influencing the number of active points of contact. <inline-formula><mml:math id="mm12"><mml:semantics><mml:mrow><mml:mover accent="true"><mml:mrow><mml:msub><mml:mrow><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mo>^</mml:mo></mml:mover></mml:mrow></mml:semantics></mml:math></inline-formula>, expresses the nominal contact coefficient, and <inline-formula><mml:math id="mm13"><mml:semantics><mml:mrow><mml:mi>B</mml:mi><mml:mfenced separators="|"><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced></mml:mrow></mml:semantics></mml:math></inline-formula> is the amplitude of oscillations that depends on the displacement speed of the piston inside the cylinder. <italic>h<sub>layer</sub></italic> is the layer thickness of the printed part, and <italic>ϕ</italic> is the phase shift.</p>
+        <p>This model was adjusted manually to match the experimental measurements as best as possible with the corresponding calculated signals. Three useful parameters were extracted from the model for the comparison of friction forces: the slope of the apparent normal force per unit of overlay distance <inline-formula><mml:math id="mm14"><mml:semantics><mml:mrow><mml:mi>s</mml:mi><mml:mo>=</mml:mo><mml:mn>2</mml:mn><mml:mi>π</mml:mi><mml:mo>·</mml:mo><mml:mi>E</mml:mi><mml:mo>·</mml:mo><mml:mo>∆</mml:mo><mml:mi>l</mml:mi><mml:mo>·</mml:mo><mml:mover accent="true"><mml:mrow><mml:msub><mml:mrow><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mo>^</mml:mo></mml:mover></mml:mrow></mml:semantics></mml:math></inline-formula>, the maximal baseline friction force <inline-formula><mml:math id="mm15"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi><mml:mo>,</mml:mo><mml:mo> </mml:mo><mml:mi>t</mml:mi><mml:mi>o</mml:mi><mml:mi>t</mml:mi><mml:mi>a</mml:mi><mml:mi>l</mml:mi><mml:mo>,</mml:mo><mml:mo> </mml:mo><mml:mi>b</mml:mi><mml:mi>a</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mo>−</mml:mo><mml:mi>m</mml:mi><mml:mi>a</mml:mi><mml:mi>x</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mi>μ</mml:mi><mml:mo>·</mml:mo><mml:mi>s</mml:mi><mml:mo>·</mml:mo><mml:msub><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mrow><mml:mi>m</mml:mi><mml:mi>a</mml:mi><mml:mi>x</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula>, and <inline-formula><mml:math id="mm16"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi><mml:mo>,</mml:mo><mml:mo> </mml:mo><mml:mi>t</mml:mi><mml:mi>o</mml:mi><mml:mi>t</mml:mi><mml:mi>a</mml:mi><mml:mi>l</mml:mi><mml:mo>,</mml:mo><mml:mo> </mml:mo><mml:mi>o</mml:mi><mml:mi>s</mml:mi><mml:mi>c</mml:mi><mml:mi>i</mml:mi><mml:mi>l</mml:mi><mml:mo>−</mml:mo><mml:mi>m</mml:mi><mml:mi>a</mml:mi><mml:mi>x</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula> as the maximal oscillating amplitude of <inline-formula><mml:math id="mm17"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi><mml:mo>,</mml:mo><mml:mo> </mml:mo><mml:mi>t</mml:mi><mml:mi>o</mml:mi><mml:mi>t</mml:mi><mml:mi>a</mml:mi><mml:mi>l</mml:mi></mml:mrow></mml:msub></mml:mrow></mml:semantics></mml:math></inline-formula> at the maximal depth in the compression cycle:<disp-formula id="FD11-jmmp-08-00249"><mml:math id="mm18" display="block"><mml:semantics><mml:mrow><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi><mml:mo>,</mml:mo><mml:mi>t</mml:mi><mml:mi>o</mml:mi><mml:mi>t</mml:mi><mml:mi>a</mml:mi><mml:mi>l</mml:mi><mml:mo>,</mml:mo><mml:mo> </mml:mo><mml:mi>o</mml:mi><mml:mi>s</mml:mi><mml:mi>c</mml:mi><mml:mi>i</mml:mi><mml:mi>l</mml:mi><mml:mo>−</mml:mo><mml:mi>m</mml:mi><mml:mi>a</mml:mi><mml:mi>x</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mrow><mml:mi>F</mml:mi></mml:mrow><mml:mrow><mml:mi>f</mml:mi><mml:mo>,</mml:mo><mml:mo> </mml:mo><mml:mi>t</mml:mi><mml:mi>o</mml:mi><mml:mi>t</mml:mi><mml:mi>a</mml:mi><mml:mi>l</mml:mi><mml:mo>,</mml:mo><mml:mo> </mml:mo><mml:mi>b</mml:mi><mml:mi>a</mml:mi><mml:mi>s</mml:mi><mml:mi>e</mml:mi><mml:mo>−</mml:mo><mml:mi>m</mml:mi><mml:mi>a</mml:mi><mml:mi>x</mml:mi></mml:mrow></mml:msub><mml:mo> </mml:mo><mml:mo>·</mml:mo><mml:mi>B</mml:mi><mml:mfenced separators="|"><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced></mml:mrow></mml:semantics></mml:math></disp-formula></p>
+        <p>In the model, the Young’s modulus <italic>E</italic> and friction coefficient <italic>μ</italic> used for PLA were 3.5 GPa and 0.25, respectively [<xref ref-type="bibr" rid="B25-jmmp-08-00249">25</xref>]. The nominal diameter <italic>D</italic> used was 2·10<sup>−2</sup> m. For each fit, the value of Δ<italic>l</italic> was extrapolated from the apparent clearance obtained empirically with the different fits, from loose running (Δ<italic>l</italic> = 0) to locational clearance (Δ<italic>l</italic> &gt; 0). <inline-formula><mml:math id="mm19"><mml:semantics><mml:mrow><mml:mi>B</mml:mi><mml:mfenced separators="|"><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced></mml:mrow></mml:semantics></mml:math></inline-formula> was determined empirically from the measurement at four different speeds. <inline-formula><mml:math id="mm20"><mml:semantics><mml:mrow><mml:mover accent="true"><mml:mrow><mml:msub><mml:mrow><mml:mi>k</mml:mi></mml:mrow><mml:mrow><mml:mi>c</mml:mi></mml:mrow></mml:msub></mml:mrow><mml:mo>^</mml:mo></mml:mover></mml:mrow></mml:semantics></mml:math></inline-formula> was unknown and was used as the main adjustment parameters in the model, once the values <inline-formula><mml:math id="mm21"><mml:semantics><mml:mrow><mml:mi>B</mml:mi><mml:mfenced separators="|"><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:mfenced></mml:mrow></mml:semantics></mml:math></inline-formula> were established.</p>
+        <sec>
+          <title>Assumptions and Limitations of the Model</title>
+          <p>This model was developed using Hooke’s law, which assumes that the stress is proportional to the deformation (<inline-formula><mml:math id="mm22"><mml:semantics><mml:mrow><mml:mi>σ</mml:mi><mml:mo>=</mml:mo><mml:mi>E</mml:mi><mml:mo>·</mml:mo><mml:mi>ε</mml:mi></mml:mrow></mml:semantics></mml:math></inline-formula>), which corresponds to a model with a purely elastic behavior (similar to common spring theorems <inline-formula><mml:math id="mm23"><mml:semantics><mml:mrow><mml:mi>F</mml:mi><mml:mo>=</mml:mo><mml:mi>k</mml:mi><mml:mo>·</mml:mo><mml:mo>∆</mml:mo><mml:mi>x</mml:mi></mml:mrow></mml:semantics></mml:math></inline-formula>). This approximation is valid for small deformations, such as those that occur at the contact points between the pistons and cylinders. Additionally, we assumed that the materials are anisotropic and homogeneous and that the cylinder is stationary and rigid, allowing us to calculate the deformation and motion of the piston. This analytical model considered the ideal cylindricity of the tested parts. These assumptions allow for the model to represent the friction force during sliding but do not provide exact deformation and stress calculations between the two rigid bodies. To improve the accuracy of the model in future iterations, one should refine the model by adding a dashpot in parallel to the elastic element to consider viscoelastic behavior of the polymers using, e.g., the Kelvin–Voigt model [<xref ref-type="bibr" rid="B45-jmmp-08-00249">45</xref>].</p>
+        </sec>
+      </sec>
+    </sec>
+    <sec id="sec3-jmmp-08-00249" sec-type="results">
+      <title>3. Results and Discussion</title>
+      <sec id="sec3dot1-jmmp-08-00249">
+        <title>3.1. Assessment of Main Printer Performances for Geometrical Compliance</title>
+        <sec id="sec3dot1dot1-jmmp-08-00249">
+          <title>3.1.1. Resulting Thicknesses of Wall Test Structures</title>
+          <p>Minitab statistical software was used to create a general linear model and perform multi-factor analysis of variance (ANOVA) statistical tests on the results of the wall thickness measurements. Factors included in the ANOVA include the target value of each wall segment, the printing orientation, and the day of printing (3 consecutive days). ANOVA was performed for each individual printer/material combination and again for all measurements, adding the material and printer as additional factors. All main effects plots and interaction plots for the ANOVA tests are included in the <xref ref-type="app" rid="app1-jmmp-08-00249">Supplementary Information as Figures S1–S10</xref>. Additionally, <xref ref-type="fig" rid="jmmp-08-00249-f005">Figure 5</xref> shows interaction plots of the mean wall thickness for each target thickness level for different printers and materials. From <xref ref-type="fig" rid="jmmp-08-00249-f005">Figure 5</xref>, we observe that the Prusa printer resulted in the largest spread in wall thickness measurements and different thickness values due to the print orientation (<italic>p</italic> = 0.001 between 0 and 45 DEG; <italic>p</italic> = 0.064 between 45 and 90 DEG). There was a significant effect of the printing day for the Bambu Lab printer with ABS material, as the mean thickness values of day 2 were always lower than the other days (<italic>p</italic> &lt; 0.001 for all 3 days). Also, the 45 DEG orientation for the Bambu Lab printer with PLA material appeared to always result in a smaller mean thickness than the other orientations, indicating a significant interaction (<italic>p</italic> &lt; 0.001 between 0 and 45 DEG and between 45 and 90 DEG). The Stratasys printer showed little difference in any target thickness values between 2000 and 2080 mm, as well as significantly smaller thickness values for 45 DEG, compared to the other orientations (<italic>p</italic> &lt; 0.001 between 0 and 45 DEG and between 45 and 90 DEG).</p>
+          <p><xref ref-type="fig" rid="jmmp-08-00249-f006">Figure 6</xref> shows interaction plots between target thickness and printer type (a) and between target value and print orientation (b) for all thickness measurements combined. The choice of printer type was found significant with 95% confidence intervals regarding the precision and the accuracy of the obtained thicknesses. We see that the Bambu Lab printer showed a much more repeatable increase in wall thickness with increasing target thickness compared to the other printer types. All wall thicknesses were printed with the same number of passes, so this indicates that the Bambu Lab printer had more precise control over additional parameters that affect the thickness (such as extrusion speed and nozzle speed) than the other printers. We also observed that the 45 DEG printing orientation was generally thinner and the 90 DEG orientation had a less predictable increase in wall thickness than the other orientations. This is likely due to the different path of the print nozzle at the 45 DEG orientation compared to the other orientations (see <xref ref-type="app" rid="app2-jmmp-08-00249">Appendix A</xref>).</p>
+          <p>We also observed that the first (2000 µm) and last (2100 µm) target wall thicknesses on each sample tended to have greater variation from the rest of the wall thickness measurements. This was likely due to the path of the print head switching directions and turning around as it reached the end of the part. In the following sections, the end wall thicknesses are excluded from the analysis.</p>
+        </sec>
+        <sec id="sec3dot1dot2-jmmp-08-00249">
+          <title>3.1.2. Resulting Thickness Differences of Wall Test Structure</title>
+          <p>For FFF 3D-printed parts to be assembled with a sliding or running function, the relative dimensional geometric values are more pertinent than their absolute values. To study the printers’ ability to maintain a constant fit between two parts, we analyzed wall test structures with designed thickness differences. Along with the ANOVA results of measured wall thickness, the measured difference between walls (mimicking a relative distance or a clearance between two surfaces) that were nominally 50 µm different were calculated (i.e., the clearance between 2090 and 2040 mm and between 2060 and 2010 mm target wall thicknesses). Tukey pairwise comparisons were conducted to evaluate the statistical significance of the differences between mean clearance values measured with different factor levels.</p>
+          <p><xref ref-type="fig" rid="jmmp-08-00249-f007">Figure 7</xref> shows the 95% confidence intervals of the difference of the means. In this test, if the confidence intervals include the 0 value, there is no significant difference (95% confidence) between the factor levels in question. From <xref ref-type="fig" rid="jmmp-08-00249-f007">Figure 7</xref>, we see that there was a significant difference based on the printing day only for the Prusa printer with PLA material, where day 1 was different from the other two days. All other printers and materials were not significantly different from each other, indicating that in most instances, 3D printers are repeatable from day to day in similar environmental conditions. We also see that the 45 DEG orientation was significantly different from the other orientations for the Stratasys printer with ABS material. The 90 DEG orientation was different from the other orientations for the Bambu Lab printer with ABS material. For the Bambu Lab printer with PLA and the Prusa printer with PLA, all three print orientations were significantly different from each other. This indicates that the print orientation is a significant factor that cannot be ignored when considering the accuracy, precision, and relative clearance dimensions of FFF 3D-printed parts. The ranges of the confidence intervals for Bambu Lab were very small (~12 mm ABS, ~9 mm PLA), but were much larger for the PRUSA (~60 mm) and Stratasys (~73 mm). This showed a higher repeatability of results for the Bambu Lab printer.</p>
+        </sec>
+        <sec id="sec3dot1dot3-jmmp-08-00249">
+          <title>3.1.3. Surface Topography of Cylindrical Shapes</title>
+          <p><xref ref-type="fig" rid="jmmp-08-00249-f008">Figure 8</xref> shows typical topographical views of FFF 3D-printed piston surfaces (20.000 mm diameter target values) with aligned seams for the two materials and the three printers used. The general views (with 20X magnification) were isometric views of the curved surfaces, showing the overall surface irregularities causing errors of circularity and cylindricity. The detailed inset views (with 200X magnification) were top views of the surface, with the height indicated with color (red is highest, blue is lowest) showing a local regular alignment of the layers. Not considering the edge effects on these isometric views, the surface showed more overall uniformity with the Stratasys printer than with the others, suggesting that the control of the printing parameters resulted in a better layer-on-layer printing repeatability.</p>
+          <p>Typical surface roughness with the arithmetic mean deviation Ra and the maximum depth of motifs Rz (measured with a 200X magnification) are presented in <xref ref-type="table" rid="jmmp-08-00249-t001">Table 1</xref>. The Ra values for ABS material printed with both printers had similar values. The Rz values with the Stratasys printer were smaller than with the Bambu Lab printer because of the smooth surface finish of the parts printed by the Stratasys printer. The surface roughness of PLA material with the Prusa printer had Ra and Rz values larger than with the Bambu Lab printer. Comparing ABS and PLA surface roughness results with the Bambu Lab printer, the PLA surface had a higher Ra value, but a smaller Rz.</p>
+        </sec>
+        <sec id="sec3dot1dot4-jmmp-08-00249">
+          <title>3.1.4. Impact of Print Orientation Dependance on Circularity Error</title>
+          <p><xref ref-type="table" rid="jmmp-08-00249-t002">Table 2</xref> presents the results for piston and cylinder parts printed in ABS and PLA with the three printer types. We define circularity error as the ratio of the maximal absolute value of the measured deviations from the calculated average diameter, divided by the same average diameter, based on the measurement along the 0 DEG, 45 DEG, and 90 DEG axes.</p>
+          <p>For 20.000 mm diameter parts, a 0.1% diameter circularity error means ±20 mm. These results show that no significant difference is observed between ABS and PLA. The Bambu Lab printer showed in general a smaller error than the Prusa and Stratasys printers. The Stratasys printer showed a larger measured circularity error for cylinder holes when compared to the other printers. When considering the results on the variance analysis for pairs of walls in <xref ref-type="sec" rid="sec3dot1dot2-jmmp-08-00249">Section 3.1.2</xref>, the smaller variance from the Bambu Lab printer may be directly related with the smaller circularity error observed in cylindrical parts.</p>
+        </sec>
+        <sec id="sec3dot1dot5-jmmp-08-00249">
+          <title>3.1.5. Influence of Position on the Print Bed</title>
+          <p>This study was performed with three batches of piston–cylinder pairs in PLA green Basic printed with the Bambu Lab printer with aligned seams. The results of the study are presented in <xref ref-type="fig" rid="jmmp-08-00249-f009">Figure 9</xref> and show the effects caused by the position on the plate. The deviations in mm from the targeted 20.000 mm cylinder inner diameter and from the targeted 19.960 mm piston diameter are presented schematically in <xref ref-type="fig" rid="jmmp-08-00249-f009">Figure 9</xref>a in red and blue, respectively. The position in the table indicates the printing position in reference to <xref ref-type="fig" rid="jmmp-08-00249-f002">Figure 2</xref>c. The cell color gradients indicate the deviation’s quantity: intense color for large deviations, and light color for the lowest deviations. <xref ref-type="fig" rid="jmmp-08-00249-f009">Figure 9</xref>b shows the calculated average clearance mapping in mm when considering the assembly of neighboring piston–cylinder pairs (<italic>n</italic> = 3). Their locations are also represented in the table. The green color of the cell indicates the parts with measured allowances close to the target. The smaller allowances have colors tending towards orange, while the larger allowances have colors tending towards purple. The cells with thicker borders indicate the printing positions of the three pairs of parts (A, B, C) assembled and used for other analysis in this paper. The standard deviations for the diameter measurements along each axis for the three printed series were lower than 20 mm (<italic>n</italic> = 48). For piston–cylinder pair combinations at fixed printing position, the standard deviation of the average calculated clearances was up to 29 mm (<italic>n</italic> = 72). The clearance variations were mainly printing position dependent and much less day dependent, confirming the observations with the wall test structures illustrated in <xref ref-type="fig" rid="jmmp-08-00249-f007">Figure 7</xref>c. <xref ref-type="fig" rid="jmmp-08-00249-f0A1">Figure A1</xref> (see <xref ref-type="app" rid="app3-jmmp-08-00249">Appendix B</xref>) presents the measured clearances for each of the three batches used for <xref ref-type="fig" rid="jmmp-08-00249-f009">Figure 9</xref>b.</p>
+          <p>From <xref ref-type="fig" rid="jmmp-08-00249-f009">Figure 9</xref>a,b, we note that both the pistons and cylinders were smaller than the target values, with similar maximal deviations. The combinations in the lower right-hand corner of the build plate showed the least deviation for both pistons and cylinders, but the values of these deviations were different, and the fit between the assembled parts was not the expected value. The expected fits occurred near the center of the build plate, where both pistons and cylinders had similar deviations from the target values. Therefore, with the Bambu Lab printer used in this study, printing piston–cylinder pairs in the center of the printing bed was recommended to obtain the desired clearance. To generalize this recommendation to other printers, further investigation would be necessary. For piston and cylinder parts assembled after printing, the position on the print bed is a key factor. For any printer, it should be controlled.</p>
+        </sec>
+      </sec>
+      <sec id="sec3dot2-jmmp-08-00249">
+        <title>3.2. Associating Dimensions with Friction Force Measurements</title>
+        <sec id="sec3dot2dot1-jmmp-08-00249">
+          <title>3.2.1. Friction Force Measurements and Test of Concept Model</title>
+          <p>This study was performed with piston–cylinder pairs in lilac purple PLA Matte printed with the Bambu Lab printer with aligned seams. The experimental results of the measured diameters for an FFF 3D-printed piston–cylinder assembly are shown in <xref ref-type="table" rid="jmmp-08-00249-t003">Table 3</xref>. These results detail how the inner diameter of the cylinder and the diameter of the piston varied depending on their measurements along the X-axis (0 DEG), or Y-axis (90 DEG), or at 45 DEG. The measured values showed a smaller dependance to these axes for the cylinder than for the pistons. The observed variations were not only caused by axis distortions but also by the irregularities and the surface roughness of the measured diameters, by the presence of the seam, and by the measurement method. Interestingly, the value of the clearance obtained from the measurement and the value of their standard deviations were similar, suggesting an imprecisely defined clearance. The resulting measured friction forces when moving the piston inside the cylinder are shown in <xref ref-type="fig" rid="jmmp-08-00249-f010">Figure 10</xref>. The black lines of the graphs show the experimental results, while the orange dashed lines show calculation results from the developed concept model for analysis purposes. The top part of the signals (positive force) corresponds to the friction force during the compression phase of the cycle, when the piston moved down in the cylinder. The lower part of the signal (negative force) corresponds to the friction force during the tension phase of the cycle, going back to the start position (at 5 mm deep). These signals show an increase in the friction force and in its oscillations as the piston is inserted deeper inside the cylinder. This corresponds to an increased surface of contact and more material deformation contributing to the friction forces. The discrepancies between the experimental results and the corresponding calculated model were presumably due to dimensional uniformities. In this case, these discrepancies could be an interesting indicator of the print quality.</p>
+          <p>The measurements at different speeds (1.0, 2.5, 5.0, and 10.0 mm/s) showed a strong decrease in the oscillation signal amplitude as the displacement speed increased. The lower speeds were expected to highlight static friction phenomena, where each surface undulation was interlaced with each other, leading to strong oscillations. Conversely, the higher speeds seemed to show dynamic overflight friction phenomena with reduced oscillations. Similar behavior was observed and reported for friction characteristics of FFF 3D-printed planar test parts [<xref ref-type="bibr" rid="B27-jmmp-08-00249">27</xref>]. The baseline (i.e., midpoint of the oscillations) of the friction force signal increased almost proportionally with the inserted depth as the piston moved down and increased the contact surface area. The effect of the displacement speed on the baseline friction force remained limited.</p>
+          <p>The behavior calculated with the model closely matched the signals in the compression phase, especially for 1.0, 2.5, and 5.0 mm/s speeds <inline-formula><mml:math id="mm24"><mml:semantics><mml:mrow><mml:mover accent="true"><mml:mrow><mml:mi>z</mml:mi></mml:mrow><mml:mo>˙</mml:mo></mml:mover></mml:mrow></mml:semantics></mml:math></inline-formula>. There was a close correspondence between the experiment and the model regarding the undulations period of 0.20 mm matching the value of the layer thickness. In the tensile phase, it showed larger discrepancies, especially at the beginning of cycles and high displacement values. A phase shift could be observed at large friction forces in this tensile phase. This was presumably caused, at high tensile forces, by a strain in the fixture holding the bases of the tested parts. <xref ref-type="table" rid="jmmp-08-00249-t004">Table 4</xref> provides the forces extracted using the mathematical model, as well as the other parameters used in the model.</p>
+        </sec>
+        <sec id="sec3dot2dot2-jmmp-08-00249">
+          <title>3.2.2. Friction of Running and Sliding Clearance Types</title>
+          <p>This study was performed with piston–cylinder pairs in lilac purple PLA Matte printed with the Bambu Lab printer with aligned seams and different clearance values, corresponding to different running and sliding fits. <xref ref-type="fig" rid="jmmp-08-00249-f011">Figure 11</xref> graphs the measured friction force in black as a function of the displacement at 1 mm/s speed for five different clearance fits. This was an attempt to categorize them in different types of running and sliding clearance fits inspired by the ANSI B4.1 standard. <xref ref-type="fig" rid="jmmp-08-00249-f011">Figure 11</xref>a–e is associated with measured clearance ranges of [-0.052–0.168 mm], [0.005–0.201 mm], [0.003–0.224], [0.024–0.235], and [0.157–0.280], respectively, to approximate equivalents RC5, RC6, RC7, RC8, and RC9 fit types. The signals in orange showed the corresponding result from the model. <xref ref-type="fig" rid="jmmp-08-00249-f011">Figure 11</xref>f graphically presents the measured clearances—showing the variability range (i.e., the standard deviations)—with their corresponding calculated clearance. This suggests similarities with the graphical representation of clearance fits in ANSI B4.1 [<xref ref-type="bibr" rid="B46-jmmp-08-00249">46</xref>]. Finding a clear equivalence between the studied fits with those defined in the standards was not the goal of this study. Similarly, clearances for sliding and running fits with FFF 3D-printed parts had different adjustable levels of mobility similar to classical machining processes. However, the presence of oscillating forces, whose magnitude depended on the motion speed, was a fundamental difference. A reduction or precise control of these oscillating forces could open the way to future standardization with the goal to promote the interchangeability of FFF 3D-printed sliding or running parts, distributed in a decentralized manner.</p>
+          <p>As described above, in the compression phase with positive friction forces, the model was comparable with the measurements. It showed some discrepancies highlighting presumed non-uniformity in the printed cylindric geometries. In the tensile phase, these discrepancies were larger over the whole range for looser clearance fits, and at high forces for tighter clearance fits. <xref ref-type="table" rid="jmmp-08-00249-t005">Table 5</xref> shows the parameters used in the model to fit the signals in the compression phase. As clearance decreased, the following parameters showed significant increase: extracted values of slope <italic>s</italic>, the maximal baseline friction force, and the maximal oscillating amplitude. The slope <italic>s</italic> represents the apparent normal force per unit of overlay distance. From the dimensional measurements and the friction force measurements, a neutral gap or an apparent zero friction force clearance value of 207 mm was assessed. The apparent strain values <inline-formula><mml:math id="mm25"><mml:semantics><mml:mrow><mml:mo>∆</mml:mo><mml:mi>l</mml:mi></mml:mrow></mml:semantics></mml:math></inline-formula> were then calculated as the difference between this neutral gap value and the average measured clearance for assembly. For RC5eq, the following calculation for <inline-formula><mml:math id="mm26"><mml:semantics><mml:mrow><mml:mo>∆</mml:mo><mml:mi>l</mml:mi></mml:mrow></mml:semantics></mml:math></inline-formula> was made: 207 mm − 45 mm = 162 mm.</p>
+        </sec>
+        <sec id="sec3dot2dot3-jmmp-08-00249">
+          <title>3.2.3. Fits Variability</title>
+          <p>To study the variability of a fit when printed with the same printer, the same material (PLA—5 in green Basic and 2 in lilac purple Matte), and at the same position, seven batches of three piston–cylinder pairs with identical designs (cylinder with 20.000 mm diameter and piston with 19.960 mm diameter) were printed with the Bambu Lab printer at the same positions (A, B, and C as defined in <xref ref-type="fig" rid="jmmp-08-00249-f009">Figure 9</xref>) and measured. When not considering the printing position as fixed, the relative standard deviations of friction forces, extracted as described in the previous section, were as follows:<list list-type="bullet"><list-item><p>Average measured variability of <italic>s</italic> and of <italic>F<sub>f_total_base-max</sub></italic>: ±86%;</p></list-item><list-item><p>Average measured variability of <italic>F<sub>f_total_oscil-max</sub></italic>: ±93%.</p></list-item></list></p>
+          <p>This significant variation of friction forces for a targeted fit could be strongly reduced when considering printing at a fixed position on the printer bed. In this case, the relative standard deviations of friction forces, extracted as described in the previous section, were as follows:<list list-type="bullet"><list-item><p>Average measured variability of <italic>s</italic> and of <italic>F<sub>f_total_base-max</sub></italic>: ±48%;</p></list-item><list-item><p>Average measured variability of <italic>F<sub>f_total_oscil-max</sub></italic>: ±49%.</p></list-item></list></p>
+          <p>These results showed the difficulty of maintaining a definite running and sliding fit if no attention was paid to the printing position on the build plate. However, by printing the piston–cylinder pair always at the same position on the built plate, an approximate friction force for a sliding and running fit could be maintained between printing batches.</p>
+          <p>The model suggests that the discrepancies with the friction behavior of the piston–cylinder assembly can be associated with the performance of a printer (regarding the cylindricity). This tensile test method could become a simple means to assess the quality of a printer for this type of application.</p>
+          <p>A future numerical model based on experimental results using a coordinate measuring machine is likely to increase its reliability. It could provide precise deformation over stress responses, sensitivity analysis on parameters, and anticipation of fits and friction forces considering the existing cylindricity errors.</p>
+        </sec>
+      </sec>
+      <sec id="sec3dot3-jmmp-08-00249">
+        <title>3.3. Other Influences</title>
+        <p>Among the high number of other possible FFF 3D printing parameters of influence, three practical considerations are detailed hereafter.</p>
+        <sec id="sec3dot3dot1-jmmp-08-00249">
+          <title>3.3.1. Influence of Layer Thickness</title>
+          <p>Four batches of three pairs of piston–cylinders with increasing clearances were printed in lilac purple PLA Matte at positions “A”, “B”, and “C” indicated in <xref ref-type="fig" rid="jmmp-08-00249-f009">Figure 9</xref>. Each batch was printed with a different layer thickness: 0.28 mm, 0.20 mm, 0.15 mm, and 0.10 mm. Using these parts, the influence of layer thickness on the dimensions and the resulting fit of piston–cylinder pairs were studied. Their clearances, obtained from the dimensional measurements of their diameters (including average with standard deviation, and full range of dispersed values), are presented in <xref ref-type="table" rid="jmmp-08-00249-t006">Table 6</xref>. This dispersion of measured values was caused mainly by the circularity errors of cylinders and pistons, and to a lesser degree by the measurement errors. For each layer thickness, the clearance in position A was smaller than the clearance in position B, which was smaller than position C. A change of the layer thickness caused a gradual change in the clearance values. This occurred mainly because the extruded material had a circular cross-section as it exited the nozzle. A thicker layer generated a wider deposited thread. Compared to the assembly with 0.20 mm layer thickness taken as reference, a 0.28 mm layer caused a strong reduction of the clearances, resulting in much tighter fits. Conversely, 0.15 mm and 0.10 mm layer thicknesses caused an increase in the clearances in positions A and B, and no significant changes in position C. The printer was unable to compensate for this phenomenon, resulting in decreasing clearances for increasing layer thickness.</p>
+          <p>The effect of layer thickness on the surface roughness of these piston–cylinder pairs was also studied. The results of this analysis are presented in <xref ref-type="table" rid="jmmp-08-00249-t007">Table 7</xref>. The Ra and Rz values decreased with the reduction of the layer thicknesses, indicating smoother surfaces. The friction force of these three pairs was measured with the tensile tester. At a speed of 1 mm/s, the extracted values of the slope <italic>s</italic> (the apparent normal force per unit of overlay distance), the maximal baseline friction force, and the maximum oscillating amplitude showed a strong trend towards a decrease in their values with the reduction of the layer thickness. This was due to the smoother surfaces and larger clearance values that resulted in lower friction forces as the layer thickness decreased. However, the measured friction values at 0.20 mm were slightly smaller than 0.15 mm.</p>
+          <p>These results showed that reducing the layer thickness when printing cylinders and pistons to be assembled provided a smoother surface; their measurable clearance increased; and in general their clearance fit’s type increased too, except if other non-uniformities appeared that may have been accidental or systematic.</p>
+        </sec>
+        <sec id="sec3dot3dot2-jmmp-08-00249">
+          <title>3.3.2. Influence of the Seam Type</title>
+          <p>This study was performed with piston–cylinder pairs in Bambu green PLA Basic printed with the Bambu Lab printer. It included piston–cylinder pairs printed with aligned seams and random seams, both in position A, as defined in <xref ref-type="fig" rid="jmmp-08-00249-f009">Figure 9</xref>. The measurement results of their diameters—measured along the three axes (see <xref ref-type="table" rid="jmmp-08-00249-t008">Table 8</xref>)—showed a close match of the values for both cylinders and pistons. The choice between these two seam types did not appear to influence their measured geometry parameters.</p>
+          <p><xref ref-type="fig" rid="jmmp-08-00249-f012">Figure 12</xref> shows the typical friction force behavior difference between similar geometrically matching piston–cylinder assemblies with both the aligned seam type (<xref ref-type="fig" rid="jmmp-08-00249-f012">Figure 12</xref>a) and the random seam type (<xref ref-type="fig" rid="jmmp-08-00249-f012">Figure 12</xref>b). With aligned seams, the oscillating force signal grew continuously with the displacement. With random seams, the oscillating force signal was smaller but with strong interferences. These interferences were likely caused by contact between the unpredictable random seam locations on the pistons and cylinders. Interestingly, symmetry was observed in the compressive and tensile friction forces, as the same random seam locations came into contact at the same depths, but in opposite directions. The insets of the graphs in <xref ref-type="fig" rid="jmmp-08-00249-f012">Figure 12</xref> show microscopic views of the two different seam types on the pistons’ surfaces. As evident from these microscope images, the extruded polymer material resulted in extra thickness at the seam location due to over-extrusion as the print head changed motion to begin a new layer. The interactions between these seam locations caused the observed oscillations in friction forces.</p>
+          <p>Aligned seams, despite causing a small local linear protuberance along the diameters that increased the total friction forces, presented a more uniform and predictable behavior, as shown with the examples above.</p>
+        </sec>
+        <sec id="sec3dot3dot3-jmmp-08-00249">
+          <title>3.3.3. Influence of Piston–Cylinder Relative Angular Position on Friction</title>
+          <p>In all previous friction tests, the relative angular positions between cylinders and pistons were controlled and adjusted to be identical using their added reference marks. Though, in consequence of the non-ideal circularity, the axial friction forces varied depending on their relative angular position. The experimental results of friction forces measured at three different relative angles between pistons and cylinders are presented in <xref ref-type="table" rid="jmmp-08-00249-t009">Table 9</xref>. They include the clearances calculated from the diameter measurements, the standard deviations, and the full range of measured values. The force values were extracted using the mathematical model presented above. These results showed a non-negligible change in the maximal baseline forces (between the smallest and the largest values) from 67% (pair 1) to 670% (pair 2) and from 100% (pair 3) to 2150% (pair 2) for the maximal oscillation forces. This change was due to the aforementioned cylindricity errors of the 3D-printed parts. Alignment with different angles will result in a different interference pattern between the peaks and valleys, as well as a different amount of material deformation as the piston slides in the cylinder.</p>
+          <p>These results indicated a stronger dependance of axial friction forces on the relative angular position. A direct correlation between the intensity of the force variations and the standard deviation of the clearance was observed. Therefore, to maintain the desired sliding and running fit behavior with a piston–cylinder assembly, the relative angular rotation between them needs to be impeded. On the other hand, this change of friction force due to this rotation—if well controlled—could be exploited for a specifically designed constrained motion path.</p>
+        </sec>
+      </sec>
+    </sec>
+    <sec id="sec4-jmmp-08-00249">
+      <title>4. Summary and Conclusions</title>
+      <p>In this article, key aspects relating to the properties and the limitations of piston–cylinder assemblies with sliding and running fits when using FFF 3D printing have been studied. From all the obtained results, the key findings are as follows:<list list-type="bullet"><list-item><p>There is rarely a significant difference between consecutive printing days, indicating that most 3D printers are generally repeatable.</p></list-item><list-item><p>There is often a significant difference between different print orientations, indicating that the print orientation needs to be considered when designing the fit of interacting FFF parts.</p></list-item><list-item><p>The Bambu Lab printer showed the most repeatable change in wall thickness with the greatest resolution. The Stratasys printer resulted in the smoothest surfaces, and the Prusa printer showed the most variability.</p></list-item><list-item><p>Printing performances regarding precision and accuracy strongly depend on the printer type and are not necessarily related to the printer cost.</p></list-item><list-item><p>The location on the print bed can affect the dimensional accuracy of pistons and cylinders, making it impossible to target a definite clearance. With the Bambu Lab printer, the best tolerances for allowance in the assembled parts occurred near the center of the build plate, where both the piston and cylinder experienced similar deviations from target values; the resulting friction forces of the obtained fits could be defined with a ±50% relative variability.</p></list-item><list-item><p>The friction force of the piston sliding in the cylinder increased with the depth of the piston in the cylinder and showed oscillations as the different print layers interacted. The faster the sliding speed, the smaller the oscillations.</p></list-item><list-item><p>A simple analytical model based on Hooke’s law matched the friction force data well and can be used for different sliding speeds and clearance values.</p></list-item><list-item><p>Reducing the layer thickness when printing cylinders and pistons to be assembled will provide a smoother surface, increase their measurable clearance, and in general also increase their clearance fit type.</p></list-item><list-item><p>Random seams showed lower friction forces than aligned seams, but the aligned seams exhibited more uniform and predictable friction behavior.</p></list-item><list-item><p>The friction forces in the axial direction can vary depending on the angular position between piston and cylinder. Therefore, to maintain a desired sliding and running fit with a piston–cylinder assembly, the relative angular rotation between them needs to be impeded.</p></list-item></list></p>
+      <p>The international standards for shaft–hole fits do not yet include an adaptation for FFF 3D-printed parts with undulating surfaces caused by the piling up of layers with a given thickness. However, equivalent fit types can be suggested, including the oscillating nature of the result friction forces.</p>
+      <p>Based on this study, we believe that future generations of printers and printer software can include additional compensations to account for the presence of manufactured pistons and cylinders. These additional compensations should consider the various observed effects from this study, including the general non-significant variation of printing results at a defined position on the printer bed and the dependence on the layer thickness. With the use of artificial intelligence, we believe valuable enhancements can be made to future FFF 3D-printed parts.</p>
+    </sec>
+  </body>
+  <ref-list>
+      <title>References</title>
+      <ref id="B1-jmmp-08-00249">
+        <label>1.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lalegani Dezaki</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Mohd Ariffin</surname>
+              <given-names>M.K.A.</given-names>
+            </name>
+            <name>
+              <surname>Hatami</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>An Overview of Fused Deposition Modelling (FDM): Research, Development and Process Optimisation</article-title>
+          <source>Rapid Prototyp. J.</source>
+          <year>2021</year>
+          <volume>27</volume>
+          <fpage>562</fpage>
+          <lpage>582</lpage>
+          <pub-id pub-id-type="doi">10.1108/RPJ-08-2019-0230</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B2-jmmp-08-00249">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Khan</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Abas</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Ahmad</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Al Rashid</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Koç</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Fabrication of a Low-Cost Fused Filament Fabrication-Based 3D Printer and Investigation of the Effects of Process Parameters on Mechanical Properties of 3D-Printed Samples</article-title>
+          <source>J. Eng. Res.</source>
+          <fpage>2024</fpage>
+          <comment>
+            <italic>in press</italic>
+          </comment>
+          <pub-id pub-id-type="doi">10.1016/j.jer.2024.06.018</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B3-jmmp-08-00249">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bonnín Roca</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Vaishnav</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Laureijs</surname>
+              <given-names>R.E.</given-names>
+            </name>
+            <name>
+              <surname>Mendonça</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Fuchs</surname>
+              <given-names>E.R.H.</given-names>
+            </name>
+          </person-group>
+          <article-title>Technology Cost Drivers for a Potential Transition to Decentralized Manufacturing</article-title>
+          <source>Addit. Manuf.</source>
+          <year>2019</year>
+          <volume>28</volume>
+          <fpage>136</fpage>
+          <lpage>151</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.addma.2019.04.010</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B4-jmmp-08-00249">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zander</surname>
+              <given-names>N.E.</given-names>
+            </name>
+            <name>
+              <surname>Gillan</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Burckhard</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Gardea</surname>
+              <given-names>F.</given-names>
+            </name>
+          </person-group>
+          <article-title>Recycled Polypropylene Blends as Novel 3D Printing Materials</article-title>
+          <source>Addit. Manuf.</source>
+          <year>2019</year>
+          <volume>25</volume>
+          <fpage>122</fpage>
+          <lpage>130</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.addma.2018.11.009</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B5-jmmp-08-00249">
+        <label>5.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Tymrak</surname>
+              <given-names>B.M.</given-names>
+            </name>
+            <name>
+              <surname>Kreiger</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Pearce</surname>
+              <given-names>J.M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Mechanical Properties of Components Fabricated with Open-Source 3-D Printers under Realistic Environmental Conditions</article-title>
+          <source>Mater. Des.</source>
+          <year>2014</year>
+          <volume>58</volume>
+          <fpage>242</fpage>
+          <lpage>246</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.matdes.2014.02.038</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B6-jmmp-08-00249">
+        <label>6.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Maraveas</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Kyrtopoulos</surname>
+              <given-names>I.V.</given-names>
+            </name>
+            <name>
+              <surname>Arvanitis</surname>
+              <given-names>K.G.</given-names>
+            </name>
+          </person-group>
+          <article-title>Evaluation of the Viability of 3D Printing in Recycling Polymers</article-title>
+          <source>Polymers</source>
+          <year>2024</year>
+          <volume>16</volume>
+          <elocation-id>1104</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym16081104</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B7-jmmp-08-00249">
+        <label>7.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mikula</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Skrzypczak</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Izydorczyk</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Warchoł</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Moustakas</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Chojnacka</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Witek-Krowiak</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>3D Printing Filament as a Second Life of Waste Plastics—A Review</article-title>
+          <source>Environ. Sci. Pollut. Res.</source>
+          <year>2021</year>
+          <volume>28</volume>
+          <fpage>12321</fpage>
+          <lpage>12333</lpage>
+          <pub-id pub-id-type="doi">10.1007/s11356-020-10657-8</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B8-jmmp-08-00249">
+        <label>8.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gebler</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Schoot Uiterkamp</surname>
+              <given-names>A.J.M.</given-names>
+            </name>
+            <name>
+              <surname>Visser</surname>
+              <given-names>C.</given-names>
+            </name>
+          </person-group>
+          <article-title>A Global Sustainability Perspective on 3D Printing Technologies</article-title>
+          <source>Energy Policy</source>
+          <year>2014</year>
+          <volume>74</volume>
+          <fpage>158</fpage>
+          <lpage>167</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.enpol.2014.08.033</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B9-jmmp-08-00249">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Pearce</surname>
+              <given-names>J.M.</given-names>
+            </name>
+            <name>
+              <surname>Blair</surname>
+              <given-names>C.M.</given-names>
+            </name>
+            <name>
+              <surname>Laciak</surname>
+              <given-names>K.J.</given-names>
+            </name>
+            <name>
+              <surname>Andrews</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Nosrat</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Zelenika-Zovko</surname>
+              <given-names>I.</given-names>
+            </name>
+          </person-group>
+          <article-title>3-D Printing of Open Source Appropriate Technologies for Self-Directed Sustainable Development</article-title>
+          <source>Eur. J. Sustain. Dev.</source>
+          <year>2010</year>
+          <volume>3</volume>
+          <fpage>17</fpage>
+          <pub-id pub-id-type="doi">10.5539/jsd.v3n4p17</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B10-jmmp-08-00249">
+        <label>10.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Kruth</surname>
+              <given-names>J.-P.</given-names>
+            </name>
+            <name>
+              <surname>Leu</surname>
+              <given-names>M.C.</given-names>
+            </name>
+            <name>
+              <surname>Nakagawa</surname>
+              <given-names>T.</given-names>
+            </name>
+          </person-group>
+          <article-title>Progress in Additive Manufacturing and Rapid Prototyping</article-title>
+          <source>CIRP Ann.</source>
+          <year>1998</year>
+          <volume>47</volume>
+          <fpage>525</fpage>
+          <lpage>540</lpage>
+          <pub-id pub-id-type="doi">10.1016/S0007-8506(07)63240-5</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B11-jmmp-08-00249">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Popescu</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Zapciu</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Amza</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Baciu</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Marinescu</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <article-title>FDM Process Parameters Influence over the Mechanical Properties of Polymer Specimens: A Review</article-title>
+          <source>Polym. Test.</source>
+          <year>2018</year>
+          <volume>69</volume>
+          <fpage>157</fpage>
+          <lpage>166</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.polymertesting.2018.05.020</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B12-jmmp-08-00249">
+        <label>12.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rajpurohit</surname>
+              <given-names>S.R.</given-names>
+            </name>
+            <name>
+              <surname>Dave</surname>
+              <given-names>H.K.</given-names>
+            </name>
+          </person-group>
+          <article-title>Analysis of Tensile Strength of a Fused Filament Fabricated PLA Part Using an Open-Source 3D Printer</article-title>
+          <source>Int. J. Adv. Manuf. Technol.</source>
+          <year>2019</year>
+          <volume>101</volume>
+          <fpage>1525</fpage>
+          <lpage>1536</lpage>
+          <pub-id pub-id-type="doi">10.1007/s00170-018-3047-x</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B13-jmmp-08-00249">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Kumar Pal</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Mohanty</surname>
+              <given-names>A.K.</given-names>
+            </name>
+            <name>
+              <surname>Misra</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Additive Manufacturing Technology of Polymeric Materials for Customized Products: Recent Developments and Future Prospective</article-title>
+          <source>RSC Adv.</source>
+          <year>2021</year>
+          <volume>11</volume>
+          <fpage>36398</fpage>
+          <lpage>36438</lpage>
+          <pub-id pub-id-type="doi">10.1039/D1RA04060J</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B14-jmmp-08-00249">
+        <label>14.</label>
+        <element-citation publication-type="web">
+          <article-title>MakerWorld: Download Free 3D Printing Models</article-title>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://makerworld.com/en" ext-link-type="uri">https://makerworld.com/en</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2024-08-26">(accessed on 26 August 2024)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B15-jmmp-08-00249">
+        <label>15.</label>
+        <element-citation publication-type="web">
+          <article-title>Thingiverse.com; Thingiverse—Digital Designs for Physical Objects</article-title>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.thingiverse.com/" ext-link-type="uri">https://www.thingiverse.com/</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2024-08-26">(accessed on 26 August 2024)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B16-jmmp-08-00249">
+        <label>16.</label>
+        <element-citation publication-type="web">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Team</surname>
+              <given-names>F.</given-names>
+            </name>
+          </person-group>
+          <article-title>67 Cool Things to 3D Print</article-title>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.format.com/magazine/resources/design/3d-printer-designs/" ext-link-type="uri">https://www.format.com/magazine/resources/design/3d-printer-designs/</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2024-08-26">(accessed on 26 August 2024)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B17-jmmp-08-00249">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mamo</surname>
+              <given-names>H.B.</given-names>
+            </name>
+            <name>
+              <surname>Adamiak</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Kunwar</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>3D Printed Biomedical Devices and Their Applications: A Review on State-of-the-Art Technologies, Existing Challenges, and Future Perspectives</article-title>
+          <source>J. Mech. Behav. Biomed. Mater.</source>
+          <year>2023</year>
+          <volume>143</volume>
+          <elocation-id>105930</elocation-id>
+          <pub-id pub-id-type="doi">10.1016/j.jmbbm.2023.105930</pub-id>
+          <pub-id pub-id-type="pmid">37267735</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B18-jmmp-08-00249">
+        <label>18.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Kermavnar</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Shannon</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>O’Sullivan</surname>
+              <given-names>K.J.</given-names>
+            </name>
+            <name>
+              <surname>McCarthy</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Dunne</surname>
+              <given-names>C.P.</given-names>
+            </name>
+            <name>
+              <surname>O’Sullivan</surname>
+              <given-names>L.W.</given-names>
+            </name>
+          </person-group>
+          <article-title>Three-Dimensional Printing of Medical Devices Used Directly to Treat Patients: A Systematic Review</article-title>
+          <source>3d Print. Addit. Manuf.</source>
+          <year>2021</year>
+          <volume>8</volume>
+          <fpage>366</fpage>
+          <pub-id pub-id-type="doi">10.1089/3dp.2020.0324</pub-id>
+          <pub-id pub-id-type="pmid">36655011</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B19-jmmp-08-00249">
+        <label>19.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Grgić</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Karakašić</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Glavaš</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Konjatić</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <article-title>Accuracy of FDM PLA Polymer 3D Printing Technology Based on Tolerance Fields</article-title>
+          <source>Processes</source>
+          <year>2023</year>
+          <volume>11</volume>
+          <elocation-id>2810</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/pr11102810</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B20-jmmp-08-00249">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Popović</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Pjević</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Milovanović</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Mladenović</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Milošević</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <article-title>Printing Parameter Optimization of PLA Material Concerning Geometrical Accuracy and Tensile Properties Relative to FDM Process Productivity</article-title>
+          <source>J. Mech. Sci. Technol.</source>
+          <year>2023</year>
+          <volume>37</volume>
+          <fpage>697</fpage>
+          <lpage>706</lpage>
+          <pub-id pub-id-type="doi">10.1007/s12206-023-0113-6</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B21-jmmp-08-00249">
+        <label>21.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Frunzaverde</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Cojocaru</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Ciubotariu</surname>
+              <given-names>C.-R.</given-names>
+            </name>
+            <name>
+              <surname>Miclosina</surname>
+              <given-names>C.-O.</given-names>
+            </name>
+            <name>
+              <surname>Ardeljan</surname>
+              <given-names>D.D.</given-names>
+            </name>
+            <name>
+              <surname>Ignat</surname>
+              <given-names>E.F.</given-names>
+            </name>
+            <name>
+              <surname>Marginean</surname>
+              <given-names>G.</given-names>
+            </name>
+          </person-group>
+          <article-title>The Influence of the Printing Temperature and the Filament Color on the Dimensional Accuracy, Tensile Strength, and Friction Performance of FFF-Printed PLA Specimens</article-title>
+          <source>Polymers</source>
+          <year>2022</year>
+          <volume>14</volume>
+          <elocation-id>1978</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym14101978</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B22-jmmp-08-00249">
+        <label>22.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Sharma</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Vaid</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Vajpeyi</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Shubham</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Agarwal</surname>
+              <given-names>K.M.</given-names>
+            </name>
+            <name>
+              <surname>Bhatia</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <article-title>Predicting the Dimensional Variation of Geometries Produced through FDM 3D Printing Employing Supervised Machine Learning</article-title>
+          <source>Sens. Int.</source>
+          <year>2022</year>
+          <volume>3</volume>
+          <fpage>100194</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.sintl.2022.100194</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B23-jmmp-08-00249">
+        <label>23.</label>
+        <element-citation publication-type="confproc">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lieneke</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Adam</surname>
+              <given-names>G.A.O.</given-names>
+            </name>
+            <name>
+              <surname>Leuders</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Knoop</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Josupeit</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Delfs</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Funke</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Zimmer</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <article-title>Systematical Determination of Tolerances for Additive Manufacturing by Measuring Linear Dimensions</article-title>
+          <source>Proceedings of the 26th Annual International Solid Freeform Fabrication Symposium—An Additive Manufacturing Conference</source>
+          <conf-loc>Austin, TX, USA</conf-loc>
+          <conf-date>10–12 August 2015</conf-date>
+          <person-group person-group-type="editor">
+            <name>
+              <surname>Bourell</surname>
+              <given-names>D.L.</given-names>
+            </name>
+          </person-group>
+          <publisher-name>University of Texas at Austin</publisher-name>
+          <publisher-loc>Austin, TX, USA</publisher-loc>
+          <year>2015</year>
+        </element-citation>
+      </ref>
+      <ref id="B24-jmmp-08-00249">
+        <label>24.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zainal</surname>
+              <given-names>M.A.</given-names>
+            </name>
+            <name>
+              <surname>Ismail</surname>
+              <given-names>K.I.</given-names>
+            </name>
+            <name>
+              <surname>Yap</surname>
+              <given-names>T.C.</given-names>
+            </name>
+          </person-group>
+          <article-title>Tribological Properties of PLA 3D Printed at Different Extrusion Temperature</article-title>
+          <source>J. Phys. Conf. Ser.</source>
+          <year>2023</year>
+          <volume>2542</volume>
+          <fpage>012001</fpage>
+          <pub-id pub-id-type="doi">10.1088/1742-6596/2542/1/012001</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B25-jmmp-08-00249">
+        <label>25.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Georgiana</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Stoica</surname>
+              <given-names>N.A.</given-names>
+            </name>
+            <name>
+              <surname>Stoica</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Friction Behavior of 3D-Printed Polymeric Materials Used in Sliding Systems</article-title>
+          <source>Mater. Plast.</source>
+          <year>2021</year>
+          <volume>58</volume>
+          <fpage>176</fpage>
+          <lpage>185</lpage>
+          <pub-id pub-id-type="doi">10.37358/MP.21.1.5457</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B26-jmmp-08-00249">
+        <label>26.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Aziz</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Ul Haq</surname>
+              <given-names>M.I.</given-names>
+            </name>
+            <name>
+              <surname>Raina</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <article-title>Effect of Surface Texturing on Friction Behaviour of 3D Printed Polylactic Acid (PLA)</article-title>
+          <source>Polym. Test.</source>
+          <year>2020</year>
+          <volume>85</volume>
+          <fpage>106434</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.polymertesting.2020.106434</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B27-jmmp-08-00249">
+        <label>27.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Sojoodi Farimani</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>De Rooij</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Hekman</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Misra</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Frictional Characteristics of Fusion Deposition Modeling (FDM) Manufactured Surfaces</article-title>
+          <source>Rapid Prototyp. J.</source>
+          <year>2020</year>
+          <volume>26</volume>
+          <fpage>1095</fpage>
+          <lpage>1102</lpage>
+          <pub-id pub-id-type="doi">10.1108/RPJ-06-2019-0171</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B28-jmmp-08-00249">
+        <label>28.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hanon</surname>
+              <given-names>S.M.</given-names>
+            </name>
+            <name>
+              <surname>Kovács</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Zsidai</surname>
+              <given-names>L.</given-names>
+            </name>
+          </person-group>
+          <article-title>Tribological Behaviour Comparison of ABS Polymer Manufactured Using Turning and 3D Printing</article-title>
+          <source>Int. J. Eng. Manag. Sci.</source>
+          <year>2019</year>
+          <volume>4</volume>
+          <fpage>46</fpage>
+          <lpage>57</lpage>
+          <pub-id pub-id-type="doi">10.21791/IJEMS.2019.1.7</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B29-jmmp-08-00249">
+        <label>29.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Xu</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Du</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zheng</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Gao</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <article-title>Frictional Behaviors of 3D-Printed Polylactic Acid Components With Spiral-Groove Surface Textures Under Oil Lubrication</article-title>
+          <source>J. Tribol.</source>
+          <year>2022</year>
+          <volume>145</volume>
+          <fpage>011803</fpage>
+          <pub-id pub-id-type="doi">10.1115/1.4055846</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B30-jmmp-08-00249">
+        <label>30.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Schaechtl</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Schleich</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Wartzack</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Statistical Tolerance Analysis of 3D-Printed Non-Assembly Mechanisms in Motion Using Empirical Predictive Models</article-title>
+          <source>Appl. Sci.</source>
+          <year>2021</year>
+          <volume>11</volume>
+          <elocation-id>1860</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/app11041860</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B31-jmmp-08-00249">
+        <label>31.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gonabadi</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Hosseini</surname>
+              <given-names>S.F.</given-names>
+            </name>
+            <name>
+              <surname>Chen</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Bull</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Structural Analysis of Small-Scale 3D Printed Composite Tidal Turbine Blades</article-title>
+          <source>Ocean Eng.</source>
+          <year>2024</year>
+          <volume>306</volume>
+          <fpage>118057</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.oceaneng.2024.118057</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B32-jmmp-08-00249">
+        <label>32.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Przekop</surname>
+              <given-names>R.E.</given-names>
+            </name>
+            <name>
+              <surname>Kujawa</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Pawlak</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Dobrosielska</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Sztorch</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Wieleba</surname>
+              <given-names>W.</given-names>
+            </name>
+          </person-group>
+          <article-title>Graphite Modified Polylactide (PLA) for 3D Printed (FDM/FFF) Sliding Elements</article-title>
+          <source>Polymers</source>
+          <year>2020</year>
+          <volume>12</volume>
+          <elocation-id>1250</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/polym12061250</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B33-jmmp-08-00249">
+        <label>33.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Chhabra</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Deswal</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Kaushik</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Garg</surname>
+              <given-names>R.K.</given-names>
+            </name>
+            <name>
+              <surname>Kovács</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Khargotra</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Singh</surname>
+              <given-names>T.</given-names>
+            </name>
+          </person-group>
+          <article-title>Analysis of Fused Filament Fabrication Parameters for Sliding Wear Performance of Carbon Reinforced Polyamide Composite Material Fabricated Parts Using a Hybrid Heuristic Tool</article-title>
+          <source>Polym. Test.</source>
+          <year>2023</year>
+          <volume>118</volume>
+          <fpage>107910</fpage>
+          <pub-id pub-id-type="doi">10.1016/j.polymertesting.2022.107910</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B34-jmmp-08-00249">
+        <label>34.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Krause</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Bhounsule</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <article-title>A 3D Printed Linear Pneumatic Actuator for Position, Force and Impedance Control</article-title>
+          <source>Actuators</source>
+          <year>2018</year>
+          <volume>7</volume>
+          <elocation-id>24</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/act7020024</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B35-jmmp-08-00249">
+        <label>35.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Nall</surname>
+              <given-names>C.L.</given-names>
+            </name>
+            <name>
+              <surname>Bhounsule</surname>
+              <given-names>P.A.</given-names>
+            </name>
+          </person-group>
+          <article-title>A Miniature 3D Printed On-Off Linear Pneumatic Actuator and Its Demonstration into a Cartoon Character of a Hopping Lamp</article-title>
+          <source>Actuators</source>
+          <year>2019</year>
+          <volume>8</volume>
+          <elocation-id>72</elocation-id>
+          <pub-id pub-id-type="doi">10.3390/act8040072</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B36-jmmp-08-00249">
+        <label>36.</label>
+        <element-citation publication-type="web">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Coehoorn</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <article-title>What Kinds of Gaps/Tolerances Should I Use When Designing Pieces that Fit Together?</article-title>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://3dprinting.stackexchange.com/q/6576" ext-link-type="uri">https://3dprinting.stackexchange.com/q/6576</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2024-08-26">(accessed on 26 August 2024)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B37-jmmp-08-00249">
+        <label>37.</label>
+        <element-citation publication-type="web">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rabyking</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Answer to “What Kinds of Gaps/Tolerances Should I Use When Designing Pieces that Fit Together?”</article-title>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://3dprinting.stackexchange.com/a/6854" ext-link-type="uri">https://3dprinting.stackexchange.com/a/6854</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2024-08-26">(accessed on 26 August 2024)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B38-jmmp-08-00249">
+        <label>38.</label>
+        <element-citation publication-type="web">
+          <article-title>Henri_Dupont Recommended Clearance for Print in Place Moving Parts</article-title>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="www.reddit.com/r/3Dprinting/comments/sljq6z/recommended_clearance_for_print_in_place_moving/" ext-link-type="uri">www.reddit.com/r/3Dprinting/comments/sljq6z/recommended_clearance_for_print_in_place_moving/</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2024-08-26">(accessed on 26 August 2024)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B39-jmmp-08-00249">
+        <label>39.</label>
+        <element-citation publication-type="web">
+          <article-title>Tvan3l Clearance 3D Printing Assembly</article-title>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="www.reddit.com/r/3Dprinting/comments/7ri23c/clearance_3d_printing_assembly/" ext-link-type="uri">www.reddit.com/r/3Dprinting/comments/7ri23c/clearance_3d_printing_assembly/</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2024-08-26">(accessed on 26 August 2024)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B40-jmmp-08-00249">
+        <label>40.</label>
+        <element-citation publication-type="web">
+          <article-title>Line Width</article-title>
+          <comment>Available online: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wiki.bambulab.com/en/software/bambu-studio/parameter/line-width" ext-link-type="uri">https://wiki.bambulab.com/en/software/bambu-studio/parameter/line-width</ext-link></comment>
+          <date-in-citation content-type="access-date" iso-8601-date="2024-10-06">(accessed on 6 October 2024)</date-in-citation>
+        </element-citation>
+      </ref>
+      <ref id="B41-jmmp-08-00249">
+        <label>41.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Arrospide</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Bikandi</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>García</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Durana</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Aldabaldetreku</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Zubia</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <article-title>7—Mechanical Properties of Polymer-Optical Fibres</article-title>
+          <source>Polymer Optical Fibres</source>
+          <person-group person-group-type="editor">
+            <name>
+              <surname>Bunge</surname>
+              <given-names>C.-A.</given-names>
+            </name>
+            <name>
+              <surname>Gries</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Beckers</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <publisher-name>Woodhead Publishing</publisher-name>
+          <publisher-loc>Duxford, UK</publisher-loc>
+          <year>2017</year>
+          <fpage>201</fpage>
+          <lpage>216</lpage>
+          <isbn>978-0-08-100039-7</isbn>
+        </element-citation>
+      </ref>
+      <ref id="B42-jmmp-08-00249">
+        <label>42.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hajikarimi</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Moghadas Nejad</surname>
+              <given-names>F.</given-names>
+            </name>
+          </person-group>
+          <article-title>Chapter 3—Mechanical Models of Viscoelasticity</article-title>
+          <source>Applications of Viscoelasticity</source>
+          <person-group person-group-type="editor">
+            <name>
+              <surname>Hajikarimi</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Moghadas Nejad</surname>
+              <given-names>F.</given-names>
+            </name>
+          </person-group>
+          <publisher-name>Elsevier</publisher-name>
+          <publisher-loc>Amsterdam, The Netherlands</publisher-loc>
+          <year>2021</year>
+          <fpage>27</fpage>
+          <lpage>61</lpage>
+          <isbn>978-0-12-821210-3</isbn>
+        </element-citation>
+      </ref>
+      <ref id="B43-jmmp-08-00249">
+        <label>43.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bao</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Yang</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <article-title>Squeeze Film Air Damping in MEMS</article-title>
+          <source>Sens. Actuators A Phys.</source>
+          <year>2007</year>
+          <volume>136</volume>
+          <fpage>3</fpage>
+          <lpage>27</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.sna.2007.01.008</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B44-jmmp-08-00249">
+        <label>44.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Pan</surname>
+              <given-names>C.H.</given-names>
+            </name>
+          </person-group>
+          <article-title>Squeeze Film Gas Lubrication</article-title>
+          <source>Encyclopedia of Tribology</source>
+          <person-group person-group-type="editor">
+            <name>
+              <surname>Wang</surname>
+              <given-names>Q.J.</given-names>
+            </name>
+            <name>
+              <surname>Chung</surname>
+              <given-names>Y.-W.</given-names>
+            </name>
+          </person-group>
+          <publisher-name>Springer US</publisher-name>
+          <publisher-loc>Boston, MA, USA</publisher-loc>
+          <year>2013</year>
+          <fpage>3263</fpage>
+          <lpage>3269</lpage>
+          <isbn>978-0-387-92897-5</isbn>
+        </element-citation>
+      </ref>
+      <ref id="B45-jmmp-08-00249">
+        <label>45.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rajagopal</surname>
+              <given-names>K.R.</given-names>
+            </name>
+          </person-group>
+          <article-title>A Note on a Reappraisal and Generalization of the Kelvin–Voigt Model</article-title>
+          <source>Mech. Res. Commun.</source>
+          <year>2009</year>
+          <volume>36</volume>
+          <fpage>232</fpage>
+          <lpage>235</lpage>
+          <pub-id pub-id-type="doi">10.1016/j.mechrescom.2008.09.005</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="B46-jmmp-08-00249">
+        <label>46.</label>
+        <element-citation publication-type="book">
+          <article-title>Machinery’s Handbook: Toolbox</article-title>
+          <publisher-name>Industrial Press</publisher-name>
+          <publisher-loc>South Norwalk, CT, USA</publisher-loc>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+    </ref-list>
+    </artigo>

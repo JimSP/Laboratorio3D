@@ -19,3 +19,13 @@ Copie o [exemplo fictício](assets/exemplo.json) para um novo arquivo em dados/ 
 - O cálculo arredonda cada cobrança ao centavo. A busca verifica a menor venda dentro das faixas que alcança o lucro solicitado em reais. Resultado nulo indica que nenhuma faixa aplicável foi encontrada. Confira a venda, a meta e o equilíbrio separadamente.
 
 O exemplo retorna custo de R$ 225,62 na venda de R$ 250 e equilíbrio em R$ 218,74 sem usar uma estimativa externa. A consulta a serviços comerciais e a validade das tarifas dependem de fontes externas.
+
+## Atualização de custos
+
+Quando necessário e autorizado, use [fontes.py](scripts/fontes.py) com o nome da consulta e um arquivo local de entradas. Cada consulta é separada. Confira data, localidade e correspondência da resposta antes de incorporar qualquer valor. Dados pessoais e de conta só podem sair com autorização. Não registre tokens. Se faltar acesso, a página mudar ou a resposta for ambígua, preserve os custos anteriores com sua data, use faixas fundamentadas ou mostre a parcela em aberto. Não atribua custo zero.
+
+- `energia` consulta a [ANEEL](https://dadosabertos.aneel.gov.br/dataset/tarifas-distribuidoras-energia-eletrica) sem login. Use distribuidora e grupo B1 ou B3 no Brasil, modalidade convencional. Confira a vigência na data e converta TE e TUSD para reais por kWh. Bandeiras e tributos precisam de conferência na fatura local.
+- `frete` usa o [simulador público dos Correios](https://www2.correios.com.br/sistemas/precosPrazos/) sem login. Envia origem e destino em CEP de oito dígitos, comprimento, largura e altura da embalagem em cm e faixa de peso calculada a partir de gramas. Confira cidades, serviço e data de postagem. Contratos podem ter outros preços.
+- `tarifas` usa a [API do Mercado Livre Brasil](https://developers.mercadolivre.com.br/pt_br/comissao-por-vender) com ML_ACCESS_TOKEN no ambiente autorizado. Envia categoria MLB, preco, plano, logistica e, quando pertinente, peso_tarifavel_g. Confira país, moeda, modalidade e data. Separe comissão de venda e anúncio. Não duplique valores já incluídos nos totais.
+
+As respostas de teste são sintéticas. Um orçamento real exige conferência atual da fonte. Para [lotes e kits](../fatiamento-fdm/scripts/producao.py), use o tempo e o material do lote inteiro.

@@ -34,7 +34,7 @@ A opção mais rápida poupa cerca de **3 minutos**. Se puder esperar esses minu
 
 O assistente verifica o que já está instalado e orienta você se o sistema pedir permissão. A demonstração usa custos fictícios e gera uma página que permite girar a peça. Você pode experimentar sem conectar uma impressora.
 
-**Antes de instalar** — Use um Mac com chip Apple e macOS 15 ou mais recente. O instalador também contempla Ubuntu 24.04 em computadores x86-64, ainda sem verificação completa nessa plataforma. A primeira instalação precisa de internet. No Mac, se faltar Docker e Homebrew, o assistente orientará a preparação. O acesso ao Codex é individual.
+**Antes de instalar** — Use um Mac com chip Apple e macOS 15 ou mais recente. A instalação em Ubuntu 24.04 x86-64 também passou por uma [verificação automatizada](https://github.com/JimSP/Laboratorio3D/actions/runs/51828790080). A primeira instalação precisa de internet. No Mac, se faltar Docker e Homebrew, o assistente orientará a preparação. O acesso ao Codex é individual.
 
 ## Traga sua própria ideia
 
@@ -46,6 +46,8 @@ Comece com o que você sabe. Se já tiver um arquivo, anexe-o à conversa ou col
 | “Essa caixa cabe na minha estante?” | Medidas da peça e espaço livre de cada lado. |
 | “Quero saber se a base vai dobrar.” | Uma explicação de como o peso e os apoios afetam a peça e, com dados suficientes, uma simulação. |
 | “Quanto sobra se eu vender por R$ 150?” | Custos e lucro em reais, com indicação das despesas que ainda faltam. |
+
+Você pode começar pelo problema. Por exemplo, “a peça demora demais e fica fraca perto do encaixe”. O assistente procura a causa, consulta [artigos técnicos disponíveis offline](.agents/skills/validar-engenharia/references/artigos.md), compara soluções e explica qual delas recomenda. Veja [como ele investigou uma peça de exemplo](docs/atendimento.md).
 
 Cada projeto guarda seus próprios arquivos. O laboratório compartilha as ferramentas e as [referências de engenharia](.agents/skills/validar-engenharia/references/biblioteca.md). Uma simulação ajuda a comparar alternativas e tem limites. Em aplicações que envolvem segurança, é preciso confirmar as condições reais de uso.
 
@@ -69,3 +71,5 @@ O resumo aparece no terminal, com o endereço da página para abrir no navegador
 </details>
 
 [Guia técnico, instalação manual e solução de problemas](docs/guia-tecnico.md)
+
+Veja [o que funciona hoje e quais etapas ainda dependem de integração](docs/cobertura.md).

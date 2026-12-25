@@ -22,3 +22,7 @@ Apenas quando solicitada a matriz de 50 mm³, use a opção abaixo para um proje
 O ajuste da macro só ocorre com a versão reconhecida da A2L, bico de 0,4 mm e dois a quatro PLAs. Preserve macros desconhecidas. A matriz no arquivo, o G-code produzido e o resultado físico são evidências diferentes. No Studio confira a mesa, o mapeamento de cores, torre, retração e volumes por transição. Nos comandos M620.10 da mesma troca não some A0 com A1. Não abra, envie, reenvie, inicie ou interrompa uma impressão por conta de uma inspeção.
 
 Antes de adaptar um arquivo de terceiros, consulte [Matriz, macro e consumo](references/purga.md).
+
+## Limites de operação
+
+A inspeção local abre o arquivo sem precisar de conta ou impressora. Para verificar carretéis reais use o Bambu Studio com o equipamento pareado, acesso de rede e sessão ou modo local compatível. Confira o equipamento selecionado e a hora da leitura. Não deduza o estado do dispositivo pela paleta do arquivo. Para transferir, confira a versão fatiada, mesa, perfil, material e destino autorizados. Se a pessoa vai iniciar pelo painel, use somente uma operação de transferência que preserve esse controle. Caso ela esteja indisponível, entregue o arquivo local. Iniciar fabricação exige autorização própria. Não exponha códigos de pareamento, IPs ou tokens.

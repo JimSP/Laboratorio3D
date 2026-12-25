@@ -21,7 +21,7 @@ root = Path.cwd()
 shared = (root.parent.parent / ".agents" / "skills").resolve()
 if not (script.is_relative_to(root) or script.is_relative_to(shared)):
     raise SystemExit("Use um script do projeto ativo ou de uma skill vinculada.")
-sys.path.append(str(script.parent))
+sys.path.extend([str(script.parent), str(root.parent.parent / "src")])
 runpy.run_path(str(script), run_name="__main__")
 ' "$@"
 fi
