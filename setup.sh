@@ -156,6 +156,21 @@ fi
 if [[ "$plugin" == 1 ]]; then
     source ferramentas/contexto.sh
     preparar_contexto
+    cena=.agents/skills/renderizacao-3d/scripts/cena.py
+    if ! .venv/bin/python -I "$cena" --detectar; then
+        if [[ -e .cache/blender || -L .cache/blender ]]; then
+            [[ ! -L .cache/blender && -f .cache/blender/.laboratorio && -x .cache/blender/bin/python ]] ||
+                falha "Ambiente Blender existente preservado. Confira sua instalação."
+            .cache/blender/bin/python -I -c 'import importlib.util as i;raise SystemExit(i.find_spec("bpy") is not None)' ||
+                falha "Blender já instalado. Confira a inicialização fora do ambiente restrito."
+        else
+            uv --no-config venv --python "$PWD/.venv/bin/python" .cache/blender
+            touch .cache/blender/.laboratorio
+        fi
+        uv --no-config pip install --python .cache/blender/bin/python --only-binary :all: bpy==5.2.6
+        .venv/bin/python -I "$cena" --detectar || falha "Confira a inicialização local do Blender."
+    fi
+    export LAB_VERIFICAR_BLENDER=1
 fi
 source ferramentas/scad.sh
 preparar_scad

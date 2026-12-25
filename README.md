@@ -50,6 +50,7 @@ O ZIP permite começar mesmo sem Git. A instalação verifica o Git e prepara os
 
 - **Integração** — Codex CLI, GitHub CLI, plugin local e quatro consultas de leitura para os resultados e o material. O cadastro de impressoras e o login no GitHub são individuais.
 - **Pesquisa técnica** — o assistente localiza código e relações entre ferramentas, resume registros extensos e confere as APIs instaladas. Consultas públicas de documentação usam Context7 pela internet. Arquivos privados ficam no projeto. [Como funciona](docs/codex.md#busca-de-código-e-apis).
+- **Cenas editáveis** — o plugin reaproveita o Blender 4.2 ou posterior quando disponível. Se faltar, instala o [motor Python oficial do Blender](https://pypi.org/project/bpy/5.2.6/) em uma pasta isolada. O assistente gera a cena, abre de novo para conferir a escala e entrega uma imagem. A interface de desktop é opcional.
 - **Desenho e fabricação** — Bambu Studio, biblioteca BOSL2 e OpenSCAD. Quando falta o aplicativo OpenSCAD, o laboratório instala o motor local com Node.js, suficiente para gerar as peças.
 - **Engenharia e visualização** — Python isolado com uv, OpenSees, Mitsuba, bibliotecas de geometria e cálculo, Docker e a imagem do OpenFOAM. Uma imagem compatível existente é reutilizada.
 - **Mac** — as ferramentas da Apple podem abrir uma janela de instalação. O Docker Desktop pode pedir autorização e concordância com seus termos. O instalador pode obtê-lo diretamente da Docker.
