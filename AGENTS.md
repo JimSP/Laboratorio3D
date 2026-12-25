@@ -75,3 +75,7 @@ Escolha a estrutura pelo pedido e termine no último campo. Preencha cada campo 
 **Pergunta no meio do trabalho** — responda ao ponto e retome a ação do cartão. Para um pedido de andamento, indique o resultado mais recente e a próxima ação vinculada à meta.
 
 Antes de entregar, faça uma revisão de pertinência. A última frase deve cumprir o último campo. Mantenha a auditoria e o histórico operacional no registro interno. Traga para a conversa os detalhes solicitados e os que afetarem a decisão ou a segurança. Em uma dúvida sobre um dado, confirme o que a fonte de fato informa. Cite apenas as parcelas documentadas que fazem parte do pedido.
+
+Ao editar, confira o estado inicial e final conforme [.agents/skills/gerir-projetos/references/versoes.md](.agents/skills/gerir-projetos/references/versoes.md). Use Jujutsu onde houver `.jj` e Git nos demais repositórios.
+
+Ao investigar código, dependências ou APIs, siga a skill contexto-tecnico do plugin ou a cópia em plugins/laboratorio3d/skills/contexto-tecnico/SKILL.md na raiz.

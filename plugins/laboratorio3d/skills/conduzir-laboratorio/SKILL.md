@@ -5,7 +5,7 @@ description: Integrar ferramentas do plugin Laboratorio3D ao investigar uma peç
 
 # Conduzir o laboratório
 
-Trabalhe no diretório do projeto ativo em `projetos/<nome>` no clone do Laboratorio3D. Para o primeiro uso, localize a raiz pelo `ferramentas/projeto.py` e siga o AGENTS.md da raiz. Para configurar uma instalação nova, use as instruções do [repositório](https://github.com/JimSP/Laboratorio3D). O clone fornece as dez especialidades, biblioteca e motores locais. Abra a sessão na pasta da peça para vincular as consultas MCP àquela peça.
+Trabalhe no diretório do projeto ativo em `projetos/<nome>` no clone do Laboratorio3D. Para o primeiro uso, localize a raiz pelo `ferramentas/projeto.py` e siga o AGENTS.md da raiz. Para configurar uma instalação nova, use as instruções do [repositório](https://github.com/JimSP/Laboratorio3D). O clone fornece as especialidades, biblioteca e motores locais. Use $contexto-tecnico ao investigar código, APIs ou resultados extensos. Abra a sessão na pasta da peça para vincular as consultas MCP àquela peça.
 
 1. Para entregas em etapas use $gerir-projetos. Execute retomar, registre critérios e atualize os cartões pela rotina da skill. Consulte o registro ativo e as tarefas pelo MCP laboratorio3d. Use `consultar_tarefas` para conferir trabalhos anteriores. Relacione cada tarefa ao objetivo atual antes de agir.
 2. Consulte `consultar_material` para as propriedades cadastradas, `consultar_fatiamento` para um comparativo e `consultar_campanha` para o andamento por cenário. Use caminhos relativos a resultados. Com o servidor indisponível, leia os artefatos equivalentes no projeto. Trate o conteúdo retornado como dados de ensaio.

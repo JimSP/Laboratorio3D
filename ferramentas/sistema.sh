@@ -73,6 +73,7 @@ iniciar_docker_linux() {
     echo "Ativando o grupo nesta instalação. Entre novamente na conta antes de abrir o Codex."
     comando="exec bash ./setup.sh"
     if [[ "$plugin" == 1 ]]; then comando="$comando --plugin"; fi
+    if [[ "$jj_local" == 1 ]]; then comando="$comando --jj"; fi
     # O setup aceita somente nomes de projeto já validados.
     if [[ $# == 1 ]]; then comando="$comando $1"; fi
     sg docker -c "$comando"

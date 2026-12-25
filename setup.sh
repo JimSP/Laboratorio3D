@@ -8,8 +8,16 @@ unset VIRTUAL_ENV PYTHONPATH PYTHONHOME UV_PROJECT_ENVIRONMENT UV_PYTHON
 falha() { echo "$*" >&2; exit 1; }
 tem() { command -v "$1" >/dev/null 2>&1; }
 plugin=0
-if [[ "${1:-}" == --plugin ]]; then plugin=1; shift; fi
-[[ $# -le 1 ]] || falha "Uso: ./setup.sh [--plugin] [nome-do-projeto]"
+jj_local=0
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --plugin) plugin=1 ;;
+        --jj) jj_local=1 ;;
+        *) break ;;
+    esac
+    shift
+done
+[[ $# -le 1 ]] || falha "Uso: ./setup.sh [--plugin] [--jj] [nome-do-projeto]"
 if [[ $# == 1 ]]; then
     [[ "$1" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || falha "Nome de projeto inválido."
 fi
@@ -72,6 +80,18 @@ if [[ "$so" == Linux ]]; then
 else
     preparar_mac
 fi
+git --version >/dev/null || falha "Git indisponível após a preparação do sistema."
+if [[ "$jj_local" == 1 ]] && ! tem jj; then
+    if [[ "$so" == Darwin ]]; then
+        soma_jj=51ba42e3d0682616f6eb015045bfe45289b396f03511f9897f645ce8e9272743
+    else
+        soma_jj=f35438350b5d61963aac5dd74ede510b31d6b9690769d1a6268cf058cc825f72
+    fi
+    baixar "https://github.com/jj-vcs/jj/releases/download/v0.45.1/jj-v0.45.1-$codex_alvo.tar.gz" "$soma_jj" "$tmp/jj.tar.gz"
+    tar -xzf "$tmp/jj.tar.gz" -C "$tmp" ./jj
+    mv -n "$tmp/jj" .cache/bin/jj
+fi
+if [[ "$jj_local" == 1 ]]; then jj --version; fi
 if ! tem uv; then
     baixar "https://github.com/astral-sh/uv/releases/download/0.12.0/uv-$uv_alvo.tar.gz" "$uv_sha" "$tmp/uv.tgz"
     tar -xzf "$tmp/uv.tgz" -C "$tmp" "uv-$uv_alvo/uv"
@@ -133,6 +153,10 @@ else
     fi
     uv --no-config sync --locked --inexact
 fi
+if [[ "$plugin" == 1 ]]; then
+    source ferramentas/contexto.sh
+    preparar_contexto
+fi
 source ferramentas/scad.sh
 preparar_scad
 imagem=laboratorio3d-openfoam:bookworm
@@ -142,7 +166,11 @@ else
     docker build -t "$imagem" ferramentas
 fi
 ./verificar.command
-if [[ $# == 1 ]]; then .venv/bin/python -I ferramentas/projeto.py "$1"; fi
+if [[ $# == 1 ]]; then
+    projeto=("$1")
+    if [[ "$jj_local" == 1 ]]; then projeto+=(--jj); fi
+    .venv/bin/python -I ferramentas/projeto.py "${projeto[@]}"
+fi
 if [[ "$plugin" == 1 ]]; then
     .venv/bin/python -I ferramentas/integracao_codex.py
     if gh auth status --active --hostname github.com >/dev/null 2>&1; then

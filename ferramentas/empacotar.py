@@ -4,7 +4,10 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NOMES = ("codex-lab", "ferramentas/ambiente.sh", "ferramentas/sistema.sh",
+NOMES = ("ferramentas/contexto.sh", "plugins/laboratorio3d/.mcp.json",
+         "plugins/laboratorio3d/skills/contexto-tecnico/SKILL.md",
+         "plugins/laboratorio3d/skills/contexto-tecnico/agents/openai.yaml",
+         "codex-lab", "ferramentas/ambiente.sh", "ferramentas/sistema.sh",
          "ferramentas/integracao_codex.py", ".agents/plugins/marketplace.json", "docs/codex.md",
          "plugins/laboratorio3d/.codex-plugin/plugin.json", "plugins/laboratorio3d/hooks/hooks.json",
          "plugins/laboratorio3d/laboratorio.py", "plugins/laboratorio3d/skills/conduzir-laboratorio/SKILL.md",

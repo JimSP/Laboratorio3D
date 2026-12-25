@@ -2,3 +2,9 @@ projetos/
 .venv/
 .cache/
 dist/
+resultados/
+dados/
+.env
+.env.*
+*.pem
+*.key

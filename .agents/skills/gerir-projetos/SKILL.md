@@ -7,6 +7,8 @@ description: Organizar por iniciativa própria uma entrega em várias etapas no 
 
 Assuma o planejamento e a manutenção dos cartões. Para perguntas pontuais responda diretamente. Para um trabalho em etapas, use o registro assim que identificar a entrega. A pessoa descreve o resultado esperado. Você determina as dependências e a sequência.
 
+Para trabalhar nos arquivos da peça, aplique [controle de versões](references/versoes.md) ao iniciar e ao conferir a entrega.
+
 ## Comando no escopo ativo
 
 Na raiz do laboratório use `.venv/bin/python -I .agents/skills/gerir-projetos/scripts/gerir.py`. Na pasta da peça use `./python-lab .agents/skills/gerir-projetos/scripts/gerir.py`. Os exemplos mostram os argumentos finais. Execute o comando completo em cada ação.

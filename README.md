@@ -36,7 +36,10 @@ Pode repetir a instalação para concluir uma etapa interrompida. Os projetos fi
 <details>
 <summary>O que será instalado e quais permissões podem aparecer?</summary>
 
+O ZIP permite começar mesmo sem Git. A instalação verifica o Git e prepara os componentes do sistema quando faltam. Cada peça nova ganha um repositório Git local independente. O assistente confere o que já mudou, preserva o trabalho anterior e só grava commits ou publica com autorização. Dados locais e resultados ficam fora do histórico por padrão. Pastas existentes mantêm o controle de versões que já possuem. Quem usa Jujutsu pode incluir `--jj` antes do nome no comando de instalação para criar uma peça com Jujutsu e Git juntos.
+
 - **Integração** — Codex CLI, GitHub CLI, plugin local e quatro consultas de leitura para os resultados e o material. O cadastro de impressoras e o login no GitHub são individuais.
+- **Pesquisa técnica** — o assistente localiza código e relações entre ferramentas, resume registros extensos e confere as APIs instaladas. Consultas públicas de documentação usam Context7 pela internet. Arquivos privados ficam no projeto. [Como funciona](docs/codex.md#busca-de-código-e-apis).
 - **Desenho e fabricação** — Bambu Studio, biblioteca BOSL2 e OpenSCAD. Quando falta o aplicativo OpenSCAD, o laboratório instala o motor local com Node.js, suficiente para gerar as peças.
 - **Engenharia e visualização** — Python isolado com uv, OpenSees, Mitsuba, bibliotecas de geometria e cálculo, Docker e a imagem do OpenFOAM. Uma imagem compatível existente é reutilizada.
 - **Mac** — as ferramentas da Apple podem abrir uma janela de instalação. O Docker Desktop pode pedir autorização e concordância com seus termos. O instalador pode obtê-lo diretamente da Docker.

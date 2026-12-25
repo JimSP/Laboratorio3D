@@ -142,6 +142,10 @@ def test_plugin_nativo(lab, tmp_path):
         skills = chamar(1, "skills/list", cwds=[str(p)], forceReload=True)["data"][0]
         nomes = [s["name"].split(":")[-1] for s in skills["skills"] if s["enabled"]]
         assert nomes.count("conduzir-laboratorio") == 1
+        assert nomes.count("contexto-tecnico") == 1
+        servidores = json.loads(subprocess.check_output(
+            ["codex", "mcp", "list", "--json"], cwd=lab, env=env, timeout=20))
+        assert any("context7" in s["name"] and s["enabled"] for s in servidores)
         assert all(nomes.count(k.parent.name) == 1 for k in (lab/".agents/skills").glob("*/SKILL.md"))
         hooks = chamar(2, "hooks/list", cwds=[str(p)])["data"][0]["hooks"]
         assert any(h["eventName"] == "sessionStart" and h.get("pluginId") == "laboratorio3d@laboratorio3d-local"

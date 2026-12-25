@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 import tempfile
 import runpy
+import subprocess
 import os
 import re
 from pathlib import Path
@@ -12,6 +13,8 @@ LAB = Path(__file__).resolve().parents[1]
 
 # Modelos oficiais até e2ea455. Qualquer edição local preserva o arquivo inteiro.
 MODELOS = {
+    "65f641c8ddaa7f2376e3b242bba2e276b1fcbd551a4e0215675371824ef409f9",
+    "ab65d5a7800db86b98a7090c6b37e39912373e4d07cca671bd135b0d2b907aa1",
     "c24b9af70131602d83671d23a30d11d860724fae7b7a9b690d2374c7de4a7f83",
     "8f0994f2c31b5d5629339ce6efb93134cd534ee2f42558634195a87f904b4c69",
     "1f0ec53acd97681bf847e677d883ff71febd63bac959d934bb55abaa3882fffc",
@@ -22,7 +25,7 @@ MODELOS = {
 }
 
 
-def preparar(raiz, nome):
+def preparar(raiz, nome, *, jj=False):
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", nome):
         raise ValueError("Use letras minúsculas, números e hífens entre palavras.")
     projeto = raiz / "projetos" / nome
@@ -40,6 +43,15 @@ def preparar(raiz, nome):
         if not origem.exists() or (os.path.lexists(local) and
                                     (not local.is_symlink() or local.resolve() != origem.resolve())):
             raise ValueError(f"Conflito em {local}. Nenhum arquivo substituído.")
+    novo = not projeto.exists() or not any(projeto.iterdir())
+    if novo:
+        if any(os.environ.get(k) for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "JJ_REPO")):
+            raise ValueError("Seleção externa de repositório ativa. Preserve o escopo da peça.")
+        projeto.mkdir(parents=True, exist_ok=True)
+        comando = ["jj", "git", "init", "--colocate"] if jj else ["git", "init", "-q", "-b", "main"]
+        subprocess.run(comando, cwd=projeto, check=True)
+    elif jj and not (projeto/".jj").is_dir():
+        print("Pasta existente preservada. A opção --jj se aplica a projetos novos.")
     for pasta in locais:
         pasta.mkdir(exist_ok=True)
     for local, origem in links.items():
@@ -66,4 +78,6 @@ def preparar(raiz, nome):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("nome")
-    print(preparar(LAB, parser.parse_args().nome))
+    parser.add_argument("--jj", action="store_true", help="Usar Jujutsu em um projeto novo")
+    args = parser.parse_args()
+    print(preparar(LAB, args.nome, jj=args.jj))

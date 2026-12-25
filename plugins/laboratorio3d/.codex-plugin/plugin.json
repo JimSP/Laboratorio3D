@@ -1,6 +1,7 @@
 {
   "name": "laboratorio3d",
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "mcpServers": "./.mcp.json",
   "description": "Conduz investigações de engenharia no Laboratorio3D, consulta materiais, compara fatiamentos e acompanha campanhas no projeto ativo.",
   "author": {
     "name": "JimSP"

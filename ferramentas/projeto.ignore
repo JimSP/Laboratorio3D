@@ -4,3 +4,14 @@ __pycache__/
 resultados/
 .DS_Store
 /.codex/config.toml
+/dados/
+/.agents/skills/
+/materiais
+/python-lab
+/graphify-out/
+.env
+.env.*
+*.key
+*.pem
+*.gcode
+*.gcode.3mf
