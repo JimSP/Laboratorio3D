@@ -1,53 +1,94 @@
 # Laboratório 3D para Codex
 
-**Da ideia à impressão 3D.** Descreva a peça. O Codex cria o modelo, simula o uso e compara tempo, filamento e preço antes de imprimir.
+**Da ideia à impressão 3D, com desenho, simulação e orçamento.** Conte o que a peça precisa fazer. O Codex pesquisa, cria alternativas, testa onde elas falham e mostra qual mudança vale o tempo e o plástico que custa.
 
-**[Baixar o ZIP](https://github.com/JimSP/Laboratorio3D/archive/refs/heads/main.zip)** · [Ver em 3D](docs/suporte-96.stl) · [Índice](#índice) · [Ajuda](docs/guia-tecnico.md#solução-de-problemas)
+[OpenSCAD e Blender](#desenhar-e-visualizar) para criar e visualizar · [OpenSees e OpenFOAM](#investigar-e-comparar) para simular · [Bambu Studio](#preparar-a-impressão-e-a-venda) para planejar a fabricação
+
+**[Baixar o ZIP](https://github.com/JimSP/Laboratorio3D/archive/refs/heads/main.zip)** · [Como funciona](#primeira-peça) · [Aplicativos e recursos](#recursos-do-laboratório) · [Girar uma peça em 3D](docs/suporte-96.stl) · [Índice](#índice)
 
 ## Instalar o plugin no Codex
 
-**Mac com chip Apple e macOS 15+** ou **Ubuntu 24.04 x86-64**. Extraia o ZIP em uma pasta permanente. Escolha uma das opções.
+**Mac com chip Apple e macOS 15+** ou **Ubuntu 24.04 x86-64**. Use internet. Você pode começar sem Git e sem impressora.
 
-**No Codex**, abra a pasta que contém `setup.sh` e cole esta mensagem.
+1. [Baixe o ZIP](https://github.com/JimSP/Laboratorio3D/archive/refs/heads/main.zip), extraia em uma pasta permanente e abra a pasta que contém `setup.sh`.
+2. **No Codex**, abra essa pasta e escreva “Instale o Laboratório 3D com o plugin e crie meu-projeto”. **Pelo terminal**, o comando abaixo faz a mesma instalação e prepara o Codex de terminal caso ele falte.
 
-> Instale o Laboratório 3D com o plugin e crie meu-projeto.
+   ```bash
+   bash setup.sh --plugin meu-projeto
+   ```
 
-**Pelo terminal**, use este comando na pasta extraída.
+3. Acompanhe as permissões até aparecer **Projeto pronto**. Abra `projetos/meu-projeto` em uma nova sessão do Codex ou execute `bash codex-lab meu-projeto` na pasta principal. Entre na sua conta, confira **Laboratório 3D** em Plugins e revise as ações em `/hooks` para ativar a retomada automática.
 
-```bash
-bash setup.sh --plugin meu-projeto
-```
+O instalador aproveita o que já funciona, prepara as ferramentas que faltam e verifica o conjunto. Pode pedir senha de administrador e aceite de termos. No Ubuntu, o grupo Docker concede privilégios equivalentes aos de administrador. Mantenha a pasta no lugar para preservar o vínculo com o plugin.
 
-O instalador também prepara o Codex de terminal se necessário. Use internet, acompanhe as permissões e aguarde **Projeto pronto**. Você pode começar sem Git e sem impressora.
-
-**Abra `projetos/meu-projeto`** em uma nova sessão do Codex ou execute `bash codex-lab meu-projeto` na pasta principal. Entre na sua conta e confira **Laboratório 3D** em Plugins. Para ativar a retomada automática, revise as ações do Laboratório em `/hooks`.
-
-[Começar minha primeira peça](#primeira-peça) · [Guia do plugin](docs/codex.md#instalação-e-atualização) · [Instalar com Git](docs/guia-tecnico.md#instalação)
-
-<details>
-<summary><strong>O que muda no computador? E se a instalação parar?</strong></summary>
-
-O instalador reaproveita versões compatíveis, prepara os aplicativos que faltam e executa testes locais. Isso inclui ferramentas de desenho, renderização, Bambu Studio, Docker e simuladores. Mantenha a pasta no lugar para preservar o vínculo com o plugin.
-
-O computador pode pedir senha de administrador ou aceite de termos. No Ubuntu, o grupo Docker concede privilégios equivalentes aos de administrador. Em caso de interrupção, resolva a etapa indicada e repita a instalação na mesma pasta.
-
-[Aplicativos e permissões](docs/guia-tecnico.md#o-que-o-instalador-prepara) · [Resolver problemas de instalação](docs/guia-tecnico.md#solução-de-problemas)
-
-</details>
+[Guia do plugin](docs/codex.md#instalação-e-atualização) · [Instalar com Git](docs/guia-tecnico.md#instalação) · [Permissões e aplicativos](docs/guia-tecnico.md#o-que-o-instalador-prepara) · [Resolver problemas](docs/guia-tecnico.md#solução-de-problemas)
 
 ## Índice
 
-[Instalar](#instalar-o-plugin-no-codex) · [Primeira peça](#primeira-peça) · [Modelagem e encaixe](#modelagem-e-encaixe) · [Resistência e economia](#quanto-plástico-dá-para-tirar) · [Tempo de impressão](#tempo-de-impressão-e-consumo) · [Preço de venda](#quanto-cobrar-pela-impressão-3d) · [Todos os recursos](#recursos-do-laboratório) · [Retomar um projeto](#como-retomar-um-projeto)
+**Conhecer o ambiente**　[Instalação](#instalar-o-plugin-no-codex) · [Primeira peça](#primeira-peça) · [Aplicativos e recursos](#recursos-do-laboratório) · [Como o Codex se organiza](#como-retomar-um-projeto)
+
+**Ver resultados**　[Encaixe](#modelagem-e-encaixe) · [Resistência e calor](#como-encontrar-pontos-fracos) · [Economia de plástico](#quanto-plástico-dá-para-tirar) · [Tempo de impressão](#tempo-de-impressão-e-consumo) · [Dutos e voo](#dutos-e-voo) · [Preço de venda](#quanto-cobrar-pela-impressão-3d)
 
 ## Primeira peça
 
 > Tenho uma gaveta baixa e quero organizar as ferramentas. A divisória que já tenho precisa continuar cabendo.
 
-Pode começar assim. Anexe uma foto, um desenho ou um arquivo STL ou 3MF se tiver. O Codex procura as medidas, identifica o que precisa encaixar e indica onde medir com uma régua quando necessário.
+Esse é o ponto de partida. Uma foto, um rascunho, um STL ou um projeto 3MF ajudam. O assistente recupera as medidas disponíveis e indica onde medir se faltar uma dimensão decisiva. Ele conduz a investigação, escolhe as ferramentas e compara as correções.
 
-**Você recebe um modelo para girar e um relatório visual.** Para cada modelo, o ambiente [simula esforços com seis posições de apoio](docs/ensaios.md#resistencia) e compara duas malhas para conferir o cálculo. O assistente investiga o uso e compara as correções. As imagens mostram onde a peça encosta, as curvas mostram quanto ela cede e o orçamento mostra quanto custa cada escolha.
+| 1. A gaveta abre? | 2. A parede cede? | 3. Onde economizar? |
+|---|---|---|
+| [![Corte no Blender com a travessa e as duas alturas](docs/gaveta.jpg)](docs/organizador.md#1-identificar-o-obstáculo) | [![Curvas da parede sob a força da mola](docs/parede.png)](docs/organizador.md#3-testar-o-efeito-da-mola) | [![Caminhos do bico na camada 90](docs/camada.png)](docs/organizador.md#2-localizar-a-economia) |
+| A caixa cabia com a gaveta aberta e fechada. No caminho, batia na travessa após **5 mm**. | A divisória tem uma mola. Com paredes finas, o deslocamento livre previsto de **3,48 mm** superou os **3 mm** de folga. | O fatiamento revelou quantas linhas formavam a parede. Afinar só o fundo apoiado poupou **3,38 g** por caixa. |
 
-**Quer experimentar sem impressora?** Peça a demonstração do suporte no Codex, com a pasta principal aberta. O Laboratório cria a peça, compara três configurações no Bambu Studio e calcula um orçamento fictício. [Ver a demonstração](docs/ensaios.md#o-suporte-que-pode-ficar-pronto-17-minutos-antes)
+O desenho corrigido passou de 36 para 30 mm de altura. Sob a mesma força da mola (15 N nos 20 mm centrais da lateral), a parede de 2 mm cedeu **1,32 mm** na simulação. Ao reduzir só o fundo de 2 para 1,4 mm, a estimativa do Bambu Studio caiu de 44,65 para 41,27 g. [Veja os desenhos, as cargas e os resultados](docs/organizador.md).
+
+**Você recebe o modelo e um relatório visual em HTML** com a região testada, as curvas, a comparação das alternativas e a recomendação. Se o objetivo inclui produção, entram também o arquivo de fabricação, o tempo, o consumo e o orçamento.
+
+**Experimente sem impressora.** Abra a pasta principal no Codex e peça a demonstração do suporte. O Laboratório cria a peça, compara três configurações no Bambu Studio e monta um orçamento fictício. [Ver o resultado agora](docs/ensaios.md#o-suporte-que-pode-ficar-pronto-17-minutos-antes).
+
+## Recursos do Laboratório
+
+**O assistente conduz o projeto.** As [especialidades do Codex](docs/guia-tecnico.md#skills-e-referências) orientam a pesquisa e o uso dos aplicativos. O assistente identifica o que precisa continuar funcionando, muda o desenho, testa as alternativas e explica o efeito de cada mudança.
+
+**O ambiente executa os controles.** Ao gerar o relatório de engenharia, o Laboratório aplica a [bateria comum de 120 avaliações por sólido](#como-encontrar-pontos-fracos). As condições de uso acrescentam testes. Antes de recomendar a impressão, o verificador confere se o modelo, as camadas e os resultados pertencem à mesma versão.
+
+### Desenhar e visualizar
+
+| Para fazer o quê | Aplicativos e ferramentas | O que fica visível |
+|---|---|---|
+| [Criar uma peça sob medida](.agents/skills/geometria-3d/SKILL.md) | **OpenSCAD** e **BOSL2** | Desenho ajustável. Mude largura, espessura, furos ou nervuras e gere outro STL. |
+| [Adaptar e montar peças](.agents/skills/geometria-3d/references/montagens.md) | **Trimesh** e **Manifold3D** | Cortes, uniões, folgas e colisões ao longo da montagem. Um [porta-chaves preso à porta](docs/atendimento.md#autonomia-em-montagens) revelou uma interferência quando a porta abriu 39,4°. |
+| [Personalizar uma superfície](.agents/skills/geometria-3d/scripts/relevo.py) | **Pillow** e gerador de relevo | Uma imagem vira alturas no modelo. O assistente confere recorte, escala, espessura e resolução de impressão. |
+| [Examinar e apresentar](.agents/skills/renderizacao-3d/SKILL.md) | **Mitsuba**, **Blender** e visualizador 3D | Vistas de frente, lado e topo, perspectiva, cena editável e página para girar a peça no navegador. |
+
+O instalador procura o OpenSCAD no computador e pode usar a versão WebAssembly com Node.js. Para gerar cenas, usa o Blender disponível ou instala seu motor Python **bpy**. A edição visual de arquivos `.blend` requer a interface do Blender.
+
+### Investigar e comparar
+
+| O que precisa ser descoberto | Como o Laboratório investiga | O que orienta a decisão |
+|---|---|---|
+| [Qual forma usar](.agents/skills/geometria-3d/references/formas.md) | Biblioteca de 12 seções e [guias de mecânica](.agents/skills/geometria-3d/references/mecanica.md) | Onde concentrar material, abrir um vão ou acrescentar um reforço. |
+| [Como o material reage](.agents/skills/materiais-fdm/references/pla-basic.md) | Ficha do PLA Basic, direção das camadas e temperatura de uso | Diferença entre puxar ao longo dos filamentos e separar camadas. |
+| [Onde a peça cede](#como-encontrar-pontos-fracos) | **OpenSees**, cálculo de sólidos do Laboratório, **NumPy** e **SciPy** | Deslocamentos, tensões, resposta a uma carga súbita e passagem de calor. |
+| [Como o ar ou a água circulam](#dutos-e-voo) | **OpenFOAM** em **Docker** e simulador de voo | Vazão, pressão, arrasto, equilíbrio e alcance em diferentes condições. |
+| [Quando uma alternativa perde a vantagem](docs/cobertura.md#c3) | Campanhas de simulação e gráficos com **Matplotlib** | Compara cada combinação de desenho, carga e condição de uso. Mostra em que ponto a escolha muda. |
+
+**De onde vêm os critérios?** O assistente pesquisa nos [artigos disponíveis na íntegra](.agents/skills/validar-engenharia/references/artigos.md), nas [fichas de engenharia](.agents/skills/validar-engenharia/references/biblioteca.md) e no [índice de fontes](.agents/skills/validar-engenharia/references/indice.md). Pode consultar documentos com **PyMuPDF** e buscar fontes originais. Uma hipótese vira uma comparação entre versões sob as mesmas condições. [Como os cálculos são conferidos](docs/ensaios.md#controles).
+
+### Preparar a impressão e a venda
+
+| O que fazer | Ferramenta | O que você descobre |
+|---|---|---|
+| [Comparar perfis](#tempo-de-impressão-e-consumo) | **Bambu Studio** e analisador de G-code | Tempo e gramas por opção. Mostra os caminhos do bico, pontes, suportes, deslocamentos, limpeza e canais obstruídos. |
+| [Planejar cores](docs/cobertura.md#c5) | Leitor e gerador de **3MF**, projetos do **MakerWorld**, **AMS** e [**Purga 50**](.agents/skills/projetos-3mf/references/purga.md) | Compara as cores do arquivo com os carretéis do alimentador automático e estima o descarte nas trocas. Preserva as calibrações e testa alterações em cópia, a pedido. |
+| [Montar kits e lotes](docs/cobertura.md#c4) | Editor local no navegador e organizador de mesas | Planta, vista frontal, peças por kit, possibilidade de retirada, colisões e diferença entre distribuição manual e automática. |
+| [Calcular quanto cobrar](#quanto-cobrar-pela-impressão-3d) | Calculadora de custos e [comparador de vendas](docs/cobertura.md#c6) | Custo por unidade, preço de equilíbrio e lucro por canal. Com cotação e extrato da mesma venda, compara o repasse previsto com o recebido. |
+
+**Integrações no Brasil.** Com autorização, o assistente pode [consultar energia na ANEEL, frete nos Correios e tarifas no Mercado Livre](.agents/skills/precificacao-3d/SKILL.md#atualização-de-custos). O Mercado Livre exige acesso à conta. Os exemplos de venda usam dados fictícios.
+
+**Você controla a impressora.** O assistente pode trabalhar com perfis de fábrica ou exportados. Consultar o equipamento, enviar um arquivo e iniciar a impressão são ações distintas, cada uma com sua autorização. O [fatiamento em outro computador](docs/cobertura.md#c7) requer conexão SSH configurada.
+
+[Ver como o Codex acompanha o trabalho](#como-retomar-um-projeto) · [Voltar ao índice](#índice)
 
 ## Modelagem e encaixe
 
@@ -59,13 +100,23 @@ A correção preservou os **78 mm entre os centros dos furos** e reduziu a base 
 
 **[Girar o suporte corrigido no GitHub](docs/suporte-96.stl)** · [Conferir as medidas e o método](docs/cobertura.md#revisão-do-ambiente-por-função)
 
+## Como encontrar pontos fracos
+
+**10 condições × 6 posições de apoio × 2 níveis de detalhe = 120 avaliações por sólido STL.** O Laboratório repete cada cálculo com uma divisão mais fina do modelo para descobrir se a precisão da simulação muda a escolha.
+
+- **Oito cargas estáticas** cobrem flexão em duas direções, tração, compressão, torção, pressão, peso próprio e esforços combinados. O relatório mostra quanto a peça cede e onde aparecem tensões de tração, compressão e cisalhamento.
+- **Uma carga breve** mostra como a peça oscila ao receber um impulso. **Um teste de condução térmica** compara a passagem de calor.
+- **A montagem acrescenta condições específicas.** Numa caixa carregada pelas alças, interessa descobrir o que acontece com o fundo suspenso. Na gaveta, o fundo tem apoio e a divisória empurra as paredes.
+
+![Sob 10 N, o tubo de 2 mm ultrapassa a folga de 0,15 mm e o de 2,4 mm permanece dentro dela. Comparação com a barra maciça e o perfil I.](docs/varredura.png)
+
+**Por que refinar o cálculo?** O tubo de 2 mm parecia caber na folga de 0,15 mm. A diferença entre os primeiros resultados era maior que a folga restante. O ambiente repetiu o cálculo com mais detalhe e a ponta chegou a **0,1514 mm**. Com parede de 2,4 mm, o deslocamento caiu para **0,1263 mm**, à custa de **17,9% mais volume no desenho**.
+
+A bateria comum simula um sólido elástico uniforme. Para investigar a peça impressa, o Laboratório pode examinar a direção das camadas e reconstruir painéis a partir do caminho do bico. O fatiador estima o consumo efetivo. [Ver métodos, condições e limites de cada ensaio](docs/ensaios.md#resistencia).
+
 ## Quanto plástico dá para tirar?
 
-Uma caixa pode caber na gaveta fechada e ainda assim travar ao abrir. No primeiro desenho, a parede tinha 36 mm de altura e a travessa deixava passar apenas 32 mm. A colisão apareceu **depois de 5 mm de movimento**. Com a parede de 30 mm, a gaveta completou o percurso de 115 mm.
-
-![Corte do móvel no Blender. À esquerda a caixa alta bate na travessa. À direita a caixa mais baixa passa com 2 mm de folga.](docs/gaveta.jpg)
-
-Faltava acomodar a divisória de mola. Ela empurra as laterais para fora. **Afinar todas as paredes ou só o fundo?** O Laboratório cruzou quatro desenhos, sete forças laterais, duas cargas na frente e duas larguras de contato. O gráfico mostra uma dessas condições.
+De volta à gaveta, a primeira simulação isolou a parede lateral. A próxima compara a caixa inteira com uma força adicional na frente. **Afinar todas as paredes ou só o fundo?** O Laboratório cruzou quatro desenhos, sete forças laterais, duas cargas na frente e duas larguras de contato. O gráfico mostra uma dessas condições.
 
 ![Simulação com 10 N por lado e na frente. As versões D e E cedem cerca de 0,83 e 0,84 mm de lado, mas 0,77 e 1,98 mm na frente.](docs/paredes-e-consumo.png)
 
@@ -101,6 +152,14 @@ No fatiamento, o Bambu Studio divide o modelo em camadas e calcula o caminho do 
 
 A camada de 0,24 mm poupa 17 minutos frente à de 0,16 mm. Se puder esperar mais três minutos, a de 0,20 mm economiza 1,50 g em relação à mais rápida. [Inspecionar camadas, cores e lotes](docs/ensaios.md#fabricacao)
 
+## Dutos e voo
+
+**Um duto pode estar aberto no desenho e ficar bloqueado na impressão.** Primeiro o Laboratório procura plástico dentro da passagem nas camadas previstas. Depois, com as condições de entrada e saída do projeto, o OpenFOAM calcula velocidade, vazão e perda de pressão. Essa sequência separa um problema de fabricação de um problema no formato do canal.
+
+**E se a mudança for no nariz de um planador?** O fatiamento permite calcular massa, centro de gravidade e distribuição de peso. O OpenFOAM estima sustentação, arrasto e momentos na geometria em 3D. O simulador de voo longitudinal combina esses dados e compara estabilidade, distância e tempo por velocidade e ângulo de lançamento. Assim dá para ver em quais lançamentos cada variante leva vantagem.
+
+[Como funcionam as simulações de fluidos e voo](docs/ensaios.md#fluidos) · [Como conferir a precisão](.agents/skills/fluidos-cfd/references/malha-e-convergencia.md)
+
 ## Quanto cobrar pela impressão 3D?
 
 O organizador D usa **R$ 4,95 de filamento** com o rolo a R$ 120 por quilo. A impressão chega a **R$ 9,32** ao incluir máquina, energia, manutenção e reserva para reimpressão. Com trabalho e insumos, produzir uma unidade custa **R$ 30,32**.
@@ -111,38 +170,19 @@ Com os custos e taxas fictícios desse pedido, a venda cobre as despesas a **R$ 
 
 [Abrir a conta do organizador](docs/organizador.md#orcamento) · [Comparar venda direta e marketplace](docs/cobertura.md#c6)
 
-## Recursos do Laboratório
-
-### Da ideia ao desenho
-
-- **Criar ou adaptar.** [Modelagem paramétrica](.agents/skills/geometria-3d/SKILL.md) permite trocar medidas sem redesenhar tudo. Adapte arquivos STL e 3MF, acrescente encaixes, nervuras e dutos ou transforme uma imagem em relevo.
-- **Apresentar a peça.** Use [vistas, cortes, modelo giratório e cenas editáveis no Blender](.agents/skills/renderizacao-3d/SKILL.md) para enxergar detalhes internos e mostrar a proposta a um cliente.
-- **Conferir a montagem.** O [teste de movimento](docs/atendimento.md#autonomia-em-montagens) revelou um porta-chaves que cabia com a porta aberta e fechada, mas batia na prateleira a 39,4°.
-
-### Do desenho aos testes
-
-- **Material e forma.** Compare [12 formas de seção](.agents/skills/geometria-3d/references/formas.md), direção das camadas e [propriedades do PLA](.agents/skills/materiais-fdm/references/pla-basic.md) para localizar onde vale reforçar.
-- **Resistência e calor.** Os [ensaios de engenharia](docs/ensaios.md#resistencia) investigam tração, flexão, torção, pressão, cisalhamento, cargas repentinas e condução de calor. As curvas indicam quando a deformação compromete o uso.
-- **Ar e voo.** [Simulações com OpenFOAM e estudos de trajetória](docs/ensaios.md#fluidos) ajudam a comparar a vazão de dutos ou o arrasto, equilíbrio, estabilidade e alcance de um planador.
-- **Escolha entre alternativas.** As [campanhas](docs/cobertura.md#c3) cruzam medidas, cargas e condições de uso. A [biblioteca técnica](.agents/skills/validar-engenharia/references/biblioteca.md) reúne artigos, estudos e fichas para investigar as causas das diferenças.
-
-### Da impressora à venda
-
-- **Cores.** Examine [projetos 3MF e trocas de filamento](docs/cobertura.md#c5), inclusive de modelos do MakerWorld. Compare desperdício e confira os carretéis disponíveis com acesso autorizado.
-- **Kits e lotes.** O [editor de kits](docs/cobertura.md#c4) ajuda a organizar peças, detectar colisões na mesa e comparar custo por unidade. Enviar o arquivo e iniciar a impressão exigem autorizações separadas.
-- **Encomendas.** A [precificação](.agents/skills/precificacao-3d/SKILL.md) inclui embalagem, devoluções, impostos e comissões. Com a cotação e o extrato da mesma venda, é possível investigar diferenças de repasse.
-
 ## Como retomar um projeto
 
-Cada peça tem sua própria pasta, histórico e resultados. Ao voltar, o assistente recupera as tarefas e confere o que mudou. O ambiente verifica os arquivos ligados ao relatório e sinaliza quando uma revisão precisa de novo cálculo. O acompanhamento funciona localmente, com opção de [GitHub Projects](docs/codex.md#gestao) privado.
+**Cada projeto novo ganha uma pasta e um repositório Git local próprios.** Desenhos, dados e resultados ficam separados. As ferramentas e a biblioteca são compartilhadas. Ao voltar, abra a pasta da peça no Codex. O assistente recupera a tarefa, confere o que mudou e retoma pelo primeiro resultado pendente.
 
-<details>
-<summary>Ferramentas para quem quer estudar, reproduzir ou ampliar o ambiente</summary>
+| O que acontece nos bastidores | Como funciona |
+|---|---|
+| [Coordenar especialidades](docs/codex.md#o-que-é-compartilhado) | O plugin usa dois guias de trabalho, chamados **skills**, para conduzir o trabalho e buscar informação técnica. O projeto dá acesso a outras 11, do planejamento à precificação. |
+| [Consultar o trabalho em andamento](docs/codex.md#consultas-e-execução) | O servidor local **MCP** permite ao Codex consultar materiais, tarefas, fatiamentos e campanhas. O supervisor acompanha cálculos e registra a conclusão. |
+| [Preservar resultados](docs/codex.md#gestao) | As ações automáticas do Codex (**hooks**) lembram o assistente de recuperar o plano e revisar a entrega. Campanhas interrompidas retomam os casos pendentes e reaproveitam resultados válidos. |
+| [Conferir antes de fabricar](.agents/skills/planejar-ensaios/references/visual.md) | O verificador cruza modelo, fatiamento, relatório e critérios de uso. Se a peça mudar, a recomendação anterior precisa de nova conferência. |
+| [Controlar versões e tarefas](.agents/skills/gerir-projetos/references/versoes.md) | **Git** mantém o histórico local, com **Jujutsu** opcional. Quem autorizar pode usar **GitHub CLI (gh)** e **GitHub Projects** para acompanhar etapas e evidências num quadro privado. |
+| [Localizar código e documentação](docs/codex.md#busca-de-código-e-apis) | **ripgrep** encontra trechos, **Graphify** mostra relações entre arquivos, **RTK** resume saídas e **Context7** consulta documentação pública de bibliotecas. |
 
-- [Guia técnico e especialidades do Codex](docs/guia-tecnico.md#skills-e-referências) · OpenSCAD, BOSL2, Manifold3D, Trimesh, Mitsuba, Blender, OpenSees, OpenFOAM e Bambu Studio.
-- [Organização e versões](.agents/skills/gerir-projetos/references/versoes.md) · Git por projeto e Jujutsu opcional. [Plugin, MCP e pesquisa de código e APIs](docs/codex.md) · Integração com as ferramentas do Codex.
-- [O que foi verificado](docs/cobertura.md) · [Testes do assistente](docs/atendimento.md) · [Controles dos simuladores](docs/ensaios.md#controles) · [Execução remota autorizada](docs/cobertura.md#c7).
+O instalador usa **uv** para preparar o Python e as bibliotecas do projeto. O [guia técnico](docs/guia-tecnico.md) detalha as dependências. A [matriz de cobertura](docs/cobertura.md) separa os fluxos demonstrados das integrações que exigem acesso externo. Veja também os [cenários de autonomia do assistente](docs/atendimento.md).
 
-</details>
-
-**[Instalar e começar](#instalar-o-plugin-no-codex)**　·　[Voltar ao índice](#índice)
+**[Instalar e começar](#instalar-o-plugin-no-codex)** · [Voltar ao índice](#índice)
