@@ -10,6 +10,12 @@ Exemplo de verificação para um passa-cabos. O cabo de 4 mm atravessa um furo d
 - Use `candidato` para a opção recomendada que atende aos limites. Omita o campo em diagnóstico sem escolha. Represente alternativas reprovadas na comparação com suas causas. Verifique o estado do relatório antes de reaproveitá-lo. Dados de uso novos, removidos ou alterados pedem nova avaliação.
 - Guarde as fichas de entrada em `dados/`. A entrega vincula automaticamente os arquivos locais visíveis dessa pasta por uma assinatura conjunta. Para documentos adicionais em outras pastas do projeto, use `"fontes_uso":["ensaios/requisitos.md"]`. Guarde saídas em `resultados/`. Ao atualizar uma entrega antiga, confira a montagem e regenere o relatório.
 
+### Quando reduzir material muda a função
+
+Exemplo. Para baratear uma presilha, a seção ficou mais fina. A distância entre os furos continua correta. Compare a abertura das duas versões sob a mesma força e localize a carga que solta a presilha. Experimente preservar material na região que dobra. Fatie novamente e mostre o efeito na função e no consumo.
+
+Na configuração de uma redução estrutural indique `"referencia_estrutural":"modelos/original.stl"` e a revisão candidata. O verificador também procura automaticamente uma versão mais pesada ou volumosa com as mesmas dimensões externas. Em cada ensaio de resposta mecânica use `"tipo":"mecanico"`, dados vinculados ao STL correspondente, mesmas condições, mesmos eixos com unidades, mesmos valores de X, domínio e limites de uso. Para comparar somente um ponto, use o mesmo X nos dois ensaios. Separe a investigação do limite, que pode ultrapassar a faixa de uso, das cargas exigidas para fabricação. Explique as hipóteses usadas. Guarde uma hipótese de carga ainda sem confirmação nas pendências e apresente a faixa de aplicação calculada. Após mudar apenas o perfil, preserve uma cópia identificada por variante do STL e vincule cada estimativa ao G-code correspondente.
+
 ## Fluxo
 
 1. Antes de editar, registre em ensaios o uso, quais faces encostam, o que passa pelos vãos, a posição de cada referência e de onde veio a medida. Use a peça receptora, o desenho cotado ou a revisão aceita. Fixe essas referências para todas as variantes. Meça a revisão original. Se uma medida vier de um pressuposto, identifique-a como hipótese e investigue sua sensibilidade.

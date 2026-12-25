@@ -193,6 +193,34 @@ def controle_ensaio(ensaio, pts):
     return dict(nome=ensaio["nome"],tipo="ensaio",ok=ok,resultado=texto)
 
 
+def verificar_reducao(casos, series, alvo, referencia):
+    """Ligue a redução de material à resposta sob a mesma condição de uso."""
+    import numpy as np
+    if referencia:
+        pares = [c for c in casos if c["stl"]==referencia and c is not alvo]
+        if len(pares)!=1:
+            raise ValueError("Identifique o STL de referência da alteração estrutural.")
+    else:
+        # Mesmo envelope e menos material são sinais para investigar, sem inferir
+        # a resistência a partir do peso. Priorize a referência de maior volume.
+        pares = [c for c in casos if c is not alvo and
+                 np.allclose(c["m"].extents,alvo["m"].extents,rtol=0,atol=1e-5) and
+                 (c["m"].volume > alvo["m"].volume + 1e-5 or
+                  (c["e"] and alvo["e"] and
+                   c["e"]["consumo_estimado_g"] > alvo["e"]["consumo_estimado_g"]))]
+    if not pares:
+        return
+    base = max(pares,key=lambda c:c["m"].volume)
+    def condicoes(caso):
+        return {(e["x"],e["y"],tuple(e["limites"]),tuple(e.get("dominio",())),x)
+                for e,pts,c in series if c is caso and e.get("tipo")=="mecanico"
+                and "limites" in e for x,_ in pts}
+    atuais, anteriores = condicoes(alvo),condicoes(base)
+    if not atuais or atuais != anteriores:
+        alvo["itens"].append(dict(nome="Efeito mecânico da redução",tipo="ensaio",ok=False,
+            resultado="Compare com "+base["nome"]+" sob as mesmas cargas e limites de uso."))
+
+
 def gerar(arquivo):
     from laboratorio3d.interfaces import numero
     import tempfile
@@ -242,6 +270,8 @@ def gerar(arquivo):
         if "limites" in ensaio:
             caso["itens"].append(controle_ensaio(ensaio,pts))
         series.append((ensaio,pts,caso))
+    if alvos:
+        verificar_reducao(casos,series,alvos[0],cfg.get("referencia_estrutural"))
     referencias = set(inventario) - {c["stl"] for c in casos}
     montagem = fontes or referencias or cfg.get("fontes_uso")
     for caso in casos:

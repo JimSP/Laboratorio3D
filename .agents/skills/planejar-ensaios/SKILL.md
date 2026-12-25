@@ -9,6 +9,8 @@ Em toda entrega de peça ou teste siga o [guia de entrega visual e verificação
 
 Faça o inventário das condições de uso em dados, peças vizinhas e desenhos. Para cada função registre a fonte, a falha possível, a grandeza e o limite. Teste as alternativas nas mesmas condições e procure um contraexemplo à opção preferida. Confirme o resultado na tabela e no painel. Ao retomar uma aprovação, reconstrua esses requisitos a partir da montagem e confira a cobertura do relatório.
 
+Quando a economia altera paredes, fundo, seção, orientação ou linhas de impressão, investigue por iniciativa própria o efeito mecânico. Recupere material, apoios, contatos e direção do esforço. Use $estruturas-fem e $materiais-fdm. Se a força é desconhecida, varie a carga, compare os limites e identifique a faixa que muda a decisão. Teste uma correção localizada e confira a fabricação. Apresente lado a lado função, deformação, tempo e consumo. Vincule o ensaio mecânico de cada versão conforme o guia visual.
+
 Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M01 a M05 da biblioteca local.
 
 Escolha o [fluxo de engenharia e acompanhamento](references/fluxos.md) pela decisão solicitada. Ao iniciar ou retomar uma entrega, identifique o objetivo ativo e o critério que falta verificar. Use os [modelos de decisão, andamento e resposta](../planejar-ensaios/references/respostas.md) para manter o foco e apresentar a solução. Uma pergunta ou exemplo no meio do trabalho orienta a entrega atual. Registre uma frente independente na fila quando solicitada.

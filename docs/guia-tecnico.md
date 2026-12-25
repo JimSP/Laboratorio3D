@@ -76,6 +76,9 @@ Execute na raiz do repositório.
 
 ## O que o instalador prepara
 
+- **Integração.** Com a opção `--plugin`, o preparo registra o catálogo local e instala o plugin. O instalador procura Git, GitHub CLI e Codex CLI. A autenticação com cada serviço fica a cargo da pessoa. O projeto novo tem seu próprio repositório Git local. Consulte [contexto e busca de APIs](codex.md#busca-de-código-e-apis).
+- **Cenas editáveis.** O laboratório aproveita o Blender compatível ou instala o motor Python isolado quando necessário. A interface de desktop é opcional. Veja o [fluxo de renderização](../.agents/skills/renderizacao-3d/SKILL.md).
+
 - **Python e bibliotecas.** O uv mantém as dependências de [uv.lock](../uv.lock) em `.venv`. O OpenSees requer CPython 3.13 com Tcl 8. Se faltar um interpretador compatível, o setup procura a distribuição 3.13.4 do uv. NumPy e SciPy fazem os cálculos no computador. Manifold3D, trimesh, meshio e Mitsuba atendem à geometria e à renderização. Pillow e PyMuPDF permitem analisar imagens e documentos técnicos.
 - **OpenSCAD e BOSL2.** O instalador procura o executável nativo e bibliotecas existentes. Na ausência do executável, usa openscad-wasm 0.0.4 com Node 18 ou superior. Se faltar Node, o instalador baixa a versão 22.22.0 no cache local. Para instalações personalizadas, indique caminhos absolutos em OPENSCAD_BIN, OPENSCAD_WASM e BOSL2_DIR conforme o caso. Mantenha as variáveis também ao trabalhar no projeto.
 - **Bambu Studio.** O fatiador aceita perfis de fábrica BBL e perfis JSON exportados para `dados/`. Para preservar modificadores e configurações complexas de um 3MF editável, faça o fatiamento no próprio Studio. O instalador não cadastra impressoras, altera associações do MakerWorld ou importa calibrações pessoais.

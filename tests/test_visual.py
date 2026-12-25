@@ -90,6 +90,33 @@ def test_entrega(tmp_path,monkeypatch):
     assert not verificar(str(alvo))
     Path("dados/nova.txt").write_text("Adendo")
     assert verificar(str(alvo))
+    # Uma redução estrutural pode passar na montagem.
+    # O ensaio de passagem não cobre a resposta da parede sob esforço.
+    base = Path("modelos/base.stl")
+    trimesh.creation.box([3,3,3]).export(base)
+    cfg["variantes"] = [cfg["variantes"][0],dict(stl=str(base),nome="Base")]
+    ensaios.pop()
+    cfg["referencia_estrutural"] = str(base)
+    cfg["criterios"].append(dict(nome="Livre",tipo="livre",caixa=[[4,4,4],[5,5,5]]))
+    assert gerar()["candidato"] is None and "Efeito mecânico" in verificar(str(alvo))
+    dados_base = Path("resultados/base.json")
+    def controle(serie):
+        dados_base.write_text(json.dumps(dict(stl_sha256=sha256(base.read_bytes()).hexdigest(),
+                                             pontos=serie)))
+    controle([[0,0],[1,1],[2,2]])
+    ensaios[0].update(tipo="mecanico",x="Força (N)",y="Abertura (mm)")
+    ensaios.append(dict(ensaios[0],stl=str(base),dados=str(dados_base)))
+    assert not gerar()["pendencias"] and not verificar(str(alvo))
+    controle([[0,0],[1.5,1],[2,2]])
+    assert gerar()["candidato"] is None
+    # Reconheça também uma redução interna sem declaração de referência.
+    del cfg["referencia_estrutural"]
+    maior = trimesh.creation.box([2,2,2])
+    menor = maior.difference(trimesh.creation.box([1,1,1]))
+    caso = dict(stl="leve",m=menor,e={},itens=[])
+    anterior = dict(nome="Original",stl="original",m=maior,e={},itens=[])
+    mod["verificar_reducao"]([anterior,caso],[],caso,None)
+    assert not caso["itens"][0]["ok"]
     cfg["criterios"]=[]
     assert gerar()["pendencias"]
     g.write_text("modificado")
