@@ -213,6 +213,13 @@ def conciliar(q, escopo, tarefas, salvar):
                     t.get("item", encontrados[0]["id"]) != encontrados[0]["id"]))):
             conflitos.append(chave)
             continue
+        if encontrados:
+            # O título é editável no Projects. O ID e o marcador identificam a tarefa.
+            titulo = encontrados[0]["content"].get("title")
+            if not titulo or "<!--" in titulo or len(titulo.splitlines()) != 1:
+                conflitos.append(chave)
+                continue
+            t["titulo"] = titulo
         deps = ", ".join(t["depende"]) or "independente"
         historico = "\n".join("- "+x for x in t["historico"])
         alvo = (f"{marca}\n**{t['titulo']}** · {t['estado']}\n\n"
@@ -266,6 +273,7 @@ def conciliar(q, escopo, tarefas, salvar):
                 continue
             chave, corpo, status = confirmacoes[item["id"]]
             if ((item.get("content") or {}).get("body") != corpo or item["isArchived"]
+                    or item["content"].get("title") != tarefas[chave]["titulo"]
                     or (item.get("status") or {}).get("optionId") != status):
                 continue
             del confirmacoes[item["id"]]

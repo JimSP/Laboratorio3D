@@ -28,7 +28,7 @@ Na raiz do laboratório use `.venv/bin/python -I .agents/skills/gerir-projetos/s
 
 Use `retomar` na abertura e antes de escolher uma tarefa. A raiz reflete todos os cartões da última leitura, inclusive itens sem marcador, issues e pull requests. Na pasta da peça, confira somente seu escopo. O prefixo `gh-` com número identifica uma entrada importada. Use a URL e o estado do quadro para descobrir trabalho anterior. Antes de registrar uma tarefa, procure seu cartão. Para assumir um rascunho próprio já solicitado e ainda sem vínculo, execute `vincular gh-NUMERO --criterio "Resultado verificável" --proxima "Primeira ação"` e depois avance pelo mesmo identificador. Preserve o histórico e use controles locais de evidência para concluir.
 
-As operações conectadas fazem nova leitura. `resumo` consulta a cópia local e `local` pausa a sincronização. Em caso de divergência, preserve a contribuição humana, confira a conta e a revisão e retome a sincronização. Diferencie a conclusão da entrega solicitada das pendências gerais do quadro. O quadro completo só está em dia após leitura confirmada e revisão de evidências.
+As operações conectadas fazem nova leitura. A renomeação de um rascunho no Projects atualiza o título local e o cabeçalho do bloco após a identificação pelo ID e pelo marcador. `resumo` consulta a cópia local e `local` pausa a sincronização. Em caso de divergência, preserve a contribuição humana, confira a conta e a revisão e retome a sincronização. Diferencie a conclusão da entrega solicitada das pendências gerais do quadro. O quadro completo só está em dia após leitura confirmada e revisão de evidências.
 
 ## Exemplo de condução
 

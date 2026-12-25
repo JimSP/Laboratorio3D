@@ -25,6 +25,10 @@ def test_quadro_inteiro(projeto, monkeypatch):
     assert projeto("avancar","gh-11","medição","--proxima","concluir")==0
     assert projeto("concluir","gh-11","feito","--evidencia","https://example.org/prova")==0
     assert projeto("revisar","--final")==1
+    itens[0]["content"]["title"]="Gestão 1/6 · Título"
+    assert projeto("retomar")==0
+    assert estado()["gh-11"]["titulo"]==itens[0]["content"]["title"]
+    assert "**Gestão 1/6 · Título**" in itens[0]["content"]["body"]
     itens[1]["status"]["optionId"]="2"
     itens[1]["content"]["title"]="Revisado"
     assert projeto("revisar","--final")==0
