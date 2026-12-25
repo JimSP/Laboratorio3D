@@ -59,6 +59,10 @@ def revisar(d):
     itens = d["itens"]
     faltam = []
     for chave, t in itens.items():
+        if t.get("externa"):
+            if t["estado"] not in ("arquivada", "concluida"):
+                faltam.append(chave+" ("+t["estado"]+" no quadro)")
+            continue
         if t["estado"] == "concluida":
             if not valida(t):
                 faltam.append(chave+" (evidência ausente ou alterada)")
@@ -66,8 +70,10 @@ def revisar(d):
                 faltam.append(chave+" (dependência reaberta)")
         elif t["estado"] != "depois":
             faltam.append(chave+" ("+t["estado"]+")")
-    if not itens:
+    if not any(t["estado"] != "arquivada" for t in itens.values()):
         faltam.append("plano vazio")
+    if d.get("quadro") and d.get("pausado"):
+        faltam.append("sincronização pausada • última leitura local")
     if d.get("quadro") and any(t["pendente"] for t in itens.values()):
         faltam.append("sincronização")
     if d.get("aviso"):
@@ -87,22 +93,36 @@ def alterar(d, a):
     k = a.id
     if not CHAVE.fullmatch(k) or len(k) > 64:
         raise ValueError("Identificador curto em letras minúsculas, números e hífens.")
-    if a.acao == "replanejar":
+    if a.acao == "vincular":
+        t = itens.get(k)
+        if not t or not t.get("externa") or not t.get("vinculavel") or d.get("pausado"):
+            raise ValueError("Vincule um rascunho aberto, visível e sem outro responsável local.")
+        if t["estado"]=="ativa" and any(not x.get("externa") and x["estado"]=="ativa" for x in itens.values()):
+            raise ValueError("Registre a pausa na tarefa ativa antes de vincular outra em andamento.")
+        t.update(criterio=a.criterio, vinculando=True)
+        del t["externa"], t["vinculavel"]
+        estado = t["estado"]
+        nota = "Cartão existente vinculado pelo identificador do Projects."
+    elif itens.get(k,{}).get("externa"):
+        raise ValueError("Cartão espelhado. Para gerir um rascunho próprio use vincular.")
+    elif a.acao == "replanejar":
         t = itens.get(k)
         if not t or t["estado"] not in ("fila","bloqueada","depois"):
             raise ValueError("Replaneje uma tarefa na fila ou bloqueada.")
         anteriores = list(itens)[:list(itens).index(k)]
-        if any(dep not in anteriores for dep in a.depende):
+        if any(dep not in anteriores or itens[dep].get("externa") for dep in a.depende):
             raise ValueError("Use dependências anteriores à tarefa.")
         nota = a.nota + " · dependências anteriores: " + ", ".join(t["depende"])
         t["depende"] = a.depende
         estado = "fila"
     elif a.acao == "registrar":
+        if k.startswith("gh-") and k[3:].isdigit() and k not in itens:
+            raise ValueError("Prefixo reservado para os identificadores do quadro.")
         if k in itens:
             if any(itens[k][n] != getattr(a, n) for n in ("titulo", "criterio", "depende")):
                 raise ValueError("Identificador ocupado. Retome o cartão registrado.")
             return
-        if any(dep not in itens for dep in a.depende):
+        if any(dep not in itens or itens[dep].get("externa") for dep in a.depende):
             raise ValueError("Registre primeiro as dependências.")
         t = itens[k] = dict(titulo=a.titulo, criterio=a.criterio, depende=a.depende, historico=[])
         estado = "depois" if a.depois else "fila"
@@ -111,6 +131,8 @@ def alterar(d, a):
         if k not in itens:
             raise ValueError("Tarefa ausente no projeto.")
         t = itens[k]
+        if t.get("vinculando"):
+            raise ValueError("Confirme o vínculo no GitHub antes de avançar.")
         if t["estado"] == "concluida" and a.acao != "reabrir":
             raise ValueError("Use reabrir com motivo para revisar uma conclusão.")
         estado = {"avancar":"ativa", "bloquear":"bloqueada", "adiar":"depois",
@@ -119,7 +141,7 @@ def alterar(d, a):
         if estado in ("ativa", "concluida"):
             if any(itens[x]["estado"] != "concluida" or not valida(itens[x]) for x in t["depende"]):
                 raise ValueError("Conclua ou recupere a evidência das dependências.")
-            if any(j != k and v["estado"] == "ativa" for j, v in itens.items()):
+            if any(j != k and not v.get("externa") and v["estado"] == "ativa" for j, v in itens.items()):
                 raise ValueError("Conclua ou pause a tarefa ativa com o ponto de retomada.")
         if estado == "concluida":
             if t["estado"] != "ativa":
@@ -146,6 +168,10 @@ def argumentos():
     sub.add_parser("sincronizar")
     sub.add_parser("local")
     sub.add_parser("resumo")
+    vinculo = sub.add_parser("vincular", help="Assumir rascunho próprio existente sem criar outro.")
+    vinculo.add_argument("id")
+    vinculo.add_argument("--criterio", required=True, type=texto)
+    vinculo.add_argument("--proxima", required=True, type=texto)
     plano = sub.add_parser("replanejar")
     plano.add_argument("id")
     plano.add_argument("nota", type=texto)
@@ -214,14 +240,21 @@ def executar(a):
             gravar(d)
         online = d.get("quadro") and not d.get("pausado")
         print(d["quadro"]["url"] if online else "Modo local")
+        if d.get("quadro"):
+            itens = list(d["itens"].values())
+            if a.acao == "resumo":
+                print("Resumo local da última leitura. Use retomar para atualizar.")
+            print("Registro:", len(itens), "itens,", sum(bool(t.get("externa")) for t in itens),
+                  "acompanhados diretamente pelo quadro.")
         for chave, item in d["itens"].items():
-            if a.acao != "revisar" and item["estado"] == "concluida" and chave != getattr(a, "id", None):
+            if a.acao != "revisar" and item["estado"] in ("concluida","arquivada") and chave != getattr(a, "id", None):
                 continue
             print(chave, item["estado"], item["titulo"], "·", item["proxima"], item.get("url",""))
         if faltam:
             print("Pendências:", " · ".join(faltam))
         else:
-            print("Critérios registrados atendidos.")
+            print("Critérios registrados atendidos." if not (a.acao=="resumo" and online)
+                  else "Nenhuma pendência no último registro local.")
         if d.get("aviso"):
             return 2
         return int(bool(getattr(a, "final", False) and faltam))

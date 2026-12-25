@@ -134,7 +134,7 @@ def responder(req):
         if version not in ("2025-06-18", "2025-11-25"):
             version = "2025-06-18"
         return dict(protocolVersion=version, capabilities={"tools": {}},
-                    serverInfo=dict(name="laboratorio3d", version="1.5.0"))
+                    serverInfo=dict(name="laboratorio3d", version="1.5.1"))
     if metodo == "ping":
         return {}
     if metodo == "tools/list":
@@ -184,7 +184,7 @@ def gestao(projeto):
     registro = ler(arquivo)
     itens = registro["itens"]
     return dict(ativa=[k for k,t in itens.items() if t["estado"]=="ativa"],
-                abertas=sum(t["estado"] in ("fila","bloqueada") for t in itens.values()),
+                abertas=sum(t["estado"] in ("fila","bloqueada","sem-acesso","sem-status") for t in itens.values()),
                 depois=sum(t["estado"]=="depois" for t in itens.values()),
                 sincronizar=bool(registro.get("aviso") or (registro.get("quadro") and
                     any(t["pendente"] for t in itens.values()))),

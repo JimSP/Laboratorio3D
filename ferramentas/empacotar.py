@@ -12,6 +12,7 @@ NOMES = ("ferramentas/avaliar.py", "ferramentas/contexto.sh", "plugins/laborator
          "plugins/laboratorio3d/.codex-plugin/plugin.json", "plugins/laboratorio3d/hooks/hooks.json",
          "plugins/laboratorio3d/laboratorio.py", "plugins/laboratorio3d/skills/conduzir-laboratorio/SKILL.md",
          "plugins/laboratorio3d/skills/conduzir-laboratorio/agents/openai.yaml",
+         ".agents/skills/geometria-3d/assets/secoes.png",
          ".agents/skills/geometria-3d/assets/formas.svg", ".github/workflows/ubuntu.yml", ".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
          "uv.lock", "README.md", "docs/guia-tecnico.md",
          "docs/varredura.png", "docs/ensaios.md", "docs/organizador.md", "docs/organizador.scad", "docs/parede.py", "docs/uso.py", "docs/conjunto.png",

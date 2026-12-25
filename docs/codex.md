@@ -55,6 +55,12 @@ Para quem autorizou o GitHub Projects, o assistente executa `acesso` e `conectar
 
 O [adaptador do GitHub](../.agents/skills/gerir-projetos/scripts/quadro.py) usa a API GraphQL via gh. Cada projeto de peça tem identificador próprio. O assistente registra resumos autorizados, próximos passos e evidências. Arquivos locais permanecem no computador. Após cada mudança e na retomada, a sincronização procura os cartões pelos marcadores, preserva notas externas ao trecho gerenciado e relê o estado. Edições concorrentes no trecho gerenciado, cartões arquivados e mudanças de conta exigem reconciliação. O comando `local` pausa os envios. [Testes de acesso e sincronização](../tests/test_gestao.py) e [controle dos hooks](../tests/test_ganchos.py).
 
+### Como a sincronização acompanha o quadro
+
+A raiz mantém no registro local o status, o título e o link de cada cartão do quadro autorizado. As pastas de peça continuam limitadas ao seu identificador. Cartões externos são espelhados pela identidade do item. As leituras atualizam o espelho, incluindo itens sem status, e a revisão aponta as pendências mesmo quando todas as tarefas criadas localmente terminaram. Um cartão arquivado sai da fila de trabalho. Um cartão gerenciado que desaparece ou muda de forma conflitante requer reconciliação.
+
+O assistente atualiza ao retomar, alterar e revisar. Para conferir alterações feitas no site, use a sincronização do quadro. O resumo offline reflete a última leitura disponível. A [rotina de gestão](../.agents/skills/gerir-projetos/SKILL.md) permite assumir um rascunho existente preservando as anotações originais. Issues e pull requests permanecem sob gestão no GitHub.
+
 ## Conferência
 
 Os [testes de integração](../tests/test_codex.py) instalam o plugin duas vezes em perfil temporário, verificam a descoberta no app-server, exercitam uma consulta MCP pelo Codex, verificam os limites de leitura e reproduzem encerramento e interrupção. Para repetir especificamente essa conferência, rode `.venv/bin/python -I -m pytest -q tests/test_codex.py` na raiz. O perfil de teste confia apenas na pasta descartável. A definição do hook é descoberta pelo Codex e seu comando é testado separadamente.

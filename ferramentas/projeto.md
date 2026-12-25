@@ -20,6 +20,6 @@ Para decisões de engenharia consulte a referência pertinente indicada pela ski
 
 A orientação comum vem do [AGENTS.md da raiz](../../AGENTS.md). Quando o projeto for aberto isoladamente, leia essa orientação ao começar. Use os fluxos compartilhados e os critérios próprios desta peça. Guarde especializações locais neste arquivo.
 
-Para tarefas em várias etapas use $gerir-projetos desde o primeiro pedido até a revisão final. Consulte o cartão do projeto ativo pela integração do GitHub ou por `gh project item-list NUMERO --owner DONO --limit 100 --format json`. Use o registro em resultados quando trabalhar localmente.
+Para tarefas em várias etapas use $gerir-projetos desde o primeiro pedido até a revisão final. Execute `retomar` também para consultar pendências. Registre mudanças pelo identificador vinculado e confira `revisar --final` na entrega. Para diagnosticar o vínculo, consulte o cartão do projeto ativo pela integração do GitHub ou por `gh project item-list NUMERO --owner DONO --limit 100 --format json`. Use o registro em resultados quando trabalhar localmente.
 
 Ao editar, confira o estado inicial e final conforme [.agents/skills/gerir-projetos/references/versoes.md](.agents/skills/gerir-projetos/references/versoes.md). Use Jujutsu onde houver `.jj` e Git nos demais repositórios.

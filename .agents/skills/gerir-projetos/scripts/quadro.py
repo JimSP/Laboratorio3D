@@ -1,4 +1,4 @@
-"""GitHub Projects V2 pela conta ativa da CLI gh. Somente rascunhos do escopo autorizado."""
+"""Espelho do GitHub Projects V2. Escrita só em rascunhos vinculados ao escopo."""
 import json
 import os
 from pathlib import Path
@@ -124,14 +124,14 @@ def cartoes(alvo):
     def pagina(c):
         r = api("""query($q:ID!,$c:String){viewer{login} node(id:$q){...on ProjectV2{""" + DADOS + """
             items(first:100,after:$c){nodes{id fullDatabaseId isArchived
-              content{...on DraftIssue{id title body}}
+              content{__typename ...on DraftIssue{id title body} ...on Issue{id title} ...on PullRequest{id title}}
               status:fieldValueByName(name:"Status"){...on ProjectV2ItemFieldSingleSelectValue{optionId}}}
             pageInfo{hasNextPage endCursor}}}}}""", q=alvo["id"], c=c)
         if r["viewer"]["login"] != alvo["conta"]:
             raise Pendencia("A conta ativa mudou. Retome com a conta vinculada.")
         alvo.update(verificar(r["node"], alvo["conta"]))
         return r["node"]["items"]
-    return [i for i in paginas(pagina) if (i.get("content") or {}).get("id")]
+    return list(paginas(pagina))
 
 
 def criar(q, titulo, corpo):
@@ -152,15 +152,62 @@ def mover(q, item, status):
          projectV2Item{id}}}""", q=q["id"], i=item["id"], f=q["campo"], s=status)
 
 
+def espelhar(q, escopo, tarefas, itens):
+    """A raiz acompanha o quadro inteiro. Na peça ficam só os próprios cartões."""
+    geridas = {k: v for k, v in tarefas.items() if not v.get("externa")}
+    donos = {v["item"]: k for k, v in geridas.items() if v.get("item")}
+    externos = {}
+    estados = {q["status"][k]:k for k in ("depois", "bloqueada", "fila", "ativa", "concluida")}
+    for i in itens:
+        conteudo = i.get("content") or {}
+        corpo = conteudo.get("body") or ""
+        atual = (i.get("status") or {}).get("optionId")
+        titulo = conteudo.get("title") or "Cartão sem conteúdo acessível"
+        if i["id"] in donos:
+            t = geridas[donos[i["id"]]]
+            t["observado"] = dict(titulo=titulo, status=atual, arquivado=i["isArchived"])
+            continue
+        if escopo != "infraestrutura" and f"<!-- laboratorio3d:{escopo}:" not in corpo:
+            continue
+        numero = str(i["fullDatabaseId"])
+        chave = "gh-"+numero
+        if chave in geridas or chave in externos:
+            raise Pendencia("Identificador duplicado no espelho do quadro: "+chave)
+        estado = "arquivada" if i["isArchived"] else estados.get(atual,"sem-status")
+        if not conteudo.get("id") and not i["isArchived"]:
+            estado = "sem-acesso"
+        url = q["url"]+"?pane=issue&itemId="+numero
+        externos[chave] = dict(externa=True, item=i["id"], titulo=titulo, estado=estado,
+            proxima="Consultar o cartão no quadro", url=url, status=atual,
+            pendente=False, depende=[], historico=[],
+            vinculavel=conteudo.get("__typename")=="DraftIssue" and "<!-- laboratorio3d:" not in corpo
+                       and estado in ("fila","ativa","bloqueada"))
+    for chave in list(tarefas):
+        if tarefas[chave].get("externa"):
+            del tarefas[chave]
+    tarefas.update(externos)
+
+
 def conciliar(q, escopo, tarefas, salvar):
     """Releitura por marcador recupera criação e edição com resposta perdida."""
     itens = cartoes(q)
+    espelhar(q, escopo, tarefas, itens)
     confirmacoes = {}
     conflitos = []
     for chave, t in tarefas.items():
+        if t.get("externa"):
+            continue
         marca = f"<!-- laboratorio3d:{escopo}:{chave} -->"
         fim = "<!-- fim laboratorio3d -->"
-        encontrados = [i for i in itens if marca in i["content"]["body"]]
+        encontrados = [i for i in itens if marca in ((i.get("content") or {}).get("body") or "")]
+        if t.get("vinculando") and not encontrados:
+            candidatos = [i for i in itens if i["id"] == t["item"]]
+            if len(candidatos) == 1:
+                item = candidatos[0]
+                c = item.get("content") or {}
+                if (c.get("__typename") == "DraftIssue" and c.get("title") == t["titulo"]
+                        and "<!-- laboratorio3d:" not in (c.get("body") or "")):
+                    encontrados = [item]
         if (len(encontrados) > 1 or (t.get("item") and not encontrados)
                 or (encontrados and (encontrados[0]["isArchived"] or
                     t.get("item", encontrados[0]["id"]) != encontrados[0]["id"]))):
@@ -174,11 +221,14 @@ def conciliar(q, escopo, tarefas, salvar):
         status = q["status"][t["estado"]]
         if encontrados:
             item = encontrados[0]
-            original = item["content"]["body"]
+            original = item["content"]["body"] or ""
             antes, _, resto = original.partition(marca)
+            novo_vinculo = t.get("vinculando") and marca not in original
+            if novo_vinculo:
+                antes = original + "\n\n"
             bloco, separador, depois = resto.partition(fim)
             atual = marca + bloco + separador
-            if (original.count(marca) != 1 or (not separador and bloco.strip())
+            if ((not novo_vinculo and original.count(marca) != 1) or (not separador and bloco.strip())
                     or atual not in (marca, alvo, t.get("bloco"), t.get("enviando"))
                     or (atual == marca and t.get("bloco"))):
                 conflitos.append(chave)
@@ -210,17 +260,20 @@ def conciliar(q, escopo, tarefas, salvar):
             break
         if espera:
             time.sleep(espera)
-        for item in cartoes(q):
+        itens = cartoes(q)
+        for item in itens:
             if item["id"] not in confirmacoes:
                 continue
             chave, corpo, status = confirmacoes[item["id"]]
-            if (item["content"]["body"] != corpo or item["isArchived"]
+            if ((item.get("content") or {}).get("body") != corpo or item["isArchived"]
                     or (item.get("status") or {}).get("optionId") != status):
                 continue
             del confirmacoes[item["id"]]
             t = tarefas[chave]
+            t.pop("vinculando",None)
             t.update(bloco=t.pop("enviando"), status=t.pop("movendo"), pendente=False,
                      url=q["url"]+"?pane=issue&itemId="+str(item["fullDatabaseId"]))
+    espelhar(q, escopo, tarefas, itens)
     conflitos += [v[0] for v in confirmacoes.values()]
     for chave in conflitos:
         tarefas[chave]["pendente"] = True

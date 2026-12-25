@@ -24,6 +24,12 @@ Na raiz do laboratório use `.venv/bin/python -I .agents/skills/gerir-projetos/s
 5. Antes de concluir cada tarefa, confira o resultado e vincule uma prova. Prefira um arquivo local estável, relativo à pasta ativa, ou um link HTTPS cujo conteúdo você conferiu. A rotina verifica integridade de arquivos e formato de links. Use `revisar --final` antes de declarar a entrega concluída. Resolva as pendências identificadas. Para uma pausa ou atualização parcial use `revisar`.
 6. Em queda de rede, retome a tarefa local. `retomar` ou `sincronizar` reaplica as mudanças autorizadas e confere o GitHub. Código 2 indica fila pendente. Para divergência, leia o cartão e preserve a contribuição humana. Confira a conta, a atividade e o marcador exatos antes de reconciliar. `local` pausa a sincronização. `conectar` retoma o vínculo.
 
+## Cobertura do quadro
+
+Use `retomar` na abertura e antes de escolher uma tarefa. A raiz reflete todos os cartões da última leitura, inclusive itens sem marcador, issues e pull requests. Na pasta da peça, confira somente seu escopo. O prefixo `gh-` com número identifica uma entrada importada. Use a URL e o estado do quadro para descobrir trabalho anterior. Antes de registrar uma tarefa, procure seu cartão. Para assumir um rascunho próprio já solicitado e ainda sem vínculo, execute `vincular gh-NUMERO --criterio "Resultado verificável" --proxima "Primeira ação"` e depois avance pelo mesmo identificador. Preserve o histórico e use controles locais de evidência para concluir.
+
+As operações conectadas fazem nova leitura. `resumo` consulta a cópia local e `local` pausa a sincronização. Em caso de divergência, preserve a contribuição humana, confira a conta e a revisão e retome a sincronização. Diferencie a conclusão da entrega solicitada das pendências gerais do quadro. O quadro completo só está em dia após leitura confirmada e revisão de evidências.
+
 ## Exemplo de condução
 
 A caixa cede pelas alças e a pessoa também pensa em personalizar a tampa depois. A sequência interna começa assim.
