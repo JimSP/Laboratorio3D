@@ -72,4 +72,6 @@ O resumo aparece no terminal, com o endereço da página para abrir no navegador
 
 [Guia técnico, instalação manual e solução de problemas](docs/guia-tecnico.md)
 
+Para conhecer as integrações, peça ao assistente “Mostre como montar um kit, comparar a disposição das peças na mesa e calcular o preço”. A demonstração usa peças e custos fictícios e inclui um exemplo de análise de resistência à deformação.
+
 Veja [o que funciona hoje e quais etapas ainda dependem de integração](docs/cobertura.md).

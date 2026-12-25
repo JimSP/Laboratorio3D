@@ -110,3 +110,54 @@ def classificar(resumo, maior=True):
         resultados[nome] = dict(vencedores=[k for k in ordem if casos[k]["valor"] == primeiro],
                                 ordem=ordem, distancias={k:abs(primeiro-casos[k]["valor"]) for k in ordem})
     return resultados
+
+
+def decidir(destino, cenarios, variantes, referencia, versao, motor, objetivo, limites, maior=True):
+    """motor devolve {grandeza: número}. Limites inclusivos (mínimo, máximo), None para lado livre."""
+    import fcntl
+    raiz = Path(destino).resolve()
+    if not raiz.is_relative_to(Path.cwd()/"resultados") or not versao:
+        raise ValueError("Use uma campanha identificada em resultados/")
+    raiz.mkdir(exist_ok=True,parents=True)
+    def avaliar(c,v,p):
+        medidas = motor(c,v,p)
+        if not isinstance(medidas,dict) or not all(type(x) in (float,int) and math.isfinite(x)
+                                                  for x in medidas.values()):
+            raise ValueError("Informe respostas numéricas finitas")
+        gravar(p/"medidas.json",medidas)
+        return medidas[objetivo]
+    with (raiz/".execucao").open("a") as trava:
+        fcntl.flock(trava,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        alvo = raiz/"decisao.json"
+        gravar(alvo,dict(estado="executando",pid=os.getpid()))
+        try:
+            resumo = executar(raiz,cenarios,variantes,referencia,[versao,objetivo],avaliar)
+            comparacao = {}
+            for nome,linha in resumo["cenarios"].items():
+                bons, violacoes, ausentes, respostas = {}, {}, [], {}
+                for chave,caso in linha["casos"].items():
+                    if caso["estado"]!="ok":
+                        ausentes.append(chave)
+                        continue
+                    arq = raiz/caso["id"]/caso["pasta"]/"medidas.json"
+                    m = respostas[chave] = json.loads(arq.read_text())
+                    if not set(limites)<=m.keys():
+                        ausentes.append(chave)
+                        continue
+                    falhas = [k for k,(a,b) in limites.items()
+                              if (a is not None and m[k]<a) or (b is not None and m[k]>b)]
+                    if falhas:
+                        violacoes[chave] = falhas
+                    else:
+                        bons[chave] = m[objetivo]
+                ordem = sorted(bons,key=bons.get,reverse=maior)
+                vencedores = [] if ausentes else [k for k in ordem if bons[k]==bons[ordem[0]]]
+                comparacao[nome] = dict(respostas=respostas,fora=violacoes,ausentes=ausentes,
+                                         vencedores=vencedores,ordem_viavel=ordem)
+            r = dict(estado="parcial" if any(v["ausentes"] for v in comparacao.values()) else "concluido",
+                     objetivo=objetivo,limites=limites,maior=maior,cenarios=comparacao)
+            gravar(alvo,r)
+            return r
+        except BaseException:
+            gravar(alvo,dict(estado="interrompido"))
+            raise

@@ -10,7 +10,7 @@ Use esta matriz para decidir se o laboratório já resolve um problema completo.
 | Partir de uma queixa e comparar soluções | [Investigação](../.agents/skills/planejar-ensaios/references/investigacao.md), [artigos](../.agents/skills/validar-engenharia/references/artigos.md), [fichas](../.agents/skills/validar-engenharia/references/biblioteca.md) e [pesquisa](../.agents/skills/validar-engenharia/references/indice.md) | [Sessões independentes](atendimento.md). As fontes do índice exigem verificação. As sessões cobrem uma amostra de pedidos. |
 | Modelar e visualizar | [CAD e relevo](../.agents/skills/geometria-3d/SKILL.md), [malhas](../src/laboratorio3d/geometria.py) e [vistas](../.agents/skills/renderizacao-3d/SKILL.md) | [Controles de desenho, exportação e visualização](../tests/test_projeto.py). Personalização e composição interativa em C4. |
 | Economizar tempo e material | [Fatiamento por perfis](../.agents/skills/fatiamento-fdm/SKILL.md) e [Bambu Studio](../ferramentas/bambu.sh) | [Oito alternativas](atendimento.md). O tempo previsto depende da máquina. Cor e envio em C5. |
-| Verificar se a peça cumpre sua função | [Material](../.agents/skills/materiais-fdm/SKILL.md), [engenharia](../tests/test_engenharia.py), [motores](../tests/test_motores.py) | Massa, centro, inércia, pontes, canais, cargas e movimento têm controles separados. A cadeia de engenharia permanece parcial em C1–C3. |
+| Verificar se a peça cumpre sua função | [Material](../.agents/skills/materiais-fdm/SKILL.md), [engenharia](../tests/test_engenharia.py), [motores](../tests/test_motores.py) | Massa, centro, inércia, pontes, canais, cargas e movimento têm controles separados. Veja o alcance das integrações em C1–C3. |
 | Montar e orçar a produção | [Lote e preço](atendimento.md), [cálculo por canal](../.agents/skills/precificacao-3d/scripts/precificar.py) | Seis peças em dois kits, orçamento com dados fictícios. Dependências de conta e de interface em C6–C7. |
 | Distribuir e retomar | [Empacotamento](../ferramentas/empacotar.py) e [regras do assistente](../AGENTS.md) | O pacote confere o conteúdo de cada entrada. O fechamento integrado exige C8. |
 
@@ -18,11 +18,13 @@ Use esta matriz para decidir se o laboratório já resolve um problema completo.
 
 Os identificadores C1 a C8 vinculam o escopo técnico às atividades do GitHub Projects. O quadro mantém estado e histórico. Esta página mantém o requisito e a evidência para quem usa um clone sem acesso ao quadro. A existência de uma integração no produto de origem não a torna pré-requisito de instalação. Uma dependência específica deve ficar explícita.
 
+Os resultados abaixo usam o Mac e casos neutros. [Procedimento para o assistente](../.agents/skills/planejar-ensaios/references/fluxos.md) · [Demonstração integrada](../.agents/skills/planejar-ensaios/scripts/integrar.py) · [Regressões](../tests/test_integracao.py).
+
 <a id="c1"></a>
 
 ### C1 • Levar o caminho fatiado à verificação estrutural da peça
 
-A massa e as cascas estão disponíveis separadamente. Falta transportar paredes, vazios e reforços efetivos entre os dois métodos.
+**Executado em placa com abertura e nervura.** O caminho fatiado gerou uma grade de 30 × 6 painéis potenciais de 2 mm. A seção central preservou as duas células vazias e uma região reforçada. Reação de −10 N sob 10 N aplicados. A extensão axial deu 0,010189 mm por cascas e 0,009965 mm por barra, diferença de 2,24%. E de 2580 MPa e Poisson de 0,30 são hipóteses. O modelo projetado não representa a flexão excêntrica de uma nervura nem determina ruptura.
 
 [Deposição](../.agents/skills/fatiamento-fdm/scripts/deposito.py) e [cascas](../src/laboratorio3d/estrutura.py).
 
@@ -34,7 +36,7 @@ Partir de um sólido neutro com abertura e reforço. Preservar eixos e unidades 
 
 ### C2 • Integrar geometria externa, análise simplificada, CFD e trajetória
 
-O executor requer um caso pronto. Falta a cadeia de preparação de malha externa, método de vórtices, extração de polares e conferência de estabilidade.
+**Executado em uma seção 2D.** [Gerador e métodos](../src/laboratorio3d/perfil.py) e [comparação externa](../.agents/skills/validar-engenharia/references/controles.md). Oito simulações no OpenFOAM, com coeficientes de força e momento, comparação com vórtices e propagação em dois cenários. O sinal do momento rejeitou a hipótese de estabilidade estática no intervalo. A referência numérica cobre um ponto de arrasto. A cadeia não reproduz automaticamente aerodinâmica de qualquer corpo tridimensional.
 
 [Fluidos](../src/laboratorio3d/fluidos.py), [movimento](../src/laboratorio3d/voo.py) e [controles numéricos](../.agents/skills/validar-engenharia/references/controles.md).
 
@@ -46,7 +48,7 @@ Usar uma geometria pública ou sintética. Reproduzir a mesma condição nos doi
 
 ### C3 • Retomar campanhas longas em segundo plano com restrições simultâneas
 
-O motor atual trata uma grandeza por caso e retoma quando chamado. Falta supervisão persistente e uma decisão conjunta de viabilidade e desempenho.
+**Executado em processos separados.** Um lote de dois arranjos e duas quantidades foi interrompido após o primeiro resultado e retomado com reaproveitamento desse caso. Com limite fictício de 4 g, a produção unitária teve duas alternativas viáveis e a quantidade dupla não teve nenhuma. O [supervisor](../.agents/skills/planejar-ensaios/scripts/supervisionar.py) preserva os registros. O [motor](../src/laboratorio3d/campanha.py) também preserva empates. Após desligamento é necessário retomar pelo script.
 
 [Retomada](../src/laboratorio3d/campanha.py) e [casos interrompidos](../tests/test_engenharia.py).
 
@@ -58,7 +60,7 @@ Em um estudo neutro com múltiplas respostas, interromper e retomar sem repetir 
 
 ### C4 • Generalizar a composição interativa e a personalização de kits
 
-O pacote cobre geometria, relevo e lote. Faltam edição por planta e elevação, gravação em faces e comparação da disposição manual com a automática.
+**Executado com duas peças retangulares.** O [editor local](../src/laboratorio3d/kit.py) mostra planta e vista frontal, altera dimensões e verifica a retirada vertical. A exportação grava a face superior e separa as peças na mesa. O Studio estimou 768,18 s na mesa manual e 767,52 s na automática, ambas com 2,721 g. O desvio na localização das paredes foi zero na precisão da leitura. Essa diferença de tempo é pequena demais para garantir ganho real.
 
 [Montagens](../.agents/skills/geometria-3d/references/montagens.md) e [lotes](../.agents/skills/fatiamento-fdm/scripts/producao.py).
 
@@ -70,7 +72,7 @@ Usar duas peças neutras, redimensionar, empilhar e verificar a retirada, person
 
 ### C5 • Encadear personalização multicolorida, perfis e fabricação autorizada
 
-Leitura 3MF e purga em cópia estão disponíveis. Falta integrar geração de cores por região ou camada com dados de transição, conferência de slots reais e transferência separada do início.
+**Arquivo e leitura de equipamento verificados separadamente.** O [gerador](../.agents/skills/projetos-3mf/scripts/cores.py) reabriu duas peças no Studio com cores distintas, perfis e volumes de transição fictícios preservados. O mapeamento exato foi exercitado com slots sintéticos. Uma leitura separada do painel pareado identificou quatro carretéis de PLA. Sem transferência, sincronização ou impressão. As cores do projeto de demonstração não representam os carretéis reais.
 
 [3MF e limites de operação](../.agents/skills/projetos-3mf/SKILL.md) e [controle de purga](../.agents/skills/projetos-3mf/references/purga.md).
 
@@ -82,7 +84,7 @@ Conferir primeiro a paleta e os perfis em um arquivo neutro reaberto no Studio. 
 
 ### C6 • Completar a integração de orçamento com condições reais de venda
 
-As consultas isoladas foram exercitadas com respostas sintéticas. Renovação de sessão, frete contratual e reconciliação do repasse real ainda dependem da aplicação e de acesso externo.
+**Integração implementada, operação comercial real pendente.** O [adaptador de vendas](../.agents/skills/precificacao-3d/scripts/vendas.py) renovou credenciais simuladas, repetiu a consulta após resposta 401, combinou tarifa e frete, detectou um repasse R$ 1,00 abaixo da previsão e rejeitou data incompatível. Não houve uso de credenciais, contrato ou extrato de venda real. Estes dependem de autorização e de uma venda correspondente.
 
 [Fontes e autenticação](../.agents/skills/precificacao-3d/SKILL.md) e [respostas sintéticas](../tests/test_producao.py).
 
@@ -94,7 +96,7 @@ Separar o cálculo local das credenciais. Conferir expiração, renovação, tar
 
 ### C7 • Delimitar e portar os modos de uso fora da estação local
 
-O pacote entrega uso local e relatórios portáveis. Edição móvel offline, serviço remoto de fatiamento e associação de links do sistema permanecem específicos das aplicações originais.
+**Adaptadores portados.** O [editor](../src/laboratorio3d/kit.py) gera HTML autocontido com download da montagem. O [processo de fatiamento](../.agents/skills/fatiamento-fdm/scripts/remoto.py) recebeu um STL neutro e devolveu a estimativa com hash por entrada e saída padrão. O [adaptador macOS](../ferramentas/links.swift) consultou a associação existente sem alterá-la. A chamada entre dois hosts exige SSH configurado e autorizado. Não houve implantação, alteração de associação, execução em telefone físico ou envio a outro host.
 
 [Dependências específicas das aplicações](../.agents/skills/planejar-ensaios/references/recursos.md).
 
@@ -106,7 +108,7 @@ Separar os adaptadores de aplicação dos projetos e dos segredos. Documentar um
 
 ### C8 • Conferir a entrega integrada contra os fluxos de origem
 
-A cobertura de arquivos e o fechamento das tarefas individuais não demonstram equivalência funcional. Usar a matriz de cobertura e os vínculos deste quadro.
+**Execução integrada local com dependências isoladas.** O pacote gerou montagem, gravação, STLs, comparação de trajetórias, orçamento, controle estrutural e projeto de duas cores sem arquivos de projetos de origem. O orçamento fictício indicou R$ 133,64 para lucro de R$ 20,00 por kit monocromático. A evidência não cobre produção física, implantação externa, resultado comercial real ou equivalência integral com aplicações específicas. O fechamento completo depende da conciliação real de C6 e do escopo efetivamente validado.
 
 [Pacote](../ferramentas/empacotar.py), [atendimento](atendimento.md) e [guia de instalação](guia-tecnico.md).
 

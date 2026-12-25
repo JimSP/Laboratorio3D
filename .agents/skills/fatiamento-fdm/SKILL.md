@@ -49,3 +49,5 @@ Use [deposito.py](scripts/deposito.py) para inspecionar o G-code anotado do Bamb
 Para uma ponte, examine contato nas duas extremidades de cada segmento e o vão livre. Para um canal reto, informe `--eixo X`, Y ou Z e `--canal x y z X Y Z` com cantos mínimo e máximo do prisma em mm na mesa. Inspecione a projeção dos cordões ao longo de todo o percurso, inclusive suportes. Uma passagem reta comum não mede perda de pressão nem prevê queda do cordão quente. Verifique o fechamento no caminho real e consulte F3.
 
 Para kits, use [producao.py](scripts/producao.py) com cada STL de um kit na ordem desejada, repetindo itens conforme a composição, seguido de destino novo em resultados, `--kits` e os mesmos quatro parâmetros de máquina, processo, filamento e mesa do fatiamento. Com `--custos` e, se aplicável, `--lucro` ou `--preco`, apresente a ficha local `producao.html` com orçamento por kit. O mapa usa retângulos externos. Confira orientação e interferência no modelo.
+
+Para integrar cálculos e fabricação, consulte [operações e limites](../planejar-ensaios/references/fluxos.md).

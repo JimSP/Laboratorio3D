@@ -11,3 +11,11 @@ No canal periódico de altura 1 m, paredes imóveis e viscosidade cinemática 0,
 | Barra no OpenSees | 2,000 | 0,1953% | 0,2437% |
 
 Para refinamento de razão 2 e diferenças monotônicas decrescentes, use o logaritmo de base 2 da razão das diferenças sucessivas. O GCI usa fator 1,25 sobre a diferença relativa fina dividida por 2 elevada à ordem menos 1. Veja [NASA Glenn](https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html) e N1–N3 na [biblioteca](biblioteca.md). A aplicação ao passo temporal é análoga. O GCI espacial ficou abaixo do erro total. O passo fixo também contribui. Não use o GCI como limite garantido nem transfira estes erros a outro caso. Verifique discretização, modelo físico e observáveis do problema concreto.
+
+## Perfil simétrico de baixa velocidade
+
+Mak, Marquet e Lesshafft, [Resolvent Analysis for Aerofoil Response to Optimal Gust](https://hermanmak.com/assets/FIV2024.pdf), seção 4 e figura 2. O controle é o arrasto estacionário de uma seção NACA 0012 rígida a Reynolds 1000 e incidência nula. A figura indica cerca de 0,11957 a 0,11958. É uma referência numérica independente, com malha e domínio diferentes.
+
+O [caso de controle](../../fluidos-cfd/scripts/secao.py) no Mac obteve CD de 0,12024 com 96 × 40 células, passo 0,005 e tempo 8. Com 128 × 52, passo 0,004 e tempo 10 obteve 0,11992, cerca de 0,29% acima de 0,11957. A deriva da última janela no caso fino foi de 0,000082 em CD. Os três parâmetros mudaram juntos. Isto não estabelece convergência isolada de cada parâmetro.
+
+Para Reynolds 900 e 1100 foram calculadas incidências de −4°, 0° e +4°. A 900 e +4° o método de vórtices da linha média deu CL 0,438 e o viscoso 0,206. Não use o primeiro para estimar arrasto viscoso. A grade foi propagada em dois cenários sintéticos curtos com CG a 31% da corda e derivadas de taxa nulas. O momento não foi restaurador nos dois cenários. A deriva das janelas foi usada apenas para sensibilidade. O controle não qualifica voo tridimensional nem o desempenho de um planador impresso.

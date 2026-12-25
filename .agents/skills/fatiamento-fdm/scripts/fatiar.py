@@ -50,7 +50,8 @@ def perfil(tipo, nome, cadeia=()):
     return resolvido
 
 
-def fatiar(stl, pasta, perfis, mesa):
+def fatiar(stl, pasta, perfis, mesa, *, organizar=True):
+    pasta = pasta.resolve()
     modelos = [stl] if isinstance(stl, Path) else stl
     if not modelos or any(m.suffix.lower() != ".stl" or not m.is_file() for m in modelos):
         raise ValueError("Indique um STL local existente.")
@@ -72,7 +73,7 @@ def fatiar(stl, pasta, perfis, mesa):
             env.update(LD_LIBRARY_PATH=str(APP/"bin"), LC_ALL="C")
         subprocess.run([APP/BIN, "--datadir", home,
                         "--load-settings", "machine.json;process.json",
-                        "--load-filaments", "filament.json", "--arrange", "1",
+                        "--load-filaments", "filament.json", "--arrange", "1" if organizar else "0",
                         "--slice", "0", "--outputdir", saida,
                         "--curr-bed-type", mesa, *entradas],
                        cwd=pasta, env=env, check=True,
@@ -81,9 +82,15 @@ def fatiar(stl, pasta, perfis, mesa):
     placas = rel["sliced_plates"]
     if rel["return_code"] != 0 or not placas or len({p["id"] for p in placas}) != len(placas):
         raise ValueError("O Studio não confirmou todas as mesas.")
-    nomes = [o["name"] for placa in placas for o in placa["objects"]]
-    if sorted(nomes) != sorted(m.name for m in entradas):
-        raise ValueError("Objetos diferentes do conjunto solicitado.")
+    if organizar:
+        nomes = [o["name"] for placa in placas for o in placa["objects"]]
+        if sorted(nomes) != sorted(m.name for m in entradas):
+            raise ValueError("Objetos diferentes do conjunto solicitado.")
+    else:
+        from mesa import conferir
+        if len(placas)!=1:
+            raise ValueError("O arranjo manual requer uma mesa")
+        desvios = conferir(entradas,saida/f"plate_{placas[0]['id']}.gcode")
     massas = [sum(f["total_used_g"] for f in p["filaments"]) for p in placas]
     tempos = [p["total_predication"] for p in placas]
     if any(not 0 < v < float("inf") for v in massas + tempos):
@@ -96,6 +103,8 @@ def fatiar(stl, pasta, perfis, mesa):
     else:
         resumo = dict(pecas=itens, mesas=len(placas))
         aviso = [p["warning_message"] for p in placas if p.get("warning_message")]
+    if not organizar:
+        resumo["desvios_xy_mm"] = desvios
     resumo.update(perfis=perfis, mesa=mesa, tempo_estimado_s=sum(tempos),
                   consumo_estimado_g=sum(massas), aviso=aviso,
                   versao=(plistlib.loads((APP/"Info.plist").read_bytes())["CFBundleShortVersionString"]
