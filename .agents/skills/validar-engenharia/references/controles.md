@@ -19,3 +19,7 @@ Mak, Marquet e Lesshafft, [Resolvent Analysis for Aerofoil Response to Optimal G
 O [caso de controle](../../fluidos-cfd/scripts/secao.py) no Mac obteve CD de 0,12024 com 96 × 40 células, passo 0,005 e tempo 8. Com 128 × 52, passo 0,004 e tempo 10 obteve 0,11992, cerca de 0,29% acima de 0,11957. A deriva da última janela no caso fino foi de 0,000082 em CD. Os três parâmetros mudaram juntos. Isto não estabelece convergência isolada de cada parâmetro.
 
 Para Reynolds 900 e 1100 foram calculadas incidências de −4°, 0° e +4°. A 900 e +4° o método de vórtices da linha média deu CL 0,438 e o viscoso 0,206. Não use o primeiro para estimar arrasto viscoso. A grade foi propagada em dois cenários sintéticos curtos com CG a 31% da corda e derivadas de taxa nulas. O momento não foi restaurador nos dois cenários. A deriva das janelas foi usada apenas para sensibilidade. O controle não qualifica voo tridimensional nem o desempenho de um planador impresso.
+
+## Integração com o uso
+
+Para aeronave completa consulte [reprodução tridimensional](../../fluidos-cfd/references/aeronave.md). Para uma peça carregada use [mecanismo, propriedades e carga](../../estruturas-fem/references/pecas-fdm.md). Confira a [mesma revisão na fabricação e na análise](../../planejar-ensaios/references/investigacao.md#funcao). A repetição de um histórico mede fidelidade ao procedimento anterior. Qualificação experimental exige dados independentes na faixa relevante.

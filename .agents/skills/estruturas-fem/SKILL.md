@@ -1,9 +1,11 @@
 ---
 name: estruturas-fem
-description: Analisar rigidez, tensões, flambagem, cargas e deformações por elementos finitos ou mecânica dos sólidos em peças impressas. Inclui verificar vínculos e equilíbrio.
+description: Analisar rigidez, tensões, deformações, torção, pressão, cisalhamento, pulsos, condução térmica e condições de falha por elementos finitos ou mecânica dos sólidos em peças impressas. Inclui verificar vínculos e equilíbrio.
 ---
 
 # Análise estrutural
+
+Para localizar limites, falhas e causas e testar correções, aplique o [ciclo de análise e redesenho](../planejar-ensaios/references/investigacao.md#funcao). Compare todas as alternativas com seus efeitos no uso e na fabricação. Aproveite os casos existentes e execute apenas as comparações que faltarem para fundamentar a proposta.
 
 Para “aguenta?” sem desenho ou dados suficientes, explique a limitação e pergunte primeiro pela informação que muda a análise, como onde a peça se apoia. Se a pessoa estiver começando, avance uma pergunta por vez. Não declare uma carga segura com base no aspecto da peça ou apenas na ficha do material.
 

@@ -44,6 +44,12 @@ T. D. Harpool et al., 2021. [Evaluation of the Infill Design on the Tensile Resp
 
 Compare o desenho interno, a massa efetiva e a orientação em relação ao esforço. O ensaio de tração de corpos ASTM D638 não reproduz a flexão de uma tampa ou a concentração de tensão numa abertura. Verifique o caminho da carga e as seções críticas da própria peça.
 
+### F8 • Flexão, seção crítica e posição da nervura
+
+D. Roylance, [Mechanics of Materials, seção 4.3, Beam Displacements](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/04%253A_Bending/4.03%253A_Beam_Displacements). Trecho consultado sobre relação entre momento, curvatura e rigidez EI.
+
+Em balanço com pressão distribuída uniforme, o momento cresce na direção do engaste. Compare o segundo momento de área da seção nessa região e na abertura. A hipótese é que levar o reforço até o apoio reduza a flexão. Teste no mesmo perfil e com as mesmas cargas, depois verifique a sensibilidade ao perfil. A teoria de vigas orienta a hipótese. Para placas, anisotropia, furos e nervuras excêntricas confira a distribuição de rigidez e a convergência no modelo aplicável. Não derive uma resistência à ruptura da rigidez.
+
 ## Métodos numéricos, experimentos e incerteza
 
 ### N1 • Erro de discretização
@@ -103,3 +109,11 @@ J. McArthur, 2008. [Aerodynamics of Wings at Low Reynolds Numbers: Boundary Laye
 Zhang et al., 2020. [Aerodynamic Characteristics of Different Airfoils under Varied Turbulence Intensities at Low Reynolds Numbers](https://doi.org/10.3390/app10051706). *Applied Sciences*. Método e comparação numérica consultados, seções 2 a 4. [Texto local](artigos/A9.xml).
 
 O estudo confronta cálculos com dados de referência e varia a turbulência incidente. Se o desempenho mudar com a velocidade, confira Reynolds, transição, intensidade turbulenta e condições do experimento. A análise de perfil não inclui automaticamente rugosidade da impressão ou efeitos de ponta.
+
+## Fontes para modelos estruturais e térmicos
+
+- [Bower, Applied Mechanics of Solids, seção 8.1](https://solidmechanics.org/Text/Chapter8_1/Chapter8_1.php). Formulação de elasticidade por elementos finitos, cargas superficiais e vínculos. Trechos consultados. Apoia a modelagem do equilíbrio. A resistência de interfaces impressas requer dados específicos.
+- [OpenSees, Newmark Integrator](https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/integrator/Newmark.html). Documentação do integrador. Aceleração média com gamma 0,5 e beta 0,25. A verificação do passo continua necessária. A lei de contato é uma entrada física separada.
+- [MIT, transferência de calor por condução](https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/87d9f4544b7fd64a77201382500d057c_10_part3.pdf#page=12). Referência para resistências em série e condução unidimensional. Consulte a condutividade da fabricação específica.
+
+Aplicação e limites em [estruturas impressas](../../estruturas-fem/references/pecas-fdm.md).

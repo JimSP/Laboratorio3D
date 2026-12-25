@@ -5,6 +5,8 @@ description: Investigar divergências de métodos, confrontar previsões com lit
 
 # Verificação e validação
 
+Para localizar limites, falhas e causas e testar correções, aplique o [ciclo de análise e redesenho](../planejar-ensaios/references/investigacao.md#funcao). Compare todas as alternativas com seus efeitos no uso e na fabricação. Aproveite os casos existentes e execute apenas as comparações que faltarem para fundamentar a proposta.
+
 Separe verificação da implementação, erro de discretização, adequação do modelo físico e comparação experimental. Identifique que evidência sustenta cada conclusão. Para métodos divergentes, alinhe primeiro unidades, sinais, condições de contorno, referência e grandeza observada. Isole uma diferença por vez num caso com solução conhecida ou benchmark independente.
 
 Quando a decisão depender de literatura, busque a fonte primária e registre DOI ou URL, seção, condições, faixa de aplicação e o que foi reproduzido. Compare grandezas com definição e resolução compatíveis. Se a diferença não for resolvida, aplique o [diagnóstico de impasses](../planejar-ensaios/references/investigacao.md). Execute o próximo controle discriminante, avalie uma solução e relate a sensibilidade da escolha. Consulte o [índice de pesquisa](references/indice.md) para localizar outras fontes por tema.

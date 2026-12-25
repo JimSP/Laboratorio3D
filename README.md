@@ -49,6 +49,8 @@ Comece com o que você sabe. Se já tiver um arquivo, anexe-o à conversa ou col
 
 Você pode começar pelo problema. Por exemplo, “a peça demora demais e fica fraca perto do encaixe”. O assistente procura a causa, consulta [artigos técnicos disponíveis offline](.agents/skills/validar-engenharia/references/artigos.md), compara soluções e explica qual delas recomenda. Veja [como ele investigou uma peça de exemplo](docs/atendimento.md).
 
+Ao pedir uma melhoria, diga para que serve a peça. O assistente investiga o que pode comprometer o uso, compara as alternativas e propõe um redesenho. A comparação reúne o efeito na função, o tempo de máquina, o material e os custos conhecidos. Veja [exemplos, evidências e limites](docs/cobertura.md#c1).
+
 Cada projeto guarda seus próprios arquivos. O laboratório compartilha as ferramentas e as [referências de engenharia](.agents/skills/validar-engenharia/references/biblioteca.md). Uma simulação ajuda a comparar alternativas e tem limites. Em aplicações que envolvem segurança, é preciso confirmar as condições reais de uso.
 
 <details>

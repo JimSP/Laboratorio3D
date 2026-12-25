@@ -1,0 +1,167 @@
+from pathlib import Path
+import json
+import numpy as np
+import pytest
+from laboratorio3d import aeronave, planeio, estrutura, campanha
+
+
+def test_cargas_e_respostas():
+    x = np.array([[0.0, 0, 0], [10.0, 0, 0], [10.0, 2.0, 0], [0.0, 2.0, 0]])
+    paineis = [([0, 1, 2, 3], 1.0, "a")]
+    f, m = estrutura.distribuir(x, paineis, pressao_MPa=0.1, densidade_g_cm3=1.24)
+    assert sum(m.values()) == pytest.approx(0.0248)
+    assert sum(f.values())[2] == pytest.approx(2 - 0.0248 * 0.00980665)
+    tau = estrutura.binario(x, range(4), [5, 0, 0])
+    assert np.allclose(sum(tau.values()), 0)
+    assert np.allclose(np.cross(x, list(tau.values())).sum(0), [5, 0, 0])
+    args = (
+        x,
+        paineis,
+        {0: [1] * 6, 3: [1] * 6},
+        {1: [1.0, 0, 0], 2: [1.0, 0, 0]},
+        {"a": (1000.0, 0.0)},
+    )
+    r = estrutura.cascas(*args)
+    assert r["tracao_MPa"] == pytest.approx(1, rel=1e-4)
+    assert r["cisalhamento_MPa"] < 1e-6
+    hist = estrutura.cascas(*args, pulso=(1e-6, [0.0, 1.0, 0.0, 0.0], m))["historico"]
+    assert np.allclose([h["fator"] for h in hist], [1, 0, 0], atol=1e-10)
+    assert hist[-1]["max_mm"] > 0 and hist[0]["tracao_MPa"] > 0
+    t = estrutura.conducao([(1, 0.2), (2, 0.4)], 100, 20)
+    assert t["resistencia_K_W"] == pytest.approx(100)
+    assert t["fluxo_W"] == pytest.approx(0.2)
+
+
+def test_efeitos(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    vs = {
+        "a": dict(forma=1, perfil=1),
+        "b": dict(forma=1, perfil=2),
+        "c": dict(forma=2, perfil=2),
+    }
+
+    def motor(c, v, p):
+        return dict(tempo=10 - v["perfil"], flecha=v["forma"] * v["perfil"])
+
+    r = campanha.decidir(
+        "resultados/c",
+        {"uso": 1},
+        vs,
+        "a",
+        "v",
+        motor,
+        "tempo",
+        {"flecha": (0, 1)},
+        False,
+    )["cenarios"]["uso"]
+    assert set(r["respostas"]) == set(vs)
+    assert r["efeitos"]["variacao"]["c"] == dict(tempo=-1, flecha=3)
+    assert [p["fator"] for p in r["efeitos"]["pares"]] == ["perfil", "forma"]
+
+
+def test_grade_e_retomada(monkeypatch, tmp_path):
+    import trimesh, subprocess
+
+    monkeypatch.chdir(tmp_path)
+    solido = trimesh.creation.box([10, 8, 4])
+    grades = {k: aeronave.grade(solido, h, 20) for k, h in (("m", 2), ("f", 1))}
+    for k, (p, s) in grades.items():
+        assert s.sum() == (20 if k == "m" else 160)
+        assert (p[:, 0, :, 1] == 0).all()
+    eventos = []
+
+    def motor(destino, *args, velocidade, alfa, **kw):
+        eventos.append(1)
+        destino.mkdir()
+        r = dict(
+            imagem="teste",
+            V=velocidade,
+            alpha=alfa,
+            CL=0.05 * alfa,
+            CD=0.08,
+            Cm=0.06 - 0.01 * alfa,
+            drift_CL=0.0,
+            drift_CD=0.0,
+            drift_Cm=0.0,
+        )
+        (destino / "coeficientes.json").write_text(json.dumps(r))
+        return r
+
+    monkeypatch.setattr(subprocess, "check_output", lambda *a, **k: "teste")
+    monkeypatch.setattr(aeronave, "calcular", motor)
+    params = dict(referencia=(0.04, 0.0), area=0.005, corda=0.032)
+    for i in range(2):
+        rows = planeio.obter_polar("resultados/serie", grades, **params)
+        if i == 0:
+            next(Path("resultados/serie").rglob("coeficientes.json")).write_text(
+                "incompleto"
+            )
+    assert len(eventos) == 23
+    p = dict(id="neutro", xc=0.04, zc=0.0, m=0.01, I=0.00003)
+    assert np.allclose(
+        planeio.curva(rows, "m", p, (0.04, 0), 0.032)(10, 6), [0.3, 0.08, 0]
+    )
+    with pytest.raises(ValueError):
+        planeio.curva(rows[:-1], "m", p, (0.04, 0), 0.032)
+    voos, eq = planeio.campanha(
+        p, rows, **params, derivadas=(0.1, -0.3), velocidades=[8]
+    )
+    assert len(voos) == 24 and len(eq) >= 16 and all(v["tempo"] > 0 for v in voos)
+
+
+def test_limites_sem_extrapolar():
+    f = campanha.localizar_limites
+    r = f(
+        {0: 0, 2: 4, 4: 0},
+        lambda x: 4 - (x - 2) ** 2,
+        criterio=2,
+        resolucao=0.1,
+        orcamento=12,
+    )
+    assert len(r["transicoes"]) == 2
+    for v, raiz in zip(r["transicoes"], [2 - 2**0.5, 2 + 2**0.5]):
+        assert v["resolvida"] and v["inicio"] < raiz < v["fim"]
+    z = f(
+        {0: 0, 1: 1}, lambda x: float("nan"), criterio=0.5, resolucao=0.1, orcamento=3
+    )
+    assert z["falhas"] and not z["transicoes"]
+    assert not f({0: 0, 1: 1}, lambda x: 1 / 0, criterio=2, resolucao=0.1, orcamento=2)[
+        "falhas"
+    ]
+
+
+def test_decompor_arrasto_e_regime(tmp_path):
+    p = tmp_path / "postProcessing/loads/0"
+    p.mkdir(parents=True)
+    (tmp_path / "controle.json").write_text(
+        json.dumps(
+            dict(
+                velocidade=10.0,
+                rho=1.0,
+                area=2.0,
+                corda=0.1,
+                alfa=0.0,
+                nu=1e-5,
+                janela=2,
+                iteracoes=4,
+            )
+        )
+    )
+    (tmp_path / "00-checkMesh.log").write_text("Mesh OK.")
+    (tmp_path / "01-simpleFoam.log").write_text(
+        "imagem\n"
+        + "".join(
+            f"Solving for {k}, Initial residual = 0.0001,\n"
+            for k in ("Ux", "Uy", "Uz", "p")
+        )
+        + "sum local = 0,\nEnd"
+    )
+    for nome in ("force", "moment"):
+        (p / (nome + ".dat")).write_text(
+            "".join(f"{i} (5 1 3) (4 1 3) (1 0 0)\n" for i in range(1, 5))
+        )
+    r = aeronave.ler(tmp_path)
+    assert r["Re"] == pytest.approx(100000)
+    assert r["CDpressao"] == pytest.approx(0.08)
+    assert r["CDfriction"] == pytest.approx(0.02)
+    assert r["Cm"] == pytest.approx(0.2)

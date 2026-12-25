@@ -5,6 +5,8 @@ description: Conduzir pedidos abertos de criação, diagnóstico ou otimização
 
 # Planejamento de ensaios
 
+Para localizar limites, falhas e causas e testar correções, aplique o [ciclo de análise e redesenho](../planejar-ensaios/references/investigacao.md#funcao). Compare todas as alternativas com seus efeitos no uso e na fabricação. Aproveite os casos existentes e execute apenas as comparações que faltarem para fundamentar a proposta.
+
 Para decisões, aplique o [método de investigação](references/investigacao.md) ao problema concreto.
 
 Defina a pergunta, o objetivo, as restrições declaradas e a comparação que mudaria a decisão. Trate variáveis observadas separadamente das que o usuário deseja otimizar. Se faltar um limite, informe a curva ou a sensibilidade que os dados permitem.

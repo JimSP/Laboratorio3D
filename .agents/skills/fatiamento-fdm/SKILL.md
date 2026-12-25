@@ -5,6 +5,8 @@ description: Fatiar localmente, comparar perfis e G-code, estimar tempo, consumo
 
 # Fatiamento FDM
 
+Para localizar limites, falhas e causas e testar correções, aplique o [ciclo de análise e redesenho](../planejar-ensaios/references/investigacao.md#funcao). Compare todas as alternativas com seus efeitos no uso e na fabricação. Aproveite os casos existentes e execute apenas as comparações que faltarem para fundamentar a proposta.
+
 Entregue tempo total aproximado e gramas por peça ou conjunto na conversa. Para comparar, mostre uma tabela curta e diga quanto se ganha ou perde. Mantenha o JSON e os registros técnicos internos. Se faltar o modelo da impressora e o pedido for sobre uma peça real, interrompa antes de escolher um perfil e pergunte qual nome aparece na impressora. Não presuma que a máquina é a do exemplo. Se a pessoa ainda não escolheu uma, ofereça uma comparação de referência identificada como tal. Nunca use o perfil do exemplo como se fosse dela.
 
 Escolha máquina, bico, placa, material, processo e orientação conforme o projeto. Para estimar STLs em mm com perfis de fábrica BBL, use este exemplo de sintaxe com os nomes adequados ao caso

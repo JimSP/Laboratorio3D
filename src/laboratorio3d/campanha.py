@@ -153,6 +153,8 @@ def decidir(destino, cenarios, variantes, referencia, versao, motor, objetivo, l
                 ordem = sorted(bons,key=bons.get,reverse=maior)
                 vencedores = [] if ausentes else [k for k in ordem if bons[k]==bons[ordem[0]]]
                 comparacao[nome] = dict(respostas=respostas,fora=violacoes,ausentes=ausentes,
+                                         efeitos=efeitos(respostas,variantes,referencia),
+                                         motivos={k:casos[k].get("motivo","medida ausente") for k in ausentes},
                                          vencedores=vencedores,ordem_viavel=ordem)
             r = dict(estado="parcial" if any(v["ausentes"] for v in comparacao.values()) else "concluido",
                      objetivo=objetivo,limites=limites,maior=maior,cenarios=comparacao)
@@ -161,3 +163,62 @@ def decidir(destino, cenarios, variantes, referencia, versao, motor, objetivo, l
         except BaseException:
             gravar(alvo,dict(estado="interrompido"))
             raise
+
+
+def efeitos(respostas, variantes, referencia):
+    """Diferenças na unidade de cada medida. Inclui opções fora de limites declarados."""
+    def delta(a, b):
+        return {k: v-respostas[a][k] for k,v in respostas[b].items() if k in respostas[a]}
+
+    relativos = {k: delta(referencia,k) for k in respostas} if referencia in respostas else {}
+    pares = []
+    # Agrupar pelo restante das entradas evita cruzar variantes sem fatores comuns.
+    grupos = {}
+    for nome in respostas:
+        dados = variantes[nome]
+        if not isinstance(dados,dict):
+            continue
+        for fator in dados:
+            chave = (fator,serializar({k:v for k,v in dados.items() if k!=fator}))
+            iguais = grupos.setdefault(chave,[])
+            for anterior in iguais:
+                if variantes[anterior][fator]!=dados[fator]:
+                    pares.append(dict(fator=fator,de=anterior,para=nome,delta=delta(anterior,nome)))
+            iguais.append(nome)
+    return dict(referencia=referencia,variacao=relativos,pares=pares)
+
+
+def localizar_limites(amostras, medir, *, criterio, resolucao, orcamento):
+    """Refina inversões de sinal de resposta menos critério. Reusa as medidas fornecidas."""
+    dados = {float(x):float(y) for x,y in amostras.items()}
+    if (len(dados)<2 or not all(math.isfinite(v) for v in (*dados,*dados.values(),criterio,resolucao))
+            or not resolucao>0 or type(orcamento)!=int or orcamento<0):
+        raise ValueError("Confira amostras, critério, resolução e orçamento")
+    def intervalos():
+        xs = sorted(dados)
+        return [(a,b) for a,b in zip(xs,xs[1:]) if a not in falhas and b not in falhas
+                and (dados[a]<criterio<dados[b] or dados[b]<criterio<dados[a])]
+    falhas = {}
+    novas = []
+    for _ in range(orcamento):
+        pares = [(b-a,a,b) for a,b in intervalos() if b-a>resolucao]
+        if not pares:
+            break
+        _,a,b = max(pares)
+        x = a/2+b/2
+        if not a<x<b:
+            break
+        try:
+            y = float(medir(x))
+            if not math.isfinite(y):
+                raise ValueError("Resposta não finita")
+        except Exception as exc:
+            falhas[x] = str(exc)
+            dados[x] = None
+            continue
+        dados[x] = y
+        novas.append(x)
+    return dict(criterio=criterio,amostras=dict(sorted(dados.items())),novas=novas,
+                coincidencias=[x for x,v in dados.items() if v==criterio],
+                transicoes=[dict(inicio=a,fim=b,resolvida=b-a<=resolucao) for a,b in intervalos()],
+                falhas=falhas)

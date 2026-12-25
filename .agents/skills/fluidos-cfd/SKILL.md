@@ -5,6 +5,8 @@ description: Simular escoamento interno ou externo, pressão, vazão e forças a
 
 # Dinâmica dos fluidos
 
+Para localizar limites, falhas e causas e testar correções, aplique o [ciclo de análise e redesenho](../planejar-ensaios/references/investigacao.md#funcao). Compare todas as alternativas com seus efeitos no uso e na fabricação. Aproveite os casos existentes e execute apenas as comparações que faltarem para fundamentar a proposta. Para aeronaves completas, use o [fluxo tridimensional](references/aeronave.md) com geometria, forças, momento, propriedades da peça e trajetória.
+
 Parta de um caso local com geometria em metros, fluido, regime, eixos, área e comprimento de referência declarados. Estime os números adimensionais pertinentes. Justifique o solver, o tratamento de parede, a transição e as condições de contorno para a faixa investigada.
 
 Para lotes, execute o coordenador localmente com ./python-lab e use subprocess.run para chamar o Docker por caso. NumPy, SciPy e a leitura dos resultados ficam no host. O contêiner fornece as ferramentas do OpenFOAM. Reutilize a imagem disponível. Para cada execução monte somente a cópia de trabalho do caso. Exemplo para verificar uma malha já gerada
