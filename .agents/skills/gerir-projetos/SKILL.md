@@ -9,6 +9,8 @@ Assuma o planejamento e a manutenção dos cartões. Para perguntas pontuais res
 
 Para trabalhar nos arquivos da peça, aplique [controle de versões](references/versoes.md) ao iniciar e ao conferir a entrega.
 
+Ao planejar uma peça inclua o [relatório visual](../planejar-ensaios/references/visual.md) nos critérios. Vincule o relatório conferido ao cartão. A revisão final detecta modelos sem laudo ou com entradas alteradas. Para uma recomendação de fabricação execute também a conferência do candidato.
+
 ## Comando no escopo ativo
 
 Na raiz do laboratório use `.venv/bin/python -I .agents/skills/gerir-projetos/scripts/gerir.py`. Na pasta da peça use `./python-lab .agents/skills/gerir-projetos/scripts/gerir.py`. Os exemplos mostram os argumentos finais. Execute o comando completo em cada ação.

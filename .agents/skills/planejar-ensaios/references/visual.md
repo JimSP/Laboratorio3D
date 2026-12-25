@@ -1,0 +1,85 @@
+# Entrega visual de uma peça ou ensaio
+
+Assuma a preparação do relatório e mostre a imagem diretamente na conversa junto com o link do HTML. Use linguagem cotidiana. A pessoa recebe a conclusão, a comparação e a imagem. O assistente prepara as entradas técnicas.
+
+1. Antes de editar, registre em ensaios o uso, quais faces encostam, o que passa pelos vãos, a posição de cada referência e de onde veio a medida. Use a peça receptora, o desenho cotado ou a revisão aceita. Fixe essas referências para todas as variantes. Meça a revisão original. Se uma medida vier de um pressuposto, identifique-a como hipótese e investigue sua sensibilidade.
+2. Crie variantes com nomes distintos. Verifique o sólido exportado em mm e a montagem no mesmo referencial. Confira o caminho de inserção com as poses de geometria.interferencia. Confira paredes, apoios, curso, bordas, folgas, eixos e tolerâncias nos extremos. Procure a forma de falha mais provável, simule e confira o mesmo ponto no fatiamento. Corrija e repita o trecho que mudou.
+3. Guarde as previsões e medições separadas. Para cada ensaio apresente no mínimo uma ilustração com escala e legenda, condição de contorno, dados com unidades e efeito sobre a função. Exemplos incluem carga e deformação, distribuição térmica, plano de escoamento e forças, seção da ponte e apoios ou custo e quantidade. Use os resultados completos por cenário para as curvas. Um valor isolado pede uma tabela. O painel traz também o perfil geométrico ou a passagem por camada.
+4. Escreva ensaios/entrega.json seguindo o exemplo abaixo. Use uma cópia do STL de fabricação na orientação real para cada revisão, incluindo projetos 3MF ou STEP. Estimativas geradas por fatiar.py contêm assinaturas do STL e do G-code. Informe o candidato pelo caminho exato. Guarde as verificações pendentes explicitamente. Compare as diferenças com os requisitos, corrija o que falhou e gere o relatório de novo.
+5. Execute `./python-lab .agents/skills/planejar-ensaios/scripts/relatorio.py --gerar ensaios/entrega.json`. Abra a imagem e confira a tabela, as unidades, as legendas e o sentido da recomendação. Use `--conferir` para revisar as assinaturas. Vincule resultados/entrega/relatorio.html ao cartão. Ao responder, inclua resultados/entrega/painel.png, o link para o relatório e um resumo dos números decisivos. Preserve versões anteriores copiando a pasta de entrega em uma pasta numerada antes de uma nova análise.
+6. Antes de recomendar fabricação ou enviar à impressora execute o mesmo script com `--fabricar modelos/fixo.stl` para o candidato real. A verificação exige o candidato, o fatiamento correspondente, critérios verificados, arquivos atuais e pendências resolvidas. Um diagnóstico visual pode ser entregue enquanto uma opção precisa de correção. O resultado confere apenas os critérios declarados. Avalie os requisitos específicos do uso e a autorização de envio separadamente.
+
+## Exemplo interno
+
+O suporte original usa a distância entre centros como referência. O gabarito de 5 mm e a tolerância digital de 0,01 mm são ilustrativos.
+
+```json
+{
+  "titulo": "Suporte  •  Os quatro parafusos ainda encaixam?",
+  "objetivo": "Manter os quatro centros da base original a 78 × 22 mm e comparar o tempo e o consumo. Neste exemplo, o gabarito de passagem mede 5 mm.",
+  "origem": "Suporte de demonstração. A medida de referência vem do STL de 100 mm. A tolerância de 0,01 mm verifica a geometria digital. A passagem de 5 mm é um gabarito ilustrativo.",
+  "criterios": [
+    {
+      "tipo": "furos",
+      "nome": "Quatro fixações",
+      "z": 3,
+      "diametro": 6,
+      "tolerancia": 0.01,
+      "centros": [
+        [
+          -39,
+          -11
+        ],
+        [
+          39,
+          -11
+        ],
+        [
+          -39,
+          11
+        ],
+        [
+          39,
+          11
+        ]
+      ],
+      "passagem": 5,
+      "intervalo_z": [
+        0,
+        8
+      ],
+      "translacao_xy": [
+        165,
+        160
+      ]
+    }
+  ],
+  "variantes": [
+    {
+      "nome": "Original  ·  100 mm",
+      "stl": "modelos/s-100.stl",
+      "estimativa": "resultados/ver-s-100/estimativa.json"
+    },
+    {
+      "nome": "Reduzido  ·  90 mm",
+      "stl": "modelos/s-90.stl",
+      "estimativa": "resultados/ver-s-90/estimativa.json"
+    },
+    {
+      "nome": "Corrigido  ·  96 mm",
+      "stl": "modelos/fixo.stl",
+      "estimativa": "resultados/ver-fixo/estimativa.json"
+    }
+  ],
+  "candidato": "modelos/fixo.stl",
+  "conclusao": "A base de 90 mm desloca cada furo 5 mm para dentro. A de 96 mm mantém os furos nas posições originais. Poupa cerca de 0,60 g e 54 segundos por peça.",
+  "acao": "Preserve a distância entre os furos ao mudar a largura. Para uso sob carga, confira também a borda dos rebaixos e a resistência da fixação.",
+  "pendencias": [
+    "O exemplo verifica encaixe nominal e fatiamento. Para decidir sobre carga, faltam as condições de uso."
+  ]
+}
+```
+
+Cada critério exige nome e tipo. Para dimensao use eixo X, Y ou Z e intervalo [mínimo, máximo]. Para livre ou material indique caixa [[x,y,z],[X,Y,Z]] que deve ficar vazia ou inteiramente preenchida no sólido nominal. Para furos informe todos os centros na seção horizontal indicada e diâmetro comum. A passagem considera todas as linhas depositadas no intervalo Z, inclusive suportes, em mesa com uma peça sem rotação e apenas translação XY. Um furo em outro eixo exige outra orientação ou um controle específico do projeto. Verifique se o modelo cobre toda a face necessária e declare regiões de material ao redor do furo. O limite de posição da mesa usado pelo leitor serve para reconhecer o alinhamento global. A tolerância funcional vem do projeto.
+
+Para outros ensaios inclua uma lista ensaios. Cada item contém nome, stl, metodo, efeito, ilustracao (PNG do teste), dados (arquivo de resultados), x e y (títulos com unidades). O arquivo de resultados contém stl_sha256 e pontos, uma lista de pares numéricos na ordem do ensaio. Inclua limites [mínimo, máximo] para verificar todos os valores de Y quando a faixa for um requisito. Inclua no texto a carga, a origem das propriedades e o significado do ganho observado. Registre critérios específicos adicionais e seus resultados com o cartão.

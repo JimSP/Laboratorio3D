@@ -6,6 +6,14 @@ Imagine uma caixa que precisa carregar 1 kg de objetos. O fundo cede quando voc�
 
 Quando uma alça falha, por exemplo, o assistente verifica em que camada o vão começa a fechar e como a carga chega às paredes. Isso ajuda a escolher entre mudar o caminho de impressão e reforçar a peça. [Como o assistente escolhe as ferramentas e os testes](.agents/skills/planejar-ensaios/references/ferramentas.md).
 
+## O que você recebe
+
+Em cada entrega de peça, o assistente mostra um painel e entrega um relatório que abre no navegador. As imagens mostram a montagem, as curvas localizam o problema e a tabela compara as opções. No exemplo abaixo, encurtar a base deslocou os furos. A terceira versão recuperou o encaixe e manteve parte da economia.
+
+![Comparação do suporte com a furação original, deslocada e corrigida](docs/encaixe.png)
+
+[Como a revisão é feita](.agents/skills/planejar-ensaios/references/visual.md) · [Verificações disponíveis](docs/cobertura.md)
+
 ## Instalar o plugin no Codex
 
 Use **macOS 15 ou posterior com chip Apple** ou **Ubuntu 24.04 x86-64**. A primeira instalação precisa de internet. Mantenha a pasta do laboratório em um local permanente, pois ela contém as ferramentas que o plugin usa.

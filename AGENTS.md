@@ -79,3 +79,7 @@ Antes de entregar, faça uma revisão de pertinência. A última frase deve cump
 Ao editar, confira o estado inicial e final conforme [.agents/skills/gerir-projetos/references/versoes.md](.agents/skills/gerir-projetos/references/versoes.md). Use Jujutsu onde houver `.jj` e Git nos demais repositórios.
 
 Ao investigar código, dependências ou APIs, siga a skill contexto-tecnico do plugin ou a cópia em plugins/laboratorio3d/skills/contexto-tecnico/SKILL.md na raiz.
+
+## Entrega da peça e dos ensaios
+
+Inclua sempre imagem do modelo, região testada, curvas com unidades, comparação por alternativa e conclusão em linguagem comum. Use o guia visual em .agents/skills/planejar-ensaios/references/visual.md. Fixe os requisitos da montagem antes de variar parâmetros, confirme a mesma revisão no sólido e no fatiamento e corrija incompatibilidades. Mostre o painel na conversa e entregue o HTML. Para recomendar impressão valide o candidato com relatorio.py --fabricar. Aplique o formato ao entregar resultados e responda dúvidas pontuais diretamente.

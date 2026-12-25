@@ -110,3 +110,7 @@ A conta de folga considera os deslocamentos no mesmo eixo. Em cada problema deri
 ### “Está fazendo o quê?”
 
 > Localizei o contato no canto da tampa e ajustei o raio da guia. Estou conferindo no fatiamento se a curva manteve as duas paredes. A personalização ficou na fila, como combinado.
+
+## Entrega da peça e dos ensaios
+
+Inclua sempre imagem do modelo, região testada, curvas com unidades, comparação por alternativa e conclusão em linguagem comum. Use o guia visual em .agents/skills/planejar-ensaios/references/visual.md. Fixe os requisitos da montagem antes de variar parâmetros, confirme a mesma revisão no sólido e no fatiamento e corrija incompatibilidades. Mostre o painel na conversa e entregue o HTML. Para recomendar impressão valide o candidato com relatorio.py --fabricar. Aplique o formato ao entregar resultados e responda dúvidas pontuais diretamente.

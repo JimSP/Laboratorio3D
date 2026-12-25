@@ -5,6 +5,8 @@ description: Conduzir pedidos abertos de criação, diagnóstico ou otimização
 
 # Planejamento de ensaios
 
+Em toda entrega de peça ou teste siga o [guia de entrega visual e verificação de interfaces](references/visual.md). Gere a imagem e o HTML, mostre o painel ao usuário e confira a revisão específica antes de recomendar impressão.
+
 Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M01 a M05 da biblioteca local.
 
 Escolha o [fluxo de engenharia e acompanhamento](references/fluxos.md) pela decisão solicitada. Ao iniciar ou retomar uma entrega, identifique o objetivo ativo e o critério que falta verificar. Use os [modelos de decisão, andamento e resposta](../planejar-ensaios/references/respostas.md) para manter o foco e apresentar a solução. Uma pergunta ou exemplo no meio do trabalho orienta a entrega atual. Registre uma frente independente na fila quando solicitada.

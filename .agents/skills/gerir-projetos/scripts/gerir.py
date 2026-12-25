@@ -72,6 +72,13 @@ def revisar(d):
         faltam.append("sincronização")
     if d.get("aviso"):
         faltam.append(d["aviso"])
+    if Path.cwd().parent == LAB/"projetos":
+        import runpy
+        controle = runpy.run_path(str(LAB/"src/laboratorio3d/comprovante.py"))
+        if controle["modelos"]() or Path("resultados/entrega").exists():
+            erro = controle["verificar"]()
+            if erro:
+                faltam.append(erro)
     return faltam
 
 

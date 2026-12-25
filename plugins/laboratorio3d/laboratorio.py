@@ -202,8 +202,18 @@ def contexto():
     except ERROS:
         return
     if tipo == "Stop":
-        if dados.get("revisar") and not evento.get("stop_hook_active"):
+        pasta = projeto/"resultados/entrega"
+        painel = pasta/"painel.png"
+        relatorio = pasta/"relatorio.html"
+        modelos = projeto/"modelos"
+        falta_visual = (modelos.is_dir() and not modelos.is_symlink() and any(
+            not painel.is_file() or not relatorio.is_file() or
+            arq.stat().st_mtime_ns > min(painel.stat().st_mtime_ns,relatorio.stat().st_mtime_ns)
+            for arq in modelos.rglob("*") if arq.is_file() and not arq.is_symlink()
+            and arq.suffix.lower() in (".stl",".3mf",".scad",".step",".stp",".obj",".blend",".fcstd")))
+        if (dados.get("revisar") or falta_visual) and not evento.get("stop_hook_active"):
             print(json.dumps(dict(decision="block", reason=(
+                "Para entrega de peça, gere e mostre o painel e o relatório com planejar-ensaios. "
                 "Confira o registro desta entrega com a skill gerir-projetos. Execute revisar --final "
                 "para conclusão ou revisar para uma pausa. Retome o critério pendente que pertence ao pedido."))))
         else:
@@ -211,7 +221,10 @@ def contexto():
         return
     if tipo == "UserPromptSubmit":
         print("Para entregas em etapas use gerir-projetos, registre antes da execução, "
-              "retome a prioridade após dúvidas e confira a cobertura ao concluir.")
+              "retome a prioridade após dúvidas e confira a cobertura ao concluir. "
+              "Ao entregar uma peça ou ensaio use o guia visual de planejar-ensaios, "
+              "confira as interfaces e apresente painel, curvas, tabela e relatório. "
+              "Para recomendar impressão execute a revisão de fabricação da variante.")
     if dados:
         print(f"Ativas: {len(dados['ativa'])}. Abertas: {dados['abertas']}. Para depois: {dados['depois']}. "
               "Consulte retomar no escopo ativo." +
