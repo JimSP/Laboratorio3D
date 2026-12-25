@@ -45,7 +45,7 @@ O computador pode pedir senha de administrador ou aceite de termos. No Ubuntu, o
 
 Pode começar assim. Anexe uma foto, um desenho ou um arquivo STL ou 3MF se tiver. O Codex procura as medidas, identifica o que precisa encaixar e indica onde medir com uma régua quando necessário.
 
-**Você recebe um modelo para girar e um relatório visual.** O ambiente verifica os modelos e executa testes automáticos, como a simulação de paredes de bandejas retangulares. O assistente investiga o uso e compara as correções. As imagens mostram onde a peça encosta, as curvas mostram quanto ela cede e o orçamento mostra quanto custa cada escolha.
+**Você recebe um modelo para girar e um relatório visual.** Para cada modelo, o ambiente [simula esforços com seis posições de apoio](docs/ensaios.md#resistencia) e compara duas malhas para conferir o cálculo. O assistente investiga o uso e compara as correções. As imagens mostram onde a peça encosta, as curvas mostram quanto ela cede e o orçamento mostra quanto custa cada escolha.
 
 **Quer experimentar sem impressora?** Peça a demonstração do suporte no Codex, com a pasta principal aberta. O Laboratório cria a peça, compara três configurações no Bambu Studio e calcula um orçamento fictício. [Ver a demonstração](docs/ensaios.md#o-suporte-que-pode-ficar-pronto-17-minutos-antes)
 

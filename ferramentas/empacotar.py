@@ -14,7 +14,7 @@ NOMES = ("ferramentas/avaliar.py", "ferramentas/contexto.sh", "plugins/laborator
          "plugins/laboratorio3d/skills/conduzir-laboratorio/agents/openai.yaml",
          ".agents/skills/geometria-3d/assets/formas.svg", ".github/workflows/ubuntu.yml", ".gitignore", ".graphifyignore", ".python-version", "pyproject.toml",
          "uv.lock", "README.md", "docs/guia-tecnico.md",
-         "docs/ensaios.md", "docs/organizador.md", "docs/organizador.scad", "docs/parede.py", "docs/uso.py", "docs/conjunto.png",
+         "docs/varredura.png", "docs/ensaios.md", "docs/organizador.md", "docs/organizador.scad", "docs/parede.py", "docs/uso.py", "docs/conjunto.png",
          "docs/suporte-96.stl", "docs/suporte-medidas.jpg", "docs/paredes-e-consumo.png", "docs/preco-organizador.png",
          "docs/gaveta.jpg", "docs/camada.png", "docs/parede.png", "docs/trava.png", "docs/divisoria.png", "docs/suporte.png", "docs/encaixe.png", "docs/giro-porta.png", "docs/controles.png", "docs/atendimento.md", "docs/cobertura.md",
          "exemplo", "ferramentas/exemplo.py", "AGENTS.md", "setup.sh", "verificar.command",

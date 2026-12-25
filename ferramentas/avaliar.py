@@ -23,7 +23,7 @@ GRUPOS = [
     ("Montagem e cores","Transformações e integridade do 3MF em arquivos de controle. A consulta de equipamento é exercitada sem dispositivo.",
      "kit montagem_e_purga kit_perfil_exportado purga_nao_altera_macros_desconhecidas inspecao_sem_dispositivo lote_completo_e_duplicado"),
     ("Materiais e estrutura","Tração XY e Z, cascas, reações e respostas calculadas. Não equivale a um ensaio de ruptura em bancada.",
-     "tracao cascas_com_rotacao cargas_e_respostas distribuicao_da_secao"),
+     "tracao cascas_com_rotacao cargas_e_respostas distribuicao_da_secao barra_tridimensional bateria_exaustiva limite_refinado"),
     ("Fluidos e movimento","Cavidade real no OpenFOAM. Grade e retomada da polar usam um motor de controle. O caso tridimensional é conferido separadamente.",
      "openfoam grade_e_retomada secao decompor_arrasto_e_regime ordens_e_referencia metodos_compartilhados"),
     ("Campanhas","Reaproveitamento de resultados, restrições, empates, efeitos de parâmetros e procura de limites.",

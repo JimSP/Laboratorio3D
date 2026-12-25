@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import numpy as np
 
-from . import bandeja, campanha, estrutura
+from . import bandeja, bateria, campanha, estrutura
 from .comprovante import assinatura
 
 RAIZ = Path("resultados/fluxo")
@@ -14,7 +14,7 @@ FICHA = Path(__file__).resolve().parents[2]/"materiais/bambu-pla-basic-v3.json"
 FORCAS = [0,2.5,5,7.5,10,12.5,15]
 
 
-def grade(formas):
+def grade(formas,raiz):
     """Mesmas condições para todos os desenhos. Largura limitada pelo menor vão."""
     modulo = json.loads(FICHA.read_text())["mecanica"]["young_MPa"]
     ex,ez = (modulo[k]["valor"] for k in ("xy","z"))
@@ -29,7 +29,7 @@ def grade(formas):
         r = bandeja.simular(v["forma"],**c,ex=ex,ez=ez)
         campanha.gravar(pasta/"campos.json",r)
         return r["lateral"]
-    resumo = campanha.executar(RAIZ/"paredes",cenarios,variantes,next(iter(formas)),versao,motor)
+    resumo = campanha.executar(raiz/"paredes",cenarios,variantes,next(iter(formas)),versao,motor)
     return cenarios,resumo
 
 def secoes(m):
@@ -86,15 +86,15 @@ def explorar(formas,condicoes,medidas):
     return dict(guia=guia,retencao=retencao)
 
 
-def executar(casos,entrada):
+def executar(casos,entrada,*,raiz=RAIZ):
     """A lista de ensaios é construída a partir de cada sólido, antes do cálculo."""
     import fcntl
-    RAIZ.mkdir(exist_ok=True,parents=True)
-    if RAIZ.resolve()!=Path.cwd()/RAIZ:
+    raiz.mkdir(exist_ok=True,parents=True)
+    if raiz.resolve()!=Path.cwd()/raiz:
         raise ValueError("Use a pasta local do fluxo.")
-    with (RAIZ/".trava").open("a") as trava:
+    with (raiz/".trava").open("a") as trava:
         fcntl.flock(trava,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        estado = RAIZ/"estado.json"
+        estado = raiz/"estado.json"
         campanha.gravar(estado,dict(etapa="inventário"))
         plano,formas = {},{}
         for c in casos:
@@ -105,15 +105,19 @@ def executar(casos,entrada):
             forma = bandeja.reconhecer(c["m"])
             if forma:
                 formas[p] = forma
-        campanha.gravar(RAIZ/"plano.json",dict(modelos=plano,bandejas=formas))
-        entrada(RAIZ/"plano.json")
+        campanha.gravar(raiz/"plano.json",dict(modelos=plano,bandejas=formas))
+        entrada(raiz/"plano.json")
         saida = dict(etapa="concluída",previstos=len(formas)*len(FORCAS)*4,
                      concluidos=0,medidas={},condicoes={},contrastes=[],erros=[])
+        campanha.gravar(estado,dict(etapa="varredura dos sólidos"))
+        solidos = bateria.executar(raiz,casos,FICHA,entrada)
+        saida["solidos"] = solidos
+        saida["erros"].extend(solidos["erros"])
         if formas:
             campanha.gravar(estado,dict(etapa="cálculo",previstos=saida["previstos"]))
-            condicoes,r = grade(formas)
+            condicoes,r = grade(formas,raiz)
             saida["condicoes"] = condicoes
-            entrada(RAIZ/"paredes/resumo.json")
+            entrada(raiz/"paredes/resumo.json")
             medidas = saida["medidas"]
             for i in condicoes:
                 medidas[i] = {}
@@ -122,7 +126,7 @@ def executar(casos,entrada):
                     if caso["estado"]!="ok":
                         saida["erros"].append([i,nome,caso.get("motivo","Caso pendente")])
                         continue
-                    pasta = RAIZ/"paredes"/caso["id"]/caso["pasta"]
+                    pasta = raiz/"paredes"/caso["id"]/caso["pasta"]
                     campos = json.loads(entrada(pasta/"campos.json").read_text())
                     if set(campos)!={"lateral","abre","frente","sobe","tracao"} or not all(
                             math.isfinite(v) for v in campos.values()):
@@ -137,8 +141,10 @@ def executar(casos,entrada):
                     for linha in v["linhas"]:
                         if linha["estado"] in ("incompleta","refino_pendente"):
                             saida["erros"].append([k,linha["fixos"],linha["estado"]])
-                campanha.gravar(RAIZ/"limites.json",limites)
-                entrada(RAIZ/"limites.json")
+                campanha.gravar(raiz/"limites.json",limites)
+                entrada(raiz/"limites.json")
+        saida["totais"] = {k:saida[k]+solidos[k] for k in ("previstos","concluidos")}
+        saida["totais"]["refinos_solidos"] = solidos["refinos"]
         if saida["erros"]:
             saida["etapa"] = "retomar"
         campanha.gravar(estado,saida)

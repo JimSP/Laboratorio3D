@@ -324,7 +324,136 @@ def comparacoes(casos,base,alvo,series,fluxo):
     return "".join(partes)
 
 
-def gerar(arquivo):
+def painel_fisico(caso,peca):
+    """Mostre as seis fixações e os pulsos aplicados na mesma direção da curva 1."""
+    from matplotlib.figure import Figure
+    from laboratorio3d.bateria import FACES
+    fig = Figure(figsize=(11,4.6),layout="constrained")
+    a,b = fig.subplots(1,2)
+    fig.suptitle(caso["nome"]+" • sólido de referência",weight="bold",fontsize=14)
+    linhas = peca["niveis"]["refinada"]["respostas"]
+    for j,(campo,cor) in enumerate((("flexao_1","#06786e"),("flexao_2","#e59843"))):
+        a.barh([i+.36*j for i in range(6)],[linhas[f][campo]["max_mm"] for f in FACES],
+               .35,label="Direção "+str(j+1),color=cor)
+    a.set_yticks([i+.18 for i in range(6)],FACES)
+    a.invert_yaxis()
+    a.set(title="Força transversal de 1 N",ylabel="Face fixa",xlabel="Deslocamento máximo (mm)")
+    a.legend()
+    for face in FACES:
+        q = linhas[face]["pulso"]
+        b.plot([i*q["dt_s"]*1000 for i in range(len(q["curva_mm"]))],q["curva_mm"],label=face)
+    b.set(title="Pulso transversal na direção 1",xlabel="Tempo (ms)",ylabel="Deslocamento máximo (mm)")
+    b.legend(ncol=2,fontsize=8)
+    for ax in (a,b):
+        ax.grid(alpha=.15)
+        ax.set_axisbelow(True)
+    png = io.BytesIO()
+    fig.savefig(png,format="png",dpi=110)
+    return png.getvalue()
+
+
+def comparacao_uso(casos,r):
+    linhas = []
+    for c in r["plano"]["uso"]:
+        for caso in casos:
+            revisao = r["pecas"][caso["stl"]]["revisoes"].get(c["nome"])
+            if not revisao:
+                continue
+            valores = revisao["valores"]
+            estado = ("Refinar" if revisao["motivo"] else
+                      "Dentro" if revisao["atende"] else "Acima")
+            if any((x<=c["limite_mm"])!=(valores[-1]<=c["limite_mm"]) for x in valores):
+                estado += " • mudou após refino"
+            sequencia = " → ".join(f"{x:.5g}".replace(".",",") for x in valores)
+            linhas.append([c["nome"],c["apoio"],caso["nome"],sequencia,fmt(c["limite_mm"]),estado])
+    if not linhas:
+        return ""
+    return ("<h2>Limites da montagem</h2><p>Cada seta indica uma malha mais fina. "
+            "A comparação usa a última resposta de cada caso. Confira a carga e a origem dos limites "
+            "na seção de verificações.</p>"+tabela(
+            ["Condição","Face fixa","Modelo","Deslocamento (mm)","Limite (mm)","Resultado"],linhas))
+
+
+def resultados_fisicos(casos,r):
+    texto = ["<h2>Como a peça reage quando muda o apoio?</h2>",
+        f'<p>{r["concluidos"]} de {r["previstos"]} casos na grade de duas malhas. {r["refinos"]} verificações adicionais de limite. '
+        'Cada face extrema é presa por vez. A carga atua na face oposta. '
+        'X− é a extremidade de menor coordenada X. Para apoios em X, Y e Z, '
+        'as direções transversais 1 e 2 são respectivamente Y/Z, Z/X e X/Y.</p>',
+        '<p>Referência digital com sólido cheio e uniforme. Módulo de Young de '+
+        fmt(r["plano"]["E_MPa"])+' MPa da ficha de PLA Basic em XY, Poisson de 0,30 como hipótese. '
+        'As diferenças entre malhas mostram sensibilidade numérica. A força de ruptura, '
+        'as camadas reais e o contato da montagem exigem evidências próprias.</p>']
+    texto.extend("<p>"+escape(e)+"</p>" for e in r["erros"])
+    for caso in casos:
+        peca = r["pecas"][caso["stl"]]
+        niveis = peca["niveis"]
+        if len(niveis)==2 and all(not v["erros"] for v in niveis.values()):
+            texto.append(img(painel_fisico(caso,peca),"Malha refinada • pulso de 1 N com duração de 1 ms."))
+        linhas,termicas = [],[]
+        for nivel,n in sorted(niveis.items()):
+            texto.append("<p>"+escape(caso["nome"])+" • "+nivel+" • "+str(n["elementos"])+
+                " elementos • diferença de volume para o STL "+fmt(n["erro_volume"]*100)+"%.</p>")
+            for face,linha in sorted(n["respostas"].items()):
+                for nome,v in sorted(linha.items()):
+                    if nome=="conducao":
+                        termicas.append([nivel,face,format(v["condutancia_referencia_W_K"],".5g")])
+                        continue
+                    def valor(k):
+                        return format(v[k],".5g").replace(".",",") if k in v else "—"
+                    linhas.append([nivel,face,nome,valor("max_mm"),valor("normal_MPa"),
+                                   valor("cisalhamento_MPa"),valor("folga_mm")])
+        texto.append("<details><summary>Resultados por condição • "+escape(caso["nome"])+"</summary>"+
+            "<p>Forças de 1 N, torque de 1 N·mm, pressão de 1 kPa e peso próprio em −Z. "
+            "A combinação soma as duas forças transversais, torque e pressão. "
+            "Tensões em módulo nos centros dos elementos. A margem é o limite informado menos o deslocamento.</p>"+
+            tabela(["Malha","Apoio","Caso","Movimento (mm)","Normal (MPa)","Cisalhamento (MPa)",
+                    "Margem (mm)"],linhas)+
+            "<p>Condução entre extremidades, faces restantes isoladas e condutividade unitária de referência (1 W/m·K).</p>"+
+            tabela(["Malha","Face","Condutância (W/K)"],termicas)+"</details>")
+    return "".join(texto)
+
+
+def avaliar_uso(casos,r):
+    for caso in casos:
+        revisoes = r["pecas"][caso["stl"]]["revisoes"]
+        for c in r["plano"]["uso"]:
+            nome = c["nome"]
+            revisao = revisoes.get(nome,{"valores":[],"atende":False,"motivo":"Cálculo incompleto."})
+            valores = revisao["valores"]
+            resultado = " → ".join(f"{v:.5g} mm".replace(".",",") for v in valores)
+            resultado += f' • limite {fmt(c["limite_mm"])} mm • apoio {c["apoio"]} • {c["fonte"]}'
+            for campo,unidade in (("forca_N","N"),("torque_Nmm","N·mm"),("pressao_MPa","MPa"),
+                                  ("gravidade_m_s2","m/s²")):
+                if campo in c:
+                    resultado += f' • {c[campo]} {unidade}'
+            if revisao["motivo"]:
+                resultado += " • "+revisao["motivo"]
+            elif not revisao["atende"]:
+                fracao = c["limite_mm"]/valores[-1]
+                resultado += f" • O deslocamento atinge o limite a {fracao:.1%} da solicitação linear."
+            caso["itens"].append(dict(nome=nome,tipo="ensaio",ok=revisao["atende"],resultado=resultado))
+
+
+def varrer(stls):
+    """Diagnóstico separado da entrega. A revisão e os resultados anteriores ficam intactos."""
+    from laboratorio3d import campanha
+    pasta = Path("resultados/varredura")
+    if pasta.resolve()!=Path.cwd()/pasta:
+        raise ValueError("Use a pasta de varredura local.")
+    pasta.mkdir(exist_ok=True,parents=True)
+    arquivo = pasta/"entrada.json"
+    variantes = [dict(nome=local(p).stem,stl=str(local(p))) for p in stls]
+    campanha.gravar(arquivo,dict(titulo="Varredura de sólidos",variantes=variantes,
+        objetivo="Comparar as respostas sob as mesmas solicitações e localizar diferenças entre apoios.",
+        origem="Geometria nominal do STL em milímetros. Simulação linear de referência do Laboratório 3D.",
+        conclusao="Confira as duas discretizações antes de interpretar as diferenças.",
+        acao="Revise as regiões sensíveis na montagem e compare o desenho corrigido.",
+        criterios=[],pendencias=[]))
+    return gerar(arquivo,diagnostico=True)
+
+
+def gerar(arquivo,*,diagnostico=False):
     from laboratorio3d.interfaces import numero
     import tempfile
     entradas = {}
@@ -349,10 +478,11 @@ def gerar(arquivo):
         raise ValueError("Complete o objetivo, origem, conclusão e ação.")
     if any(r["tipo"]=="furos" and "passagem" not in r for r in regras):
         pendencias.append("Confira a passagem dos furos em todas as camadas.")
-    if not regras:
+    if not regras and not diagnostico:
         pendencias.append("Identifique os requisitos funcionais e verifique as interfaces.")
     if not alvos:
-        pendencias.append("Relatório de investigação sem revisão selecionada.")
+        pendencias.append("Diagnóstico para comparação entre cenários." if diagnostico else
+                          "Relatório de investigação sem revisão selecionada.")
     elif not alvos[0]["e"]:
         pendencias.append("Confira a fabricação da revisão selecionada no fatiador.")
     elif alvos[0]["e"].get("aviso"):
@@ -377,11 +507,13 @@ def gerar(arquivo):
     antes = len(alvo["itens"]) if alvo else 0
     base = verificar_reducao(casos,series,alvo,cfg.get("referencia_estrutural")) if alvo else None
     from laboratorio3d import fluxo
-    auto = fluxo.executar(casos,entrada)
+    pasta = Path("resultados/varredura" if diagnostico else "resultados/entrega")
+    auto = fluxo.executar(casos,entrada,raiz=pasta/"fluxo" if diagnostico else fluxo.RAIZ)
     if auto["erros"]:
         pendencias.append("Retome os cálculos incompletos em resultados/fluxo/estado.json.")
     mapa = cobertura(cfg.get("funcoes",[]),casos,series,alvo,base)
     lacunas = [i["nome"] for i in alvo["itens"][antes:] if not i["ok"]] if alvo else []
+    avaliar_uso(casos,auto["solidos"])
     referencias = set(inventario) - {c["stl"] for c in casos}
     montagem = fontes or referencias or cfg.get("fontes_uso")
     for caso in casos:
@@ -438,7 +570,9 @@ th{background:#103f50;color:white}.scroll{overflow:auto}details{overflow-wrap:an
 </style><main><header>LABORATÓRIO 3D &nbsp; / &nbsp; REVISÃO DA PEÇA</header>"""
     html += "<h1>"+escape(cfg["titulo"])+"</h1><strong>"+escape(status)+"</strong>"
     html += "<p>"+escape(cfg["objetivo"])+"</p>"
+    html += comparacao_uso(casos,auto["solidos"])
     html += comparacoes(casos,base,alvo,series,auto)
+    html += resultados_fisicos(casos,auto["solidos"])
     if alvos:
         rotulo = "Revisão em análise"
         if any(not i["ok"] for i in alvos[0]["itens"]):
@@ -462,7 +596,6 @@ th{background:#103f50;color:white}.scroll{overflow:auto}details{overflow-wrap:an
     html += extras+"<h2>De onde vieram os dados</h2><p>"+escape(cfg["origem"])+"</p>"
     html += "<details><summary>Arquivos e assinaturas SHA-256</summary>"+"".join(
         "<p>"+escape(p)+" · "+s+"</p>" for p,s in entradas.items())+"</details></main></html>"
-    pasta = Path("resultados/entrega")
     if pasta.resolve()!=Path.cwd()/pasta:
         raise ValueError("Use resultados locais.")
     pasta.mkdir(parents=True,exist_ok=True)
@@ -491,11 +624,15 @@ th{background:#103f50;color:white}.scroll{overflow:auto}details{overflow-wrap:an
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     op = p.add_mutually_exclusive_group(required=True)
+    op.add_argument("--varrer",nargs="+",metavar="STL")
     op.add_argument("--gerar")
     op.add_argument("--fabricar")
     op.add_argument("--conferir",action="store_true")
     a = p.parse_args()
-    if a.gerar:
+    if a.varrer:
+        if varrer(a.varrer)["fluxo"]!="concluída":
+            p.error("Confira os casos incompletos no relatório da varredura.")
+    elif a.gerar:
         gerar(a.gerar)
     else:
         erro = verificar(a.fabricar)

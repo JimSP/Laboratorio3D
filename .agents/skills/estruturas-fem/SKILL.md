@@ -5,6 +5,8 @@ description: Analisar rigidez, tensões, deformações, torção, pressão, cisa
 
 # Análise estrutural
 
+Comece pela [bateria tridimensional](references/pecas-fdm.md#varredura) para todas as geometrias, [acrescente os casos de uso](../planejar-ensaios/references/visual.md#varredura) e confronte as respostas com material, orientação, deposição, montagem e fontes de cada projeto.
+
 Para escolher uma comparação consulte o [guia de ferramentas](../planejar-ensaios/references/ferramentas.md) e as fichas M04 da biblioteca local.
 
 Ao projetar ou otimizar uma peça funcional, consulte [da perda de função à alteração de geometria](../geometria-3d/references/mecanica.md). Relacione o campo mecânico à seção crítica, à orientação do material e à trajetória real antes de recomendar o redesenho.

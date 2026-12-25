@@ -52,6 +52,15 @@ def verificar(fabricar=None, *, final=False):
         if {fase,"resultados/fluxo/plano.json"}-arquivos.keys():
             return "Gere a entrega pelo fluxo automático do Laboratório."
         fluxo = json.loads(local(fase).read_text())
+        bateria = fluxo.get("solidos",{})
+        if (not bateria or "resultados/fluxo/solidos/plano.json" not in arquivos or
+                bateria["erros"] or bateria["concluidos"]!=bateria["previstos"] or
+                set(bateria["pecas"])!=set(bateria["plano"]["modelos"])):
+            return "Gere novamente a bateria completa por sólido."
+        plano = bateria["plano"]
+        if (json.loads(local("resultados/fluxo/solidos/plano.json").read_text())!=plano or
+                any(arquivos.get(p)!=h for p,h in plano["modelos"].items())):
+            return "Atualize a caracterização dos sólidos e suas condições de uso."
         if (fluxo["etapa"]!="concluída" or fluxo["erros"] or
                 fluxo["previstos"]!=fluxo["concluidos"] or
                 fluxo["previstos"] and not {"resultados/fluxo/limites.json",

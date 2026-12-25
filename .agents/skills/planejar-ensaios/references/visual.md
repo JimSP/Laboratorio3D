@@ -4,6 +4,30 @@ Assuma a preparação do relatório e mostre a imagem diretamente na conversa ju
 
 ## Como o ambiente confere uma conclusão
 
+<a id="varredura"></a>
+
+### Executar a bateria por geometria
+
+O assistente prepara os dados no projeto. A pessoa descreve a necessidade. Ao receber os STLs de alternativas, execute a varredura antes do parecer. O exemplo abaixo usa dois nomes ilustrativos.
+
+```bash
+./python-lab .agents/skills/planejar-ensaios/scripts/relatorio.py --varrer modelos/original.stl modelos/reforco.stl
+```
+
+Abra `resultados/varredura/relatorio.html`. A pasta de entrega é independente. O comando normal `--gerar` incorpora obrigatoriamente a bateria em todos os STLs da entrega. A execução reaproveita respostas íntegras da mesma geometria, ficha, condições e versão do motor. Cada modelo tem duas discretizações, seis faces de apoio e dez solicitações de referência. O plano, o histórico das tentativas e as respostas ficam na pasta de fluxo da operação.
+
+Inspecione os desenhos, os arquivos em dados e os requisitos. Registre as solicitações conhecidas em `dados/solicitacoes.json` como uma lista. Exemplo de cenário para barras paralelas ao eixo X, com a face mínima em X engastada e força distribuída pela face oposta.
+
+```json
+[{"nome":"Ponta vertical","apoio":"X-","forca_N":[0,0,-10],"limite_mm":0.15,"fonte":"Exemplo de folga na ponta"}]
+```
+
+Inclua nome único, origem, face X−, X+, Y−, Y+, Z− ou Z+ (use hífen ASCII), limite positivo de deslocamento máximo em mm e uma ou mais ações. São aceitos `forca_N` e `gravidade_m_s2` como vetores nos eixos do STL, `torque_Nmm` em torno da normal externa da face carregada e `pressao_MPa` positiva para dentro. Cada linha combina as ações simultâneas e vale para todas as variantes. Preserve as posições funcionais ao exportar cada sólido. Use somente vínculos compatíveis. Para uma pega localizada, articulação, anisotropia ou contato, execute também o ensaio específico com os vínculos reais. Identifique as hipóteses como tal e registre as condições desconhecidas relevantes nas pendências da peça.
+
+Para reproduzir a figura do [guia de ensaios](https://github.com/JimSP/Laboratorio3D/blob/main/docs/ensaios.md#resistencia), use `formas.modelo(formas.secao(codigo, parede=t),100)` de `laboratorio3d` com G01, G03 e G05, espessura 2 mm e também G05 a 2,4 mm. O caso vertical de G05 a 2 mm aciona três refinos. Para comparar as outras alternativas no mesmo nível, use `solido.malha(m,15)`, `solido.elementos(pos,elem,2580,.30,1.24)` e `solido.resolver(pos,elem,sistema,"X-",casos,0)`, com a lista estática acima. Mostre a condição que decide a escolha, o sinal da margem e a sequência dos valores. Faça uma alteração localizada, repita e confira o consumo no fatiador.
+
+### Controles da entrega
+
 O comando de geração executa o fluxo do laboratório. Para cada STL, confere o sólido e mede nove seções em cada eixo. Para bandejas retangulares abertas e simétricas reconhecidas, o próprio ambiente chama OpenSees e explora deslocamento, folga e retenção com hipóteses de referência. O relatório identifica essas condições. Vincule as condições de serviço da peça e os limites de aceitação aos ensaios próprios do projeto. Um resultado de referência serve para formular a hipótese a investigar.
 
 Em uma redução estrutural, identifique em `condicoes` os apoios, aplicação da carga, material e orientação. Use o mesmo método e as mesmas condições na referência e na candidata. Informe `dominio` com os extremos da curva, os dois extremos entre as amostras e pelo menos um ponto interior, em ordem crescente. A revisão de conclusão verifica a cobertura das funções. Uma entrega de diagnóstico preserva as falhas para orientar o próximo cálculo. Ao retomar, gere novamente. O motor recupera os casos íntegros e recalcula os afetados.

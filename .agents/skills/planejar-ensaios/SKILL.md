@@ -7,6 +7,8 @@ description: Conduzir pedidos abertos de criação, diagnóstico ou otimização
 
 Em toda entrega de peça ou teste siga o [guia de entrega visual e verificação de interfaces](references/visual.md). Gere a imagem e o HTML, mostre o painel ao usuário e confira a revisão específica antes de recomendar impressão.
 
+Execute a [varredura completa](references/visual.md#varredura) de todos os sólidos comparados. Registre as solicitações identificadas na montagem como casos adicionais. Confira onde a margem muda de sinal, investigue a região crítica e compare a correção nas mesmas condições.
+
 Use as diferenças calculadas pelo fluxo como fonte do parecer. Para cada efeito indique as condições comparadas, a grandeza e o intervalo observado. Teste a explicação variando um fator por vez e procure a condição que muda a escolha.
 
 Primeiro, use o [mapa de funções do conjunto](references/investigacao.md#cobertura). Faça o inventário das condições de uso em dados, peças vizinhas e desenhos. Para cada função registre a fonte, a falha possível, a grandeza e o limite. Teste as alternativas nas mesmas condições e procure um contraexemplo à opção preferida. Confirme o resultado na tabela e no painel. Ao retomar uma aprovação, reconstrua esses requisitos a partir da montagem e confira a cobertura do relatório.

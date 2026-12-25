@@ -10,6 +10,24 @@ Use o sintoma para localizar a análise. O assistente conduz as comparações. V
 
 ## Resistência, deformação e calor
 
+### Varredura automática do sólido
+
+O Laboratório aplica a mesma bateria a cada STL da comparação. Ele prende uma extremidade de cada vez e repete o teste pelo lado oposto em X, Y e Z. Isso permite descobrir, por exemplo, que a mesma peça cede ao empurrar para baixo, mas mantém a folga quando o esforço vem de lado.
+
+**10 casos × 6 apoios × 2 malhas = 120 avaliações por sólido.** São oito casos estáticos, um pulso e uma comparação térmica por apoio e malha. Alguns compartilham a mesma solução linear em escala ou sinal diferentes. As duas malhas servem para verificar o cálculo. A bateria inclui dois sentidos transversais perpendiculares entre si, tração, compressão, torção, pressão, peso próprio e uma carga combinada. O relatório mostra deslocamentos, tensões normais e de cisalhamento, curvas do pulso e condutância de referência.
+
+![Comparação com uma ponta fixa e força de 10 N. Deslocamentos em mm para barra maciça 0,0656, perfil I 0,1888, tubo de 2 mm 0,1514 e tubo de 2,4 mm 0,1263.](varredura.png)
+
+**Por que repetir o cálculo?** No exemplo acima, a barra tubular de parede de 2 mm tinha uma folga hipotética de 0,15 mm. Com 5 e 8 divisões por eixo, a ponta cedeu 0,1333 e 0,1453 mm. O ambiente identificou que a variação era maior que a folga restante. Com 10, 12 e 15 divisões, encontrou 0,1483, 0,1502 e 0,1514 mm. A classificação mudou.
+
+A comparação da figura usa 15 divisões por eixo em todas as alternativas, extremidade X− fixa e força de 10 N em −Z na extremidade oposta. Ao engrossar o tubo para 2,4 mm, com as mesmas dimensões externas, o deslocamento calculado caiu para 0,1263 mm. O volume de material no desenho aumentou 17,9%. O fatiador precisa calcular a diferença efetiva de plástico e de tempo.
+
+A varredura investiga a geometria nominal. Os casos de uso acrescentam forças e limites da montagem. São cálculos de referência de um sólido elástico uniforme. Ensaios específicos sobre deposição, impacto com contato, escoamento e movimento usam os respectivos modelos de cada aplicação.
+
+[Condições, controles numéricos e fontes](../.agents/skills/estruturas-fem/references/pecas-fdm.md#varredura) · [Como repetir a comparação](../.agents/skills/planejar-ensaios/references/visual.md#varredura)
+
+### Métodos por situação de uso
+
 | Sinal ou situação | Método escolhido pelo assistente | Como o resultado orienta a melhoria |
 |---|---|---|
 | Uma trava estica ou abre entre camadas | Usa a ficha do material na direção impressa e compara tração no plano e entre camadas. Confere o alongamento com o cálculo de uma barra. | Mostra quando girar a peça ou aumentar a seção pode ajudar. |
