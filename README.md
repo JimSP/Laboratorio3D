@@ -1,10 +1,10 @@
 # Laboratório 3D para Codex
 
-**Da ideia à impressão 3D, com desenho, simulação e orçamento.** Conte o que a peça precisa fazer. O Codex pesquisa, cria alternativas, testa onde elas falham e mostra qual mudança vale o tempo e o plástico que custa.
+**Crie uma peça, descubra onde ela falha e compare soluções antes de imprimir.** Descreva o uso ou traga um modelo. O Codex combina desenho 3D, pesquisa técnica, simulações de engenharia, planejamento da impressão e cálculo de custos.
 
-[OpenSCAD e Blender](#desenhar-e-visualizar) para criar e visualizar · [OpenSees e OpenFOAM](#investigar-e-comparar) para simular · [Bambu Studio](#preparar-a-impressão-e-a-venda) para planejar a fabricação
+[OpenSCAD e Blender para criar e visualizar](#desenhar-e-visualizar) · [OpenSees para analisar estruturas](#estruturas-deformação-e-calor) · [OpenFOAM para fluidos e viscosidade](#dinâmica-dos-fluidos-e-viscosidade) · [Bambu Studio para fabricar](#preparar-a-impressão-e-a-venda)
 
-**[Baixar o ZIP](https://github.com/JimSP/Laboratorio3D/archive/refs/heads/main.zip)** · [Como funciona](#primeira-peça) · [Aplicativos e recursos](#recursos-do-laboratório) · [Girar uma peça em 3D](docs/suporte-96.stl) · [Índice](#índice)
+**[Baixar o ZIP](https://github.com/JimSP/Laboratorio3D/archive/refs/heads/main.zip)** · [Como funciona](#recursos-do-laboratório) · [Primeira peça](#primeira-peça) · [Girar uma peça em 3D](docs/suporte-96.stl) · [Índice](#índice)
 
 ## Instalar o plugin no Codex
 
@@ -25,9 +25,56 @@ O instalador aproveita o que já funciona, prepara as ferramentas que faltam e v
 
 ## Índice
 
-**Conhecer o ambiente**　[Instalação](#instalar-o-plugin-no-codex) · [Primeira peça](#primeira-peça) · [Aplicativos e recursos](#recursos-do-laboratório) · [Como o Codex se organiza](#como-retomar-um-projeto)
+**Começar**　[Instalação](#instalar-o-plugin-no-codex) · [Aplicativos e recursos](#recursos-do-laboratório) · [Primeira peça](#primeira-peça) · [Organização e retomada](#como-retomar-um-projeto)
 
-**Ver resultados**　[Encaixe](#modelagem-e-encaixe) · [Resistência e calor](#como-encontrar-pontos-fracos) · [Economia de plástico](#quanto-plástico-dá-para-tirar) · [Tempo de impressão](#tempo-de-impressão-e-consumo) · [Dutos e voo](#dutos-e-voo) · [Preço de venda](#quanto-cobrar-pela-impressão-3d)
+**Projetar e testar**　[Geometria e montagem](#geometria-encaixes-e-montagem) · [Estruturas e calor](#estruturas-deformação-e-calor) · [Dinâmica dos fluidos](#dinâmica-dos-fluidos-e-viscosidade) · [Massa e movimento](#massa-equilíbrio-e-movimento)
+
+**Decidir e produzir**　[Otimização e limites de uso](#otimização-e-limites-de-uso) · [Fatiamento e produção](#fatiamento-e-produção) · [Custos e preço](#custos-e-preço-de-venda)
+
+## Recursos do Laboratório
+
+**O Codex conduz a investigação.** As [especialidades do Laboratório](docs/guia-tecnico.md#skills-e-referências) orientam o assistente a identificar a função da peça, consultar fontes, criar alternativas e testá-las nas mesmas condições. Você pode começar pelo desenho, por um problema de uso ou por uma meta de produção.
+
+**O ambiente executa os controles.** O relatório de engenharia aplica a [bateria de 120 avaliações por sólido](#estruturas-deformação-e-calor). O assistente acrescenta os estudos específicos da aplicação, como simular o escoamento de um líquido. Antes de recomendar a impressão, o verificador confere se modelo, fatiamento e resultados pertencem à mesma versão.
+
+### Desenhar e visualizar
+
+| Para fazer o quê | Aplicativos e ferramentas | O que fica visível |
+|---|---|---|
+| [Criar uma peça sob medida](.agents/skills/geometria-3d/SKILL.md) | **OpenSCAD** e **BOSL2** | Desenho ajustável. Mude largura, espessura, furos ou nervuras e gere outro STL. |
+| [Adaptar e montar peças](#geometria-encaixes-e-montagem) | **Trimesh** e **Manifold3D** | Dimensões, volume, cortes, uniões, folgas e colisões durante o movimento. |
+| [Transformar uma imagem em relevo](.agents/skills/geometria-3d/SKILL.md#modelagem-e-relevo) | **Pillow** e gerador de relevo | A imagem vira uma superfície 3D. O assistente confere recorte, escala, espessura e definição nas camadas. |
+| [Examinar e apresentar](.agents/skills/renderizacao-3d/SKILL.md) | **Mitsuba**, **Blender** e visualizador 3D | Vistas de frente, lado e topo, perspectiva, cena editável e página para girar a peça no navegador. |
+
+O instalador procura o OpenSCAD no computador e pode usar a versão WebAssembly com Node.js. Para gerar cenas, usa o Blender disponível ou instala seu motor Python **bpy**. A edição visual de arquivos `.blend` requer a interface do Blender.
+
+### Investigar e comparar
+
+| Área | Ferramentas | O que você pode comparar |
+|---|---|---|
+| [Forma e rigidez](.agents/skills/geometria-3d/references/formas.md) | Biblioteca de 12 seções e [guias de mecânica](.agents/skills/geometria-3d/references/mecanica.md) | Distribuição de material, espessuras, cantos e reforços. |
+| [Materiais e orientação](.agents/skills/materiais-fdm/references/pla-basic.md) | Fichas técnicas, incluindo a do PLA Basic | Rigidez e resistência ao longo dos filamentos e entre camadas, além da temperatura de uso. |
+| [Mecânica e condução de calor](#estruturas-deformação-e-calor) | **OpenSees**, cálculo de sólidos do Laboratório, **NumPy** e **SciPy** | Deformações, tensões, efeito de cargas súbitas e passagem de calor. |
+| [Dinâmica dos fluidos](#dinâmica-dos-fluidos-e-viscosidade) | **OpenFOAM** em **Docker** | Efeitos da viscosidade, vazão, pressão, velocidade, atrito, forças e momentos. |
+| [Distribuição de massa e movimento](#massa-equilíbrio-e-movimento) | Análise do material depositado e modelos de movimento | Peso, centro de gravidade, inércia e resposta a forças externas. |
+| [Otimização](#otimização-e-limites-de-uso) | Campanhas de simulação e gráficos com **Matplotlib** | Qual opção atende melhor a cada condição e onde ela deixa de funcionar. |
+
+**De onde vêm os critérios?** O assistente pesquisa nos [artigos disponíveis na íntegra](.agents/skills/validar-engenharia/references/artigos.md), nas [fichas de engenharia](.agents/skills/validar-engenharia/references/biblioteca.md) e no [índice de fontes](.agents/skills/validar-engenharia/references/indice.md). Pode consultar documentos com **PyMuPDF** e buscar fontes originais. Uma hipótese vira uma comparação entre versões sob as mesmas condições. [Como os cálculos são conferidos](docs/ensaios.md#controles).
+
+### Preparar a impressão e a venda
+
+| O que fazer | Ferramenta | O que você descobre |
+|---|---|---|
+| [Comparar perfis](#fatiamento-e-produção) | **Bambu Studio** e analisador de G-code | Tempo e gramas por opção. Mostra os caminhos do bico, pontes, suportes, deslocamentos, limpeza e canais obstruídos. |
+| [Planejar cores](docs/cobertura.md#c5) | Leitor e gerador de **3MF**, projetos do **MakerWorld**, **AMS** e [**Purga 50**](.agents/skills/projetos-3mf/references/purga.md) | Compara as cores do arquivo com os carretéis do alimentador automático e estima o descarte nas trocas. Preserva as calibrações e testa alterações em cópia, a pedido. |
+| [Montar kits e lotes](docs/cobertura.md#c4) | Editor local no navegador e organizador de mesas | Planta, vista frontal, peças por kit, possibilidade de retirada, colisões e diferença entre distribuição manual e automática. |
+| [Calcular quanto cobrar](#custos-e-preço-de-venda) | Calculadora de custos e [comparador de vendas](docs/cobertura.md#c6) | Custo por unidade, preço de equilíbrio e lucro por canal. Com cotação e extrato da mesma venda, compara o repasse previsto com o recebido. |
+
+**Integrações no Brasil.** Com autorização, o assistente pode [consultar energia na ANEEL, frete nos Correios e tarifas no Mercado Livre](.agents/skills/precificacao-3d/SKILL.md#atualização-de-custos). O Mercado Livre exige acesso à conta. Os exemplos de venda usam dados fictícios.
+
+**Você controla a impressora.** O assistente pode trabalhar com perfis de fábrica ou exportados. Consultar o equipamento, enviar um arquivo e iniciar a impressão são ações distintas, cada uma com sua autorização. O [fatiamento em outro computador](docs/cobertura.md#c7) requer conexão SSH configurada.
+
+[Acompanhar uma primeira peça](#primeira-peça) · [Como o Codex organiza o trabalho](#como-retomar-um-projeto) · [Voltar ao índice](#índice)
 
 ## Primeira peça
 
@@ -46,51 +93,13 @@ O desenho corrigido passou de 36 para 30 mm de altura. Sob a mesma força da mol
 
 **Experimente sem impressora.** Abra a pasta principal no Codex e peça a demonstração do suporte. O Laboratório cria a peça, compara três configurações no Bambu Studio e monta um orçamento fictício. [Ver o resultado agora](docs/ensaios.md#o-suporte-que-pode-ficar-pronto-17-minutos-antes).
 
-## Recursos do Laboratório
+<a id="modelagem-e-encaixe"></a>
 
-**O assistente conduz o projeto.** As [especialidades do Codex](docs/guia-tecnico.md#skills-e-referências) orientam a pesquisa e o uso dos aplicativos. O assistente identifica o que precisa continuar funcionando, muda o desenho, testa as alternativas e explica o efeito de cada mudança.
+## Geometria, encaixes e montagem
 
-**O ambiente executa os controles.** Ao gerar o relatório de engenharia, o Laboratório aplica a [bateria comum de 120 avaliações por sólido](#como-encontrar-pontos-fracos). As condições de uso acrescentam testes. Antes de recomendar a impressão, o verificador confere se o modelo, as camadas e os resultados pertencem à mesma versão.
+**O desenho precisa funcionar junto com as outras peças.** O assistente identifica as medidas que devem permanecer fixas e as que podem mudar. O Laboratório confere o sólido exportado, mede folgas nas seções críticas e verifica o caminho de montagem, uso e retirada. Depois, compara as aberturas com as linhas que o bico vai depositar.
 
-### Desenhar e visualizar
-
-| Para fazer o quê | Aplicativos e ferramentas | O que fica visível |
-|---|---|---|
-| [Criar uma peça sob medida](.agents/skills/geometria-3d/SKILL.md) | **OpenSCAD** e **BOSL2** | Desenho ajustável. Mude largura, espessura, furos ou nervuras e gere outro STL. |
-| [Adaptar e montar peças](.agents/skills/geometria-3d/references/montagens.md) | **Trimesh** e **Manifold3D** | Cortes, uniões, folgas e colisões ao longo da montagem. Um [porta-chaves preso à porta](docs/atendimento.md#autonomia-em-montagens) revelou uma interferência quando a porta abriu 39,4°. |
-| [Personalizar uma superfície](.agents/skills/geometria-3d/scripts/relevo.py) | **Pillow** e gerador de relevo | Uma imagem vira alturas no modelo. O assistente confere recorte, escala, espessura e resolução de impressão. |
-| [Examinar e apresentar](.agents/skills/renderizacao-3d/SKILL.md) | **Mitsuba**, **Blender** e visualizador 3D | Vistas de frente, lado e topo, perspectiva, cena editável e página para girar a peça no navegador. |
-
-O instalador procura o OpenSCAD no computador e pode usar a versão WebAssembly com Node.js. Para gerar cenas, usa o Blender disponível ou instala seu motor Python **bpy**. A edição visual de arquivos `.blend` requer a interface do Blender.
-
-### Investigar e comparar
-
-| O que precisa ser descoberto | Como o Laboratório investiga | O que orienta a decisão |
-|---|---|---|
-| [Qual forma usar](.agents/skills/geometria-3d/references/formas.md) | Biblioteca de 12 seções e [guias de mecânica](.agents/skills/geometria-3d/references/mecanica.md) | Onde concentrar material, abrir um vão ou acrescentar um reforço. |
-| [Como o material reage](.agents/skills/materiais-fdm/references/pla-basic.md) | Ficha do PLA Basic, direção das camadas e temperatura de uso | Diferença entre puxar ao longo dos filamentos e separar camadas. |
-| [Onde a peça cede](#como-encontrar-pontos-fracos) | **OpenSees**, cálculo de sólidos do Laboratório, **NumPy** e **SciPy** | Deslocamentos, tensões, resposta a uma carga súbita e passagem de calor. |
-| [Como o ar ou a água circulam](#dutos-e-voo) | **OpenFOAM** em **Docker** e simulador de voo | Vazão, pressão, arrasto, equilíbrio e alcance em diferentes condições. |
-| [Quando uma alternativa perde a vantagem](docs/cobertura.md#c3) | Campanhas de simulação e gráficos com **Matplotlib** | Compara cada combinação de desenho, carga e condição de uso. Mostra em que ponto a escolha muda. |
-
-**De onde vêm os critérios?** O assistente pesquisa nos [artigos disponíveis na íntegra](.agents/skills/validar-engenharia/references/artigos.md), nas [fichas de engenharia](.agents/skills/validar-engenharia/references/biblioteca.md) e no [índice de fontes](.agents/skills/validar-engenharia/references/indice.md). Pode consultar documentos com **PyMuPDF** e buscar fontes originais. Uma hipótese vira uma comparação entre versões sob as mesmas condições. [Como os cálculos são conferidos](docs/ensaios.md#controles).
-
-### Preparar a impressão e a venda
-
-| O que fazer | Ferramenta | O que você descobre |
-|---|---|---|
-| [Comparar perfis](#tempo-de-impressão-e-consumo) | **Bambu Studio** e analisador de G-code | Tempo e gramas por opção. Mostra os caminhos do bico, pontes, suportes, deslocamentos, limpeza e canais obstruídos. |
-| [Planejar cores](docs/cobertura.md#c5) | Leitor e gerador de **3MF**, projetos do **MakerWorld**, **AMS** e [**Purga 50**](.agents/skills/projetos-3mf/references/purga.md) | Compara as cores do arquivo com os carretéis do alimentador automático e estima o descarte nas trocas. Preserva as calibrações e testa alterações em cópia, a pedido. |
-| [Montar kits e lotes](docs/cobertura.md#c4) | Editor local no navegador e organizador de mesas | Planta, vista frontal, peças por kit, possibilidade de retirada, colisões e diferença entre distribuição manual e automática. |
-| [Calcular quanto cobrar](#quanto-cobrar-pela-impressão-3d) | Calculadora de custos e [comparador de vendas](docs/cobertura.md#c6) | Custo por unidade, preço de equilíbrio e lucro por canal. Com cotação e extrato da mesma venda, compara o repasse previsto com o recebido. |
-
-**Integrações no Brasil.** Com autorização, o assistente pode [consultar energia na ANEEL, frete nos Correios e tarifas no Mercado Livre](.agents/skills/precificacao-3d/SKILL.md#atualização-de-custos). O Mercado Livre exige acesso à conta. Os exemplos de venda usam dados fictícios.
-
-**Você controla a impressora.** O assistente pode trabalhar com perfis de fábrica ou exportados. Consultar o equipamento, enviar um arquivo e iniciar a impressão são ações distintas, cada uma com sua autorização. O [fatiamento em outro computador](docs/cobertura.md#c7) requer conexão SSH configurada.
-
-[Ver como o Codex acompanha o trabalho](#como-retomar-um-projeto) · [Voltar ao índice](#índice)
-
-## Modelagem e encaixe
+Isso inclui interferências que só aparecem durante o movimento. Em um [teste de abertura](docs/atendimento.md#autonomia-em-montagens), um porta-chaves cabia com a porta fechada e totalmente aberta. No caminho, tocava a prateleira a 39,4°.
 
 **Uma base menor ainda serve nos parafusos antigos?** Ao encurtar um suporte de 100 para 90 mm, o primeiro desenho deslocou cada furo 5 mm para dentro. O modelo era sólido e imprimível. A montagem falharia.
 
@@ -100,23 +109,70 @@ A correção preservou os **78 mm entre os centros dos furos** e reduziu a base 
 
 **[Girar o suporte corrigido no GitHub](docs/suporte-96.stl)** · [Conferir as medidas e o método](docs/cobertura.md#revisão-do-ambiente-por-função)
 
-## Como encontrar pontos fracos
+<a id="como-encontrar-pontos-fracos"></a>
+
+## Estruturas, deformação e calor
+
+**Quanto a peça cede, onde o esforço se concentra e como o calor atravessa o material?** A análise por elementos finitos divide a peça em pequenas regiões para calcular a resposta de cada uma. O Laboratório estuda sólidos em 3D e representa paredes e placas finas com painéis no OpenSees.
 
 **10 condições × 6 posições de apoio × 2 níveis de detalhe = 120 avaliações por sólido STL.** O Laboratório repete cada cálculo com uma divisão mais fina do modelo para descobrir se a precisão da simulação muda a escolha.
 
-- **Oito cargas estáticas** cobrem flexão em duas direções, tração, compressão, torção, pressão, peso próprio e esforços combinados. O relatório mostra quanto a peça cede e onde aparecem tensões de tração, compressão e cisalhamento.
-- **Uma carga breve** mostra como a peça oscila ao receber um impulso. **Um teste de condução térmica** compara a passagem de calor.
-- **A montagem acrescenta condições específicas.** Numa caixa carregada pelas alças, interessa descobrir o que acontece com o fundo suspenso. Na gaveta, o fundo tem apoio e a divisória empurra as paredes.
+- **Esforços contínuos.** Oito casos cobrem flexão em duas direções, tração, compressão, torção, pressão, peso próprio e esforços combinados. O relatório mostra deslocamentos e tensões, inclusive o cisalhamento que tende a fazer uma região deslizar sobre outra.
+- **Cargas súbitas.** Um pulso de força permite acompanhar o pico de deslocamento e a oscilação depois que a carga termina.
+- **Condução térmica.** Uma diferença de temperatura entre faces mostra como a forma afeta a passagem de calor. Com as propriedades de cada camada, o cálculo de isolamento estima a potência térmica transmitida e a queda de temperatura por camada.
+
+A bateria usa um sólido elástico uniforme e uma condutividade de referência. Para estudar o produto impresso, o assistente acrescenta apoios e cargas de uso, considera a orientação das camadas e pode reconstruir a espessura de um painel a partir das linhas de impressão. [Ver métodos e condições de cálculo](docs/ensaios.md#resistencia).
 
 ![Sob 10 N, o tubo de 2 mm ultrapassa a folga de 0,15 mm e o de 2,4 mm permanece dentro dela. Comparação com a barra maciça e o perfil I.](docs/varredura.png)
 
 **Por que refinar o cálculo?** O tubo de 2 mm parecia caber na folga de 0,15 mm. A diferença entre os primeiros resultados era maior que a folga restante. O ambiente repetiu o cálculo com mais detalhe e a ponta chegou a **0,1514 mm**. Com parede de 2,4 mm, o deslocamento caiu para **0,1263 mm**, à custa de **17,9% mais volume no desenho**.
 
-A bateria comum simula um sólido elástico uniforme. Para investigar a peça impressa, o Laboratório pode examinar a direção das camadas e reconstruir painéis a partir do caminho do bico. O fatiador estima o consumo efetivo. [Ver métodos, condições e limites de cada ensaio](docs/ensaios.md#resistencia).
+<a id="dutos-e-voo"></a>
 
-## Quanto plástico dá para tirar?
+## Dinâmica dos fluidos e viscosidade
 
-De volta à gaveta, a primeira simulação isolou a parede lateral. A próxima compara a caixa inteira com uma força adicional na frente. **Afinar todas as paredes ou só o fundo?** O Laboratório cruzou quatro desenhos, sete forças laterais, duas cargas na frente e duas larguras de contato. O gráfico mostra uma dessas condições.
+**Como o ar ou um líquido se move dentro de uma peça ou ao redor dela?** O OpenFOAM calcula a velocidade e a pressão em diferentes pontos. Essa técnica, chamada dinâmica dos fluidos computacional (CFD), ajuda a localizar uma restrição de passagem ou a estimar a força do vento sobre uma superfície.
+
+| O que investigar | O que a simulação compara | Que decisão isso ajuda a tomar |
+|---|---|---|
+| **Efeito da viscosidade** | Mantém a geometria e a vazão, varia a viscosidade informada e compara a diferença de pressão necessária e o atrito nas paredes. | Escolher uma passagem que continue atendendo à vazão desejada com fluidos diferentes. |
+| **Escoamento interno** | Com a mesma diferença de pressão entre entrada e saída, compara vazão, velocidades e regiões onde o fluido recircula. | Redimensionar uma abertura, suavizar uma curva ou redistribuir saídas. |
+| **Escoamento externo** | Varia a forma, a orientação e a velocidade do fluido. Separa as forças da pressão das forças de atrito na superfície. | Reduzir arrasto, alterar sustentação ou localizar uma tendência de giro. |
+| **Evolução no tempo** | Compara uma condição estabilizada com a evolução de pressões, velocidades e forças ao longo do tempo. | Descobrir se uma carga oscila ou tem picos que o valor estabilizado esconde. |
+
+**Viscosidade é a resistência interna do fluido ao escoamento.** Com o valor informado para cada líquido, é possível estudar, por exemplo, se um dosador mantém a vazão desejada ao trocar um líquido mais fluido por outro mais viscoso. A comparação indica se vale mudar a abertura ou a pressão de alimentação.
+
+**Como o estudo é preparado.** O assistente define o fluido, as entradas, as saídas e as paredes. Confere o balanço de massa e repete o cálculo com regiões menores ou intervalos de tempo mais curtos para verificar se a conclusão se mantém. Os casos prontos de perfil e aeronave usam escoamento laminar. Para [escoamentos turbulentos](https://api.openfoam.com/2312/pimpleFoam_8C.html), o assistente precisa configurar e verificar um modelo de turbulência para a geometria e a faixa de velocidades do projeto.
+
+[Fluxo de trabalho com OpenFOAM](.agents/skills/fluidos-cfd/SKILL.md) · [Malha e convergência](.agents/skills/fluidos-cfd/references/malha-e-convergencia.md) · [Cálculo de forças e momentos](https://doc.openfoam.com/2606/tools/post-processing/function-objects/forces/forces/)
+
+## Massa, equilíbrio e movimento
+
+Duas peças com o mesmo contorno e o mesmo peso podem se comportar de formas diferentes. **Importa onde está o material.** Para uma peça de um único material, o Laboratório lê os caminhos de plástico previstos pelo fatiador e estima três propriedades.
+
+| Propriedade | O que você descobre |
+|---|---|
+| Massa | Quanto material ficará na peça, separando o que será descartado na fabricação. |
+| Centro de gravidade | Onde o peso atua em relação a um apoio, eixo ou ponto de suspensão. |
+| Momento de inércia | Como a distribuição do material altera a resistência a mudanças de rotação em torno de um eixo. |
+
+**Uma aplicação é o voo de um planador.** O simulador longitudinal combina essas propriedades com a sustentação, o arrasto e a tendência de girar o nariz para cima ou para baixo. Para cada velocidade e ângulo de lançamento, compara equilíbrio, resposta a pequenas perturbações, distância e tempo de voo.
+
+[Propriedades calculadas a partir do fatiamento](.agents/skills/fatiamento-fdm/scripts/deposito.py) · [Exemplo de aerodinâmica e trajetória](docs/ensaios.md#fluidos)
+
+<a id="quanto-plástico-dá-para-tirar"></a>
+
+## Otimização e limites de uso
+
+**Em quais condições uma mudança ajuda e em quais ela prejudica?** O Laboratório pode cruzar medidas da peça, propriedades do material, cargas, velocidades e configurações de impressão. Cada combinação forma um cenário que pode ser repetido e conferido.
+
+1. **Comparar.** Mede a diferença para a referência em cada cenário. Registra empates, falhas e opções que ultrapassam algum limite.
+2. **Investigar.** Compara pares em que só um fator mudou e procura as situações em que o resultado se inverte. Refina a busca perto dos limites observados.
+3. **Recomendar.** Mostra o ganho de cada alternativa e o que ela custa em outros critérios. Se a escolha mudar com o uso, indica a melhor opção para cada condição.
+
+[Como funcionam as campanhas de comparação](docs/cobertura.md#c3)
+
+**Exemplo de redução de material.** O que muda ao afinar todas as paredes ou só o fundo de um organizador? O Laboratório cruzou quatro desenhos, sete forças laterais, duas cargas na frente e duas larguras de contato. O gráfico mostra uma das 112 combinações.
 
 ![Simulação com 10 N por lado e na frente. As versões D e E cedem cerca de 0,83 e 0,84 mm de lado, mas 0,77 e 1,98 mm na frente.](docs/paredes-e-consumo.png)
 
@@ -138,9 +194,15 @@ O Bambu Studio estimou consumo e tempo para PLA Basic numa A2L, bico de 0,4 mm e
 
 [Como foram calculados os 112 casos](docs/organizador.md#ciclo) · [Abrir o desenho ajustável](docs/organizador.scad) · [Como a alternativa E surgiu](docs/organizador.md#autonomia)
 
-## Tempo de impressão e consumo
+<a id="tempo-de-impressão-e-consumo"></a>
 
-No fatiamento, o Bambu Studio divide o modelo em camadas e calcula o caminho do bico. O Laboratório examina essas linhas para descobrir se um vão tem apoio, se um canal continua aberto e onde a máquina gasta tempo.
+## Fatiamento e produção
+
+O Bambu Studio divide a peça em camadas. O Laboratório lê as instruções de impressão, conhecidas como G-code, para conferir o que a máquina vai fazer.
+
+- **Qualidade da peça.** Localiza pontes sobre vãos, procura material obstruindo passagens retas e verifica as dimensões de paredes e aberturas.
+- **Tempo e desperdício.** Compara perfis na mesma máquina e examina os percursos de impressão, as viagens do bico e as trocas de cor. Quando o perfil detalha o consumo, separa o plástico da peça do gasto com suportes, limpeza e torre de purga.
+- **Produção em série.** Compara disposições na mesa, confere se cada kit está completo e gera uma [ficha de produção](docs/atendimento.md#produção-em-lote) com quantidades, consumo e prazo do lote.
 
 **A opção mais rápida também usa menos plástico?** Veja as estimativas para o suporte de 100 mm da demonstração, na mesma Bambu Lab A2L com PLA Basic.
 
@@ -152,21 +214,17 @@ No fatiamento, o Bambu Studio divide o modelo em camadas e calcula o caminho do 
 
 A camada de 0,24 mm poupa 17 minutos frente à de 0,16 mm. Se puder esperar mais três minutos, a de 0,20 mm economiza 1,50 g em relação à mais rápida. [Inspecionar camadas, cores e lotes](docs/ensaios.md#fabricacao)
 
-## Dutos e voo
+<a id="quanto-cobrar-pela-impressão-3d"></a>
 
-**Um duto pode estar aberto no desenho e ficar bloqueado na impressão.** Primeiro o Laboratório procura plástico dentro da passagem nas camadas previstas. Depois, com as condições de entrada e saída do projeto, o OpenFOAM calcula velocidade, vazão e perda de pressão. Essa sequência separa um problema de fabricação de um problema no formato do canal.
+## Custos e preço de venda
 
-**E se a mudança for no nariz de um planador?** O fatiamento permite calcular massa, centro de gravidade e distribuição de peso. O OpenFOAM estima sustentação, arrasto e momentos na geometria em 3D. O simulador de voo longitudinal combina esses dados e compara estabilidade, distância e tempo por velocidade e ângulo de lançamento. Assim dá para ver em quais lançamentos cada variante leva vantagem.
+O orçamento parte do tempo e do consumo da versão escolhida. O Laboratório distribui o custo da impressão entre as unidades vendáveis do lote e soma mão de obra, insumos e reserva para reimpressão. Por pedido, considera embalagem, frete, taxas, impostos e comissões. Assim você pode comparar venda direta e marketplace, calcular quanto sobra a um preço dado ou encontrar o preço para um lucro desejado.
 
-[Como funcionam as simulações de fluidos e voo](docs/ensaios.md#fluidos) · [Como conferir a precisão](.agents/skills/fluidos-cfd/references/malha-e-convergencia.md)
-
-## Quanto cobrar pela impressão 3D?
-
-O organizador D usa **R$ 4,95 de filamento** com o rolo a R$ 120 por quilo. A impressão chega a **R$ 9,32** ao incluir máquina, energia, manutenção e reserva para reimpressão. Com trabalho e insumos, produzir uma unidade custa **R$ 30,32**.
+**Exemplo com valores fictícios.** O organizador D usa **R$ 4,95 de filamento** com o rolo a R$ 120 por quilo. A impressão chega a **R$ 9,32** ao incluir máquina, energia, manutenção e reserva para reimpressão. Com trabalho e insumos, produzir uma unidade custa **R$ 30,32**.
 
 ![Preço fictício de R$ 143,79. Produção de R$ 30,32, pedido e custos fixos de R$ 52,84, canal e tributos de R$ 40,63 e lucro de R$ 20.](docs/preco-organizador.png)
 
-Com os custos e taxas fictícios desse pedido, a venda cobre as despesas a **R$ 118,15**. Para sobrar R$ 20, o preço chega a **R$ 143,79**. O Laboratório recalcula com seus valores, tamanho do lote, frete e canal de venda.
+Nesse pedido, a venda cobre as despesas a **R$ 118,15**. Para sobrar R$ 20, o preço chega a **R$ 143,79**.
 
 [Abrir a conta do organizador](docs/organizador.md#orcamento) · [Comparar venda direta e marketplace](docs/cobertura.md#c6)
 
