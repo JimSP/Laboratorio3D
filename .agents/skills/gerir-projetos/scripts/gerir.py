@@ -27,12 +27,15 @@ def texto(valor):
     return s
 
 
-def gravar(d):
-    with NamedTemporaryFile(dir=ARQUIVO.parent, mode="w", encoding="utf8", delete=False) as arq:
+PADRAO = ARQUIVO.with_name("novos-projetos.json")
+
+
+def gravar(d, destino=ARQUIVO):
+    with NamedTemporaryFile(dir=destino.parent, mode="w", encoding="utf8", delete=False) as arq:
         json.dump(d, arq, ensure_ascii=False, indent=2)
         arq.flush()
         os.fsync(arq.fileno())
-    os.replace(arq.name, ARQUIVO)
+    os.replace(arq.name, destino)
 
 
 def prova(valor):
@@ -163,6 +166,14 @@ def argumentos():
     c = sub.add_parser("conectar", help="Autoriza a sincronização de resumos deste escopo")
     c.add_argument("--numero", type=int)
     c.add_argument("--repositorio", help="Nome do repositório próprio para vínculo")
+    c.add_argument("--novos-projetos", action="store_true",
+                   help="Na raiz, autorizar o quadro privado para novos projetos desta instalação.")
+    sub.add_parser("desativar-padrao",help="Preservar vínculos atuais e usar modo local nos próximos projetos.")
+    inicio = sub.add_parser("iniciar",help="Preparar a gestão e retomar a entrega pelo mesmo identificador.")
+    inicio.add_argument("--novo",action="store_true",help="Herdar o quadro autorizado na criação da pasta.")
+    inicio.add_argument("--objetivo", type=texto)
+    inicio.add_argument("--criterio", type=texto)
+    inicio.add_argument("--proxima", type=texto, default="Conferir referências, condições de uso e primeira comparação.")
     sub.add_parser("retomar")
     sub.add_parser("revisar").add_argument("--final", action="store_true")
     sub.add_parser("sincronizar")
@@ -194,6 +205,27 @@ def argumentos():
     return p.parse_args()
 
 
+def iniciar(d, a):
+    if Path.cwd() == LAB:
+        raise ValueError("Inicie a entrega na pasta da peça.")
+    if bool(a.objetivo) != bool(a.criterio):
+        raise ValueError("Informe objetivo e critério juntos.")
+    if a.novo and not ARQUIVO.exists():
+        padrao = LAB/PADRAO
+        if padrao.resolve() != padrao:
+            raise ValueError("Confira o vínculo de gestão da instalação.")
+        if padrao.is_file():
+            d["quadro"] = json.loads(padrao.read_text())
+    if a.objetivo and not d["itens"]:
+        alterar(d, argparse.Namespace(acao="registrar", id="entrega", titulo=a.objetivo,
+                criterio=a.criterio, depende=[], depois=False, proxima=a.proxima))
+        alterar(d, argparse.Namespace(acao="avancar", id="entrega", nota="Projeto preparado",
+                                     proxima=a.proxima))
+    elif a.objetivo:
+        print("Registro existente preservado. Retome a prioridade pelo identificador abaixo.")
+    gravar(d)
+
+
 def executar(a):
     if a.acao == "acesso":
         print("Conta autenticada", quadro.conta()["login"], "· confirme a escrita no quadro ao conectar.")
@@ -211,6 +243,14 @@ def executar(a):
             d = json.loads(ARQUIVO.read_text())
         else:
             d = dict(escopo="infraestrutura" if Path.cwd() == LAB else "peca-"+uuid4().hex, itens={})
+        if (getattr(a,"novos_projetos",False) or a.acao=="desativar-padrao") and Path.cwd()!=LAB:
+            raise ValueError("Configure os novos projetos na raiz do laboratório.")
+        if a.acao=="desativar-padrao":
+            PADRAO.unlink(missing_ok=True)
+            print("Novos projetos começam locais. Vínculos existentes preservados.")
+            return 0
+        if a.acao=="iniciar":
+            iniciar(d,a)
         if hasattr(a, "id"):
             alterar(d, a)
             gravar(d)
@@ -230,6 +270,9 @@ def executar(a):
                 raise ValueError("Conecte este escopo antes de sincronizar.")
             if d.get("quadro") and not d.get("pausado") and a.acao != "resumo":
                 quadro.conciliar(d["quadro"], d["escopo"], d["itens"], lambda: gravar(d))
+                if getattr(a,"novos_projetos",False):
+                    gravar(d["quadro"], PADRAO)
+                    print("Quadro privado autorizado para novos projetos nesta instalação.")
                 d.pop("aviso", None)
         except (quadro.Pendencia, json.JSONDecodeError) as exc:
             d["aviso"] = str(exc)
@@ -239,6 +282,8 @@ def executar(a):
         if a.acao != "resumo":
             gravar(d)
         online = d.get("quadro") and not d.get("pausado")
+        if online and d.get("aviso"):
+            print("Atualização pendente. Registro salvo na pasta do projeto.")
         print(d["quadro"]["url"] if online else "Modo local")
         if d.get("quadro"):
             itens = list(d["itens"].values())
@@ -250,6 +295,11 @@ def executar(a):
             if a.acao != "revisar" and item["estado"] in ("concluida","arquivada") and chave != getattr(a, "id", None):
                 continue
             print(chave, item["estado"], item["titulo"], "·", item["proxima"], item.get("url",""))
+            if (a.acao in ("retomar","iniciar") and item["estado"]=="ativa"
+                    and not item.get("externa")):
+                print("Critério ·",item["criterio"])
+                if item["historico"]:
+                    print("Último registro ·",item["historico"][-1])
         if faltam:
             print("Pendências:", " · ".join(faltam))
         else:

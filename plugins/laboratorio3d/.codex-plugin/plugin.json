@@ -1,6 +1,6 @@
 {
   "name": "laboratorio3d",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "mcpServers": "./.mcp.json",
   "description": "Investiga necessidades de engenharia e impressão 3D, identifica variações nas medições e compara soluções no projeto ativo.",
   "author": {

@@ -31,6 +31,8 @@ Defina a pergunta, o objetivo, as restrições declaradas e a comparação que m
 
 O catálogo indica operações disponíveis. O conjunto das respostas observadas indica onde aprofundar a investigação. Preserve as condições obrigatórias e as margens de uso mesmo que a diferença inicial seja pequena.
 
+Ao iniciar uma comparação, registre **objetivo declarado → condições comuns e procedência → variável incerta → pares a comparar → critério por cenário → próxima ação**. Trate dados técnicos recuperáveis como investigação. Para uma condição desconhecida explore a sensibilidade da resposta antes de pedir um dado de uso. Escolha os valores por evidência, explicite faixas ilustrativas e refine transições. Quando o objetivo exige vencer em todos os casos, confira cada diferença com a mesma variante e apresente os cenários que decidem a escolha. Diferencie pontos ensaiados de cobertura contínua. Veja os [exemplos de autonomia](references/campanhas.md#comparacoes).
+
 Para uma campanha, salve em ensaios/ a matriz variante × cenário. Identifique cada caso pelo conjunto de entradas, incluindo versões dos perfis, arquivos de geometria, materiais, método e condições de contorno. Registre hashes dos arquivos com hashlib e guarde os parâmetros úteis à reprodução. Antes de ampliar uma varredura, execute um controle e confirme que o parâmetro alterado alcançou o motor.
 
 Grave saídas por caso em resultados/<id>/. Para retomar, confira as entradas, o término do motor e a integridade das saídas. Reaproveite só casos equivalentes concluídos. Registre todos os casos. Compare por cenário, investigue diferenças que mudam a escolha e quantifique quando usar cada alternativa.

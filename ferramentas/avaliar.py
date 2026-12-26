@@ -11,7 +11,7 @@ GRUPOS = [
     ("Instalação e isolamento","Ambiente local, criação de projetos, Git e Jujutsu. Serviços do sistema usam substitutos nos testes de instalação.",
      "isolamento tcl_para_opensees calculo_e_grafico mac_sem_docker mac_docker_fechado linux_servico entrada_codex versoes separacao primeiro_acesso fluxo_projeto"),
     ("Codex e organização","Descoberta pelo Codex, leitura local, hooks, permissões e retomada. O adaptador do GitHub usa respostas de controle.",
-     "preparo acompanhamento consultas plugin_nativo retomada_e_revisao permissoes criacao_e_reuso sincronizacao criterios_e_dependencias paginacao_e_conta quadro_inteiro isolamento_do_espelho catalogo_codex operacoes"),
+     "preparo acompanhamento consultas plugin_nativo retomada_e_revisao permissoes criacao_e_reuso sincronizacao criterios_e_dependencias paginacao_e_conta quadro_inteiro isolamento_do_espelho inicio_automatico continuidade_do_projeto abertura_no_codex catalogo_codex operacoes"),
     ("Conhecimento técnico","Consulta às fichas, artigos e documentação. A aplicação ao projeto requer relacionar a fonte ao caso.",
      "modulos_e_pdf referencias_no_projeto biblioteca_no_projeto guia_e_links"),
     ("CAD e interfaces","Sólidos, dimensões, relevo, propriedades das seções e falhas intencionais na posição de furos.",

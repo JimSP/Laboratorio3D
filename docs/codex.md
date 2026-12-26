@@ -47,6 +47,12 @@ O [supervisor](../.agents/skills/planejar-ensaios/scripts/supervisionar.py) mant
 
 ## Gestão de entregas
 
+**Para iniciar**, descreva o que pretende fazer. O assistente prepara a pasta, um repositório local e o cartão da entrega com o critério e o próximo passo. Abra a pasta indicada em uma nova sessão do Codex e escreva “Continue o projeto”. Se já houver um trabalho em andamento, prossiga na sessão atual. A sessão aberta na pasta tem as consultas MCP da peça. Na raiz o assistente também pode trabalhar pelos arquivos da pasta criada.
+
+**Para usar GitHub Projects por padrão**, diga uma vez “Use meu quadro privado para gerenciar os novos projetos do laboratório”. O assistente confirma a conta e executa `conectar --novos-projetos` na raiz pela [rotina de gestão](../.agents/skills/gerir-projetos/SKILL.md). O vínculo fica nesta instalação, em resultados/gestao, fora da distribuição. Cada peça recebe uma identificação própria. Ao criar a pasta antes de haver uma ideia, o primeiro cartão começa quando o objetivo e o critério forem informados.
+
+O quadro recebe títulos, critérios, andamento, próximas ações e referências às evidências. Os desenhos, anexos e dados locais permanecem na pasta. A conta, privacidade e permissão são conferidas a cada sincronização. Se a rede cair, a tarefa fica salva e a próxima operação conectada tenta de novo. As demonstrações usam pastas locais. Para uma exceção peça um projeto só local. Para voltar ao modo local nas próximas criações, peça para desativar o padrão. As duas escolhas preservam as demais entregas.
+
 A [skill de gestão](../.agents/skills/gerir-projetos/SKILL.md) registra o plano dentro de resultados/gestao de cada projeto. As operações mantêm uma atividade ativa por escopo. A conclusão exige resultado e prova. A revisão final revalida arquivos locais pela assinatura, confere dependências e lista tarefas abertas ou bloqueadas. Uma atividade adiada fica separada da entrega. Uma URL é uma referência que o assistente confere ao anexar.
 
 O assistente usa `retomar` no início e `revisar --final` no fechamento. O hook SessionStart sinaliza uma entrega existente, UserPromptSubmit reforça o fluxo e Stop pede uma conferência adicional se o registro mudou desde a revisão. A execução dos hooks depende da aprovação da definição pelo usuário. Os hooks apenas consultam o estado local. A consulta MCP consultar_tarefas também mostra as contagens do planejamento.

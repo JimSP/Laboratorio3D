@@ -78,6 +78,8 @@ O instalador procura o OpenSCAD no computador e pode usar a versão WebAssembly 
 
 ## Primeira peça
 
+Descreva a ideia. O assistente cria uma pasta própria, registra o objetivo e mostra o link. Abra a pasta em uma nova sessão do Codex e escreva **“Continue o projeto”**. Se você já iniciou o trabalho, pode continuar na sessão atual. Para acompanhar os próximos projetos no GitHub, peça uma vez **“Gerencie os novos projetos no meu quadro privado”**. [Como funciona a gestão automática](docs/codex.md#gestao).
+
 > Tenho uma gaveta baixa e quero organizar as ferramentas. A divisória que já tenho precisa continuar cabendo.
 
 Esse é o ponto de partida. Uma foto, um rascunho, um STL ou um projeto 3MF ajudam. O assistente recupera as medidas disponíveis e indica onde medir se faltar uma dimensão decisiva. Ele conduz a investigação, escolhe as ferramentas e compara as correções.

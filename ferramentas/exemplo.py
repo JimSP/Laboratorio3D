@@ -86,7 +86,7 @@ def main():
     projeto = RAIZ/"projetos"/nome
     if projeto.exists() or projeto.is_symlink():
         raise SystemExit("A pasta de exemplo já existe. Repita a demonstração.")
-    subprocess.run([sys.executable, "-I", RAIZ/"ferramentas/projeto.py", nome],
+    subprocess.run([sys.executable, "-I", RAIZ/"ferramentas/projeto.py", nome, "--local"],
                    check=True, stdout=subprocess.DEVNULL)
     saida = projeto/"resultados"
     log = saida/"execucao.log"

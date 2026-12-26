@@ -196,7 +196,8 @@ def contexto():
         evento = json.load(sys.stdin)
         tipo = evento["hook_event_name"]
         cwd = Path(evento["cwd"]).resolve()
-        if (cwd/"ferramentas/projeto.py").is_file() and (cwd/".agents/skills/gerir-projetos/SKILL.md").is_file():
+        raiz = (cwd/"ferramentas/projeto.py").is_file() and (cwd/".agents/skills/gerir-projetos/SKILL.md").is_file()
+        if raiz:
             projeto = cwd
             lista = []
         else:
@@ -233,15 +234,25 @@ def contexto():
             except ERROS:
                 falta_fluxo = True
         if (dados.get("revisar") or falta_visual or falta_fluxo) and not evento.get("stop_hook_active"):
-            print(json.dumps(dict(decision="block", reason=(
-                "Retome o fluxo automático com relatorio.py --gerar e mostre o painel e o relatório com planejar-ensaios. "
+            visual = ("Retome o fluxo automático com relatorio.py --gerar e mostre o painel e o relatório com planejar-ensaios. "
+                      if falta_visual or falta_fluxo else "")
+            print(json.dumps(dict(decision="block", reason=visual+(
                 "Confira o registro desta entrega com a skill gerir-projetos. Execute revisar --final "
                 "para conclusão ou revisar para uma pausa. Retome o critério pendente que pertence ao pedido."))))
         else:
             print("{}")
         return
+    if tipo in ("UserPromptSubmit", "SessionStart"):
+        if raiz:
+            print("Para um projeto novo, execute ferramentas/projeto.py com nome, --objetivo, --criterio e --proxima. "
+                  "Mostre o link absoluto da pasta e o estado real do cartão. Oriente abrir a pasta em nova sessão "
+                  "do Codex. Se a pessoa continuar aqui, trabalhe dentro da pasta criada e preserve a execução.")
+        elif dados:
+            print("Retome o cartão deste projeto e confira os processos e resultados já existentes antes de iniciar trabalho.")
     if tipo == "UserPromptSubmit":
         print("Em investigações, use planejar-ensaios para explorar os resultados antes de formular causas. "
+              "Recupere os dados, compare alternativas em condições comuns e varie condições incertas. "
+              "Reserve perguntas para fatos indispensáveis exclusivos do usuário. Relate avanços pelo efeito no produto. "
               "Consulte descobertas da campanha e teste as explicações que possam mudar a decisão. "
               "Para entregas em etapas use gerir-projetos, registre antes da execução, "
               "retome a prioridade após dúvidas e confira a cobertura ao concluir. "

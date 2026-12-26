@@ -27,7 +27,7 @@ def cil(x,r,a,b):
 def gerar(nome, raiz):
     if raiz.exists() or raiz.is_symlink():
         raise SystemExit("Escolha um nome de projeto novo.")
-    subprocess.run([sys.executable,"-I",str(LAB/"ferramentas/projeto.py"),raiz.name],check=True)
+    subprocess.run([sys.executable,"-I",str(LAB/"ferramentas/projeto.py"),raiz.name,"--local"],check=True)
     def stl(n,m):
         if not m.is_volume:
             raise ValueError(n)

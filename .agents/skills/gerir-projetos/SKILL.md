@@ -13,6 +13,12 @@ Para trabalhar nos arquivos da peça, aplique [controle de versões](references/
 
 Ao planejar uma peça inclua o [relatório visual](../planejar-ensaios/references/visual.md) nos critérios. Vincule o relatório conferido ao cartão. A revisão final detecta modelos sem laudo ou com entradas alteradas. Para uma recomendação de fabricação execute também a conferência do candidato.
 
+## Início e continuidade
+
+A partir da raiz, use o preparador com `--objetivo`, `--criterio` e `--proxima` conforme o AGENTS.md. Ele inicia a tarefa `entrega` e confirma o link quando o quadro está disponível. Reutilize o identificador retornado. Para um projeto vazio criado no setup, use `iniciar --objetivo "..." --criterio "..." --proxima "..."` na pasta da peça. Mostre o link absoluto da pasta e oriente abrir uma nova sessão nela. Salve o próximo passo antes da troca. Se a sessão atual já trabalha na peça, preserve as execuções e prossiga.
+
+Com autorização para os próximos projetos, configure uma vez na raiz `conectar --novos-projetos`. O preparador herda o quadro privado verificado e mantém um identificador por peça. O comando `desativar-padrao` encerra essa herança. Para criar uma peça somente local, passe `--local` ao preparador. Respeite as pausas e os vínculos de cada projeto anterior. Na falta de rede, a fila persiste no disco e a próxima operação conectada confirma a atualização. Ao concluir, confira o link do cartão, a evidência e a revisão.
+
 ## Comando no escopo ativo
 
 Na raiz do laboratório use `.venv/bin/python -I .agents/skills/gerir-projetos/scripts/gerir.py`. Na pasta da peça use `./python-lab .agents/skills/gerir-projetos/scripts/gerir.py`. Os exemplos mostram os argumentos finais. Execute o comando completo em cada ação.
